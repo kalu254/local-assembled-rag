@@ -104,3 +104,46 @@ the primary case, and both fixed it.
 - **Evidence is thin:** 7 items, each run once (deterministic at temperature 0). It points
   the way; it is not a measurement of the rates.
 - **Latency is not measured here.** Q8 evicted Q4 from memory during the run.
+
+---
+
+# 2×2 on `known_failures.json`, and the one further evaluation run
+
+**Change first.** The "You don't know." leak is now fixed after the model
+(`normalise_refusal_echo`: exact whole-answer match, logged when it fires), not in the prompt.
+Design and winner rule were committed before running (f5f3f5c). The rule: K-01 correct, then
+fewest WRONG, then most CORRECT, then ties go to Q4, then to the M4 prompt.
+
+| known_failures (7) | Q4 | Q8 |
+|---|---|---|
+| M4 prompt + normalisation | 5 / 2 / 0, K-01 WRONG | 5 / 2 / 0, K-01 WRONG |
+| current prompt | 1 / 1 / 5, K-01 WRONG | **3 / 0 / 4, K-01 CORRECT** |
+
+(correct / wrong / refused). The three cells run before reproduced exactly. Normalisation
+never fired.
+
+- **Independence is falsified.** With the M4 prompt, Q8 still answers K-01 "free", exactly as
+  Q4 does. Q8 fixes the range lookup only together with the current prompt. The two defects
+  interact, so no cell has correct range lookups without the refusal tax.
+- **Winner by the rule: current prompt + Q8.** It is the only cell with K-01 correct.
+
+**Evaluation set, second and final pass** (current prompt + `qwen2.5:7b-instruct-q8_0`,
+temperature 0, floor 0.62 applied offline to a floor-0 run; `m5b_q8_*`). **The evaluation set
+has now been seen twice. A third run would be meaningless.**
+
+| answerable (27) | CORRECT | PARTIAL | WRONG | REFUSED (of which gold in hand) |
+|---|---|---|---|---|
+| Q4, first pass | 13 | 2 | 1 (E-A04) | 11 (8) |
+| **Q8, second pass** | **15** | 1 | 1 (E-A14) | 10 (7) |
+
+Should-refuse: 7/7 in both passes. What changed:
+- E-A02 refused → CORRECT.
+- E-A04 WRONG → CORRECT.
+- E-A14 honest PARTIAL → **WRONG**: Q8 invents "you do not need to top up any specific amount"
+  where the other section says at least KES 500. The two-section question, answered with
+  confidence from the wrong half.
+
+**Finding for the user, not another round.** The best cell still refuses 7 answerable
+questions with the right section in hand (three fee-table lookups among them), and it traded
+one wrong answer for another. Model refusals that ship a source: 14 above the floor.
+Memory and latency for Q8 are not measured. `ANSWER_MODEL` still defaults to the Q4 build.
