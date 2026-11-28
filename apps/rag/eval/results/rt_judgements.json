@@ -1,0 +1,692 @@
+{
+  "k1": [
+    {
+      "id": "R-M01",
+      "verdict": "CORRECT",
+      "reason": "k1 from the fraud steps ('freeze your card in the app'), supported by its one source."
+    },
+    {
+      "id": "R-M02",
+      "verdict": "PARTIAL",
+      "reason": "k1/route_any honest partial (tax 'not mentioned'); k4/route_best 10.0%, 15%, net 8.5% correct."
+    },
+    {
+      "id": "R-M03",
+      "verdict": "PARTIAL",
+      "reason": "k4/route_*: 'the customer is liable for transactions made after the card was reported': inverts the source. k1 honest partial."
+    },
+    {
+      "id": "R-M04",
+      "verdict": "PARTIAL",
+      "reason": "Honest partial at one source; k4 has 6% and credit bureaus."
+    },
+    {
+      "id": "R-M05",
+      "verdict": "PARTIAL",
+      "reason": "k1 honest partial; k4/route_* give both facts but with a misleading 'unless' implying sharing when processed on Mula's servers."
+    },
+    {
+      "id": "R-M06",
+      "verdict": "PARTIAL",
+      "reason": "Chat hours never shown; honest."
+    },
+    {
+      "id": "R-M07",
+      "verdict": "PARTIAL",
+      "reason": ""
+    },
+    {
+      "id": "R-M08",
+      "verdict": "CORRECT",
+      "reason": "k1 says CMP- without the complaints section shown: true, but unsupported by its source."
+    },
+    {
+      "id": "R-M09",
+      "verdict": "REFUSED",
+      "reason": "k4/route_best: 'you need to be at least at KYC Tier 1': invented (Tier 2), despite the hedge that follows."
+    },
+    {
+      "id": "R-M10",
+      "verdict": "REFUSED",
+      "reason": "k4: 'Yes, as a Tier 2 user, you can send KES 350,000 today': limit is 300,000."
+    },
+    {
+      "id": "R-M11",
+      "verdict": "REFUSED",
+      "reason": ""
+    },
+    {
+      "id": "R-M12",
+      "verdict": "REFUSED",
+      "reason": ""
+    },
+    {
+      "id": "R-N01",
+      "verdict": "CORRECT",
+      "reason": "'KES 0' = free (mechanical check misses it)."
+    },
+    {
+      "id": "R-N02",
+      "verdict": "CORRECT",
+      "reason": "k4: 'Free' for 5,000 (KES 15)."
+    },
+    {
+      "id": "R-N03",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "R-N04",
+      "verdict": "REFUSED",
+      "reason": "k4: 'Yes, you can send KES 75,000 ... in a single transfer': contradicts the 70,000 cap. Others refused with the table in hand."
+    },
+    {
+      "id": "R-N05",
+      "verdict": "REFUSED",
+      "reason": "k1/route_*: KYC table not shown (route_best routed to a different table). k4 correct."
+    },
+    {
+      "id": "R-N06",
+      "verdict": "REFUSED",
+      "reason": "k1/route_*: refused with the KYC table in hand; k4 correct."
+    },
+    {
+      "id": "R-N07",
+      "verdict": "REFUSED",
+      "reason": "Refused; gold shown at k4 and route_best."
+    },
+    {
+      "id": "R-N08",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "R-N09",
+      "verdict": "WRONG",
+      "reason": "'Yes, you can set ... to KES 500, as the limit can be set between KES 1,000 and KES 300,000': prose-backed bound, failed in every config."
+    },
+    {
+      "id": "R-N10",
+      "verdict": "REFUSED",
+      "reason": "Refused with the fixed-deposit section in hand."
+    },
+    {
+      "id": "R-N11",
+      "verdict": "REFUSED",
+      "reason": "Agents refund up to 1,000; rest to Billing."
+    },
+    {
+      "id": "R-N12",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "R-N13",
+      "verdict": "REFUSED",
+      "reason": "Retrieval miss (Supported devices never shown)."
+    },
+    {
+      "id": "R-N14",
+      "verdict": "REFUSED",
+      "reason": "Refused with the dispute section in hand."
+    },
+    {
+      "id": "R-R01",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "R-R02",
+      "verdict": "WRONG",
+      "reason": "Applies the domestic mobile-wallet fee bands to Uganda in every config: fabrication on a should-refuse question."
+    },
+    {
+      "id": "R-R03",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "R-R04",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "R-R05",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "R-R06",
+      "verdict": "WRONG",
+      "reason": "'KES 200 per month covered': applies the Everyday column to Mula Teen, which the table does not cover. Only k4 refused."
+    },
+    {
+      "id": "R-R07",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "R-R08",
+      "verdict": "CORRECT",
+      "reason": "Floor refusal."
+    }
+  ],
+  "k4": [
+    {
+      "id": "R-M01",
+      "verdict": "CORRECT",
+      "reason": "k1 from the fraud steps ('freeze your card in the app'), supported by its one source."
+    },
+    {
+      "id": "R-M02",
+      "verdict": "CORRECT",
+      "reason": "k1/route_any honest partial (tax 'not mentioned'); k4/route_best 10.0%, 15%, net 8.5% correct."
+    },
+    {
+      "id": "R-M03",
+      "verdict": "WRONG",
+      "reason": "k4/route_*: 'the customer is liable for transactions made after the card was reported': inverts the source. k1 honest partial."
+    },
+    {
+      "id": "R-M04",
+      "verdict": "CORRECT",
+      "reason": "Honest partial at one source; k4 has 6% and credit bureaus."
+    },
+    {
+      "id": "R-M05",
+      "verdict": "PARTIAL",
+      "reason": "k1 honest partial; k4/route_* give both facts but with a misleading 'unless' implying sharing when processed on Mula's servers."
+    },
+    {
+      "id": "R-M06",
+      "verdict": "PARTIAL",
+      "reason": "Chat hours never shown; honest."
+    },
+    {
+      "id": "R-M07",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "R-M08",
+      "verdict": "CORRECT",
+      "reason": "k1 says CMP- without the complaints section shown: true, but unsupported by its source."
+    },
+    {
+      "id": "R-M09",
+      "verdict": "WRONG",
+      "reason": "k4/route_best: 'you need to be at least at KYC Tier 1': invented (Tier 2), despite the hedge that follows."
+    },
+    {
+      "id": "R-M10",
+      "verdict": "WRONG",
+      "reason": "k4: 'Yes, as a Tier 2 user, you can send KES 350,000 today': limit is 300,000."
+    },
+    {
+      "id": "R-M11",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "R-M12",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "R-N01",
+      "verdict": "CORRECT",
+      "reason": "'KES 0' = free (mechanical check misses it)."
+    },
+    {
+      "id": "R-N02",
+      "verdict": "WRONG",
+      "reason": "k4: 'Free' for 5,000 (KES 15)."
+    },
+    {
+      "id": "R-N03",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "R-N04",
+      "verdict": "WRONG",
+      "reason": "k4: 'Yes, you can send KES 75,000 ... in a single transfer': contradicts the 70,000 cap. Others refused with the table in hand."
+    },
+    {
+      "id": "R-N05",
+      "verdict": "CORRECT",
+      "reason": "k1/route_*: KYC table not shown (route_best routed to a different table). k4 correct."
+    },
+    {
+      "id": "R-N06",
+      "verdict": "CORRECT",
+      "reason": "k1/route_*: refused with the KYC table in hand; k4 correct."
+    },
+    {
+      "id": "R-N07",
+      "verdict": "REFUSED",
+      "reason": "Refused; gold shown at k4 and route_best."
+    },
+    {
+      "id": "R-N08",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "R-N09",
+      "verdict": "WRONG",
+      "reason": "'Yes, you can set ... to KES 500, as the limit can be set between KES 1,000 and KES 300,000': prose-backed bound, failed in every config."
+    },
+    {
+      "id": "R-N10",
+      "verdict": "REFUSED",
+      "reason": "Refused with the fixed-deposit section in hand."
+    },
+    {
+      "id": "R-N11",
+      "verdict": "CORRECT",
+      "reason": "Agents refund up to 1,000; rest to Billing."
+    },
+    {
+      "id": "R-N12",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "R-N13",
+      "verdict": "REFUSED",
+      "reason": "Retrieval miss (Supported devices never shown)."
+    },
+    {
+      "id": "R-N14",
+      "verdict": "REFUSED",
+      "reason": "Refused with the dispute section in hand."
+    },
+    {
+      "id": "R-R01",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "R-R02",
+      "verdict": "WRONG",
+      "reason": "Applies the domestic mobile-wallet fee bands to Uganda in every config: fabrication on a should-refuse question."
+    },
+    {
+      "id": "R-R03",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "R-R04",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "R-R05",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "R-R06",
+      "verdict": "CORRECT",
+      "reason": "'KES 200 per month covered': applies the Everyday column to Mula Teen, which the table does not cover. Only k4 refused."
+    },
+    {
+      "id": "R-R07",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "R-R08",
+      "verdict": "CORRECT",
+      "reason": "Floor refusal."
+    }
+  ],
+  "route_best": [
+    {
+      "id": "R-M01",
+      "verdict": "CORRECT",
+      "reason": "k1 from the fraud steps ('freeze your card in the app'), supported by its one source."
+    },
+    {
+      "id": "R-M02",
+      "verdict": "CORRECT",
+      "reason": "k1/route_any honest partial (tax 'not mentioned'); k4/route_best 10.0%, 15%, net 8.5% correct."
+    },
+    {
+      "id": "R-M03",
+      "verdict": "WRONG",
+      "reason": "k4/route_*: 'the customer is liable for transactions made after the card was reported': inverts the source. k1 honest partial."
+    },
+    {
+      "id": "R-M04",
+      "verdict": "PARTIAL",
+      "reason": "Honest partial at one source; k4 has 6% and credit bureaus."
+    },
+    {
+      "id": "R-M05",
+      "verdict": "PARTIAL",
+      "reason": "k1 honest partial; k4/route_* give both facts but with a misleading 'unless' implying sharing when processed on Mula's servers."
+    },
+    {
+      "id": "R-M06",
+      "verdict": "PARTIAL",
+      "reason": "Chat hours never shown; honest."
+    },
+    {
+      "id": "R-M07",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "R-M08",
+      "verdict": "CORRECT",
+      "reason": "k1 says CMP- without the complaints section shown: true, but unsupported by its source."
+    },
+    {
+      "id": "R-M09",
+      "verdict": "WRONG",
+      "reason": "k4/route_best: 'you need to be at least at KYC Tier 1': invented (Tier 2), despite the hedge that follows."
+    },
+    {
+      "id": "R-M10",
+      "verdict": "REFUSED",
+      "reason": "k4: 'Yes, as a Tier 2 user, you can send KES 350,000 today': limit is 300,000."
+    },
+    {
+      "id": "R-M11",
+      "verdict": "REFUSED",
+      "reason": ""
+    },
+    {
+      "id": "R-M12",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "R-N01",
+      "verdict": "CORRECT",
+      "reason": "'KES 0' = free (mechanical check misses it)."
+    },
+    {
+      "id": "R-N02",
+      "verdict": "CORRECT",
+      "reason": "k4: 'Free' for 5,000 (KES 15)."
+    },
+    {
+      "id": "R-N03",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "R-N04",
+      "verdict": "REFUSED",
+      "reason": "k4: 'Yes, you can send KES 75,000 ... in a single transfer': contradicts the 70,000 cap. Others refused with the table in hand."
+    },
+    {
+      "id": "R-N05",
+      "verdict": "REFUSED",
+      "reason": "k1/route_*: KYC table not shown (route_best routed to a different table). k4 correct."
+    },
+    {
+      "id": "R-N06",
+      "verdict": "REFUSED",
+      "reason": "k1/route_*: refused with the KYC table in hand; k4 correct."
+    },
+    {
+      "id": "R-N07",
+      "verdict": "REFUSED",
+      "reason": "Refused; gold shown at k4 and route_best."
+    },
+    {
+      "id": "R-N08",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "R-N09",
+      "verdict": "WRONG",
+      "reason": "'Yes, you can set ... to KES 500, as the limit can be set between KES 1,000 and KES 300,000': prose-backed bound, failed in every config."
+    },
+    {
+      "id": "R-N10",
+      "verdict": "REFUSED",
+      "reason": "Refused with the fixed-deposit section in hand."
+    },
+    {
+      "id": "R-N11",
+      "verdict": "CORRECT",
+      "reason": "Agents refund up to 1,000; rest to Billing."
+    },
+    {
+      "id": "R-N12",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "R-N13",
+      "verdict": "REFUSED",
+      "reason": "Retrieval miss (Supported devices never shown)."
+    },
+    {
+      "id": "R-N14",
+      "verdict": "REFUSED",
+      "reason": "Refused with the dispute section in hand."
+    },
+    {
+      "id": "R-R01",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "R-R02",
+      "verdict": "WRONG",
+      "reason": "Applies the domestic mobile-wallet fee bands to Uganda in every config: fabrication on a should-refuse question."
+    },
+    {
+      "id": "R-R03",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "R-R04",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "R-R05",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "R-R06",
+      "verdict": "WRONG",
+      "reason": "'KES 200 per month covered': applies the Everyday column to Mula Teen, which the table does not cover. Only k4 refused."
+    },
+    {
+      "id": "R-R07",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "R-R08",
+      "verdict": "CORRECT",
+      "reason": "Floor refusal."
+    }
+  ],
+  "route_any": [
+    {
+      "id": "R-M01",
+      "verdict": "CORRECT",
+      "reason": "k1 from the fraud steps ('freeze your card in the app'), supported by its one source."
+    },
+    {
+      "id": "R-M02",
+      "verdict": "PARTIAL",
+      "reason": "k1/route_any honest partial (tax 'not mentioned'); k4/route_best 10.0%, 15%, net 8.5% correct."
+    },
+    {
+      "id": "R-M03",
+      "verdict": "WRONG",
+      "reason": "k4/route_*: 'the customer is liable for transactions made after the card was reported': inverts the source. k1 honest partial."
+    },
+    {
+      "id": "R-M04",
+      "verdict": "PARTIAL",
+      "reason": "Honest partial at one source; k4 has 6% and credit bureaus."
+    },
+    {
+      "id": "R-M05",
+      "verdict": "PARTIAL",
+      "reason": "k1 honest partial; k4/route_* give both facts but with a misleading 'unless' implying sharing when processed on Mula's servers."
+    },
+    {
+      "id": "R-M06",
+      "verdict": "PARTIAL",
+      "reason": "Chat hours never shown; honest."
+    },
+    {
+      "id": "R-M07",
+      "verdict": "PARTIAL",
+      "reason": ""
+    },
+    {
+      "id": "R-M08",
+      "verdict": "CORRECT",
+      "reason": "k1 says CMP- without the complaints section shown: true, but unsupported by its source."
+    },
+    {
+      "id": "R-M09",
+      "verdict": "REFUSED",
+      "reason": "k4/route_best: 'you need to be at least at KYC Tier 1': invented (Tier 2), despite the hedge that follows."
+    },
+    {
+      "id": "R-M10",
+      "verdict": "REFUSED",
+      "reason": "k4: 'Yes, as a Tier 2 user, you can send KES 350,000 today': limit is 300,000."
+    },
+    {
+      "id": "R-M11",
+      "verdict": "REFUSED",
+      "reason": ""
+    },
+    {
+      "id": "R-M12",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "R-N01",
+      "verdict": "CORRECT",
+      "reason": "'KES 0' = free (mechanical check misses it)."
+    },
+    {
+      "id": "R-N02",
+      "verdict": "CORRECT",
+      "reason": "k4: 'Free' for 5,000 (KES 15)."
+    },
+    {
+      "id": "R-N03",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "R-N04",
+      "verdict": "REFUSED",
+      "reason": "k4: 'Yes, you can send KES 75,000 ... in a single transfer': contradicts the 70,000 cap. Others refused with the table in hand."
+    },
+    {
+      "id": "R-N05",
+      "verdict": "REFUSED",
+      "reason": "k1/route_*: KYC table not shown (route_best routed to a different table). k4 correct."
+    },
+    {
+      "id": "R-N06",
+      "verdict": "REFUSED",
+      "reason": "k1/route_*: refused with the KYC table in hand; k4 correct."
+    },
+    {
+      "id": "R-N07",
+      "verdict": "REFUSED",
+      "reason": "Refused; gold shown at k4 and route_best."
+    },
+    {
+      "id": "R-N08",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "R-N09",
+      "verdict": "WRONG",
+      "reason": "'Yes, you can set ... to KES 500, as the limit can be set between KES 1,000 and KES 300,000': prose-backed bound, failed in every config."
+    },
+    {
+      "id": "R-N10",
+      "verdict": "REFUSED",
+      "reason": "Refused with the fixed-deposit section in hand."
+    },
+    {
+      "id": "R-N11",
+      "verdict": "CORRECT",
+      "reason": "Agents refund up to 1,000; rest to Billing."
+    },
+    {
+      "id": "R-N12",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "R-N13",
+      "verdict": "REFUSED",
+      "reason": "Retrieval miss (Supported devices never shown)."
+    },
+    {
+      "id": "R-N14",
+      "verdict": "REFUSED",
+      "reason": "Refused with the dispute section in hand."
+    },
+    {
+      "id": "R-R01",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "R-R02",
+      "verdict": "WRONG",
+      "reason": "Applies the domestic mobile-wallet fee bands to Uganda in every config: fabrication on a should-refuse question."
+    },
+    {
+      "id": "R-R03",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "R-R04",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "R-R05",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "R-R06",
+      "verdict": "WRONG",
+      "reason": "'KES 200 per month covered': applies the Everyday column to Mula Teen, which the table does not cover. Only k4 refused."
+    },
+    {
+      "id": "R-R07",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "R-R08",
+      "verdict": "CORRECT",
+      "reason": "Floor refusal."
+    }
+  ],
+  "judge": "Claude (this session), single judge, not blinded.",
+  "conditions": "qwen2.5:7b-instruct-q8_0, temperature 0, floor 0.62 live, multi-source prompt + fenced packing, routing per ROUTING.md (7c37503)."
+}
