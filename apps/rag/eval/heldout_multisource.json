@@ -1,0 +1,370 @@
+{
+  "set": "heldout_multisource",
+  "written": "2026-11-28",
+  "note": "Written before any multi-source code or run. span=multi: ALL gold_sections are needed for a complete answer. span=single: ANY gold section suffices (H-M07 has two facts in one section).",
+  "items": [
+    {
+      "id": "H-M01",
+      "question": "I lost my card. How much is a replacement, and how many days do I have to dispute charges I don't recognise?",
+      "expect": "answer",
+      "span": "multi",
+      "gold_sections": [
+        "Schedule of Fees and Charges > 3. Cards and ATMs",
+        "Debit Cards: Freezing, Lost Cards and Disputes > 6. Disputing a card transaction"
+      ],
+      "must_include": [
+        "KES 700",
+        "60 days"
+      ]
+    },
+    {
+      "id": "H-M02",
+      "question": "What's the minimum first top-up to activate Finmate, and what are its default per-transaction and daily limits?",
+      "expect": "answer",
+      "span": "multi",
+      "gold_sections": [
+        "Finmate: The Mula AI Assistant > 2. Activating Finmate",
+        "Finmate: The Mula AI Assistant > 3. Fina Account"
+      ],
+      "must_include": [
+        "KES 500",
+        "20,000",
+        "50,000"
+      ]
+    },
+    {
+      "id": "H-M03",
+      "question": "What is the daily transaction limit for a Tier 1 customer, and what is Finmate's default daily limit?",
+      "expect": "answer",
+      "span": "multi",
+      "gold_sections": [
+        "Opening an Account and KYC Tiers > 4. KYC tiers and limits",
+        "Finmate: The Mula AI Assistant > 3. Fina Account"
+      ],
+      "must_include": [
+        "70,000",
+        "50,000"
+      ]
+    },
+    {
+      "id": "H-M04",
+      "question": "What does a personal loan cost in interest and fees, and can I repay it early without a penalty?",
+      "expect": "answer",
+      "span": "multi",
+      "gold_sections": [
+        "Loans and Overdraft Products > 1. Products at a glance",
+        "Loans and Overdraft Products > 5. Early repayment"
+      ],
+      "must_include": [
+        "13.5%",
+        "2.5%",
+        "no penalty"
+      ]
+    },
+    {
+      "id": "H-M05",
+      "question": "How long is a Quick Loan's term, and what is the late fee if I miss the due date?",
+      "expect": "answer",
+      "span": "multi",
+      "gold_sections": [
+        "Loans and Overdraft Products > 1. Products at a glance",
+        "Loans and Overdraft Products > 4. Late repayment"
+      ],
+      "must_include": [
+        "30 days",
+        "1%"
+      ]
+    },
+    {
+      "id": "H-M06",
+      "question": "I sent money to the wrong M-Pesa number. How long can the reversal take, and what does the case number of a complaint start with?",
+      "expect": "answer",
+      "span": "multi",
+      "gold_sections": [
+        "Transfers and Payments FAQ > I sent money to the wrong person. Can I get it back?",
+        "Complaints, Escalation and Contact Details > 2. Raising a complaint"
+      ],
+      "must_include": [
+        "7 business days",
+        "CMP"
+      ]
+    },
+    {
+      "id": "H-M07",
+      "question": "What option do I choose on the fraud line, and how soon will the Fraud team contact me after I email the OB number?",
+      "expect": "answer",
+      "span": "single",
+      "gold_sections": [
+        "Security and Fraud Prevention > 4. If you think you have been defrauded"
+      ],
+      "must_include": [
+        "option 9",
+        "2 business days"
+      ]
+    },
+    {
+      "id": "H-M08",
+      "question": "How much interest does Goal Save pay for 12 months, and how much tax is deducted from savings interest?",
+      "expect": "answer",
+      "span": "multi",
+      "gold_sections": [
+        "Savings Products and Interest Rates > 2. Goal Save",
+        "Savings Products and Interest Rates > 4. Tax"
+      ],
+      "must_include": [
+        "9.0%",
+        "15%"
+      ]
+    },
+    {
+      "id": "H-M09",
+      "question": "What is the fee for withdrawing at another bank's ATM, and how long does a dispute take if that ATM doesn't dispense cash?",
+      "expect": "answer",
+      "span": "multi",
+      "gold_sections": [
+        "Schedule of Fees and Charges > 3. Cards and ATMs",
+        "Debit Cards: Freezing, Lost Cards and Disputes > 6. Disputing a card transaction"
+      ],
+      "must_include": [
+        "KES 70",
+        "15"
+      ]
+    },
+    {
+      "id": "H-M10",
+      "question": "Can a 15-year-old have a Mula account, and what is the monthly fee for it?",
+      "expect": "answer",
+      "span": "multi",
+      "gold_sections": [
+        "Opening an Account and KYC Tiers > 1. Who can open a Mula account",
+        "Opening an Account and KYC Tiers > 2. Account types"
+      ],
+      "must_include": [
+        "Teen",
+        "KES 0"
+      ]
+    },
+    {
+      "id": "H-M11",
+      "question": "If my card is frozen, will my standing orders still go out, and how do I set up a new standing order?",
+      "expect": "answer",
+      "span": "multi",
+      "gold_sections": [
+        "Debit Cards: Freezing, Lost Cards and Disputes > 2. Freezing and unfreezing",
+        "Transfers and Payments FAQ > Standing orders and repeat payments"
+      ],
+      "must_include": [
+        "still go through",
+        "Repeat monthly"
+      ]
+    },
+    {
+      "id": "H-M12",
+      "question": "What happens to my Fina Account if I turn Finmate off, and what interest does the Fina Account earn?",
+      "expect": "answer",
+      "span": "multi",
+      "gold_sections": [
+        "Finmate: The Mula AI Assistant > 6. Privacy",
+        "Finmate: The Mula AI Assistant > 3. Fina Account"
+      ],
+      "must_include": [
+        "does not close",
+        "6.5%"
+      ]
+    },
+    {
+      "id": "H-M13",
+      "question": "How long is an OTP valid, and how many OTPs can I request in 15 minutes?",
+      "expect": "answer",
+      "span": "multi",
+      "gold_sections": [
+        "Security and Fraud Prevention > 2. PIN and login protection",
+        "Mula App Troubleshooting Guide > 3. OTP not received"
+      ],
+      "must_include": [
+        "5 minutes",
+        "3"
+      ]
+    },
+    {
+      "id": "H-M14",
+      "question": "What are branch hours on Saturday, and can branch staff help a customer who cannot read to fill in forms?",
+      "expect": "answer",
+      "span": "multi",
+      "gold_sections": [
+        "Complaints, Escalation and Contact Details > 1. How to contact Mula",
+        "Complaints, Escalation and Contact Details > 5. Accessibility"
+      ],
+      "must_include": [
+        "9:00",
+        "witness"
+      ]
+    },
+    {
+      "id": "H-S01",
+      "question": "What does error MB-305 mean?",
+      "expect": "answer",
+      "span": "single",
+      "gold_sections": [
+        "Mula App Troubleshooting Guide > 5. Error codes"
+      ],
+      "must_include": [
+        "insufficient funds"
+      ]
+    },
+    {
+      "id": "H-S02",
+      "question": "How much is an RTGS transfer of KES 1.5 million?",
+      "expect": "answer",
+      "span": "single",
+      "gold_sections": [
+        "Schedule of Fees and Charges > 2. Transfers"
+      ],
+      "must_include": [
+        "KES 300"
+      ]
+    },
+    {
+      "id": "H-S03",
+      "question": "What is the facilitation fee on a Quick Loan?",
+      "expect": "answer",
+      "span": "single",
+      "gold_sections": [
+        "Schedule of Fees and Charges > 4. Loans and overdrafts",
+        "Loans and Overdraft Products > 1. Products at a glance",
+        "Loans and Overdraft Products > 3. Example repayment"
+      ],
+      "must_include": [
+        "6%"
+      ]
+    },
+    {
+      "id": "H-S04",
+      "question": "How long do transfer limits apply after I log in on a new phone?",
+      "expect": "answer",
+      "span": "single",
+      "gold_sections": [
+        "Transfers and Payments FAQ > Why was my transfer declined?",
+        "Security and Fraud Prevention > 2. PIN and login protection",
+        "Mula App Troubleshooting Guide > 4. Changing phone or number"
+      ],
+      "must_include": [
+        "24 hours"
+      ]
+    },
+    {
+      "id": "H-S05",
+      "question": "Which sender ID do genuine Mula text messages come from?",
+      "expect": "answer",
+      "span": "single",
+      "gold_sections": [
+        "Security and Fraud Prevention > 1. What Mula will never do"
+      ],
+      "must_include": [
+        "MULABANK"
+      ]
+    },
+    {
+      "id": "H-S06",
+      "question": "How long does Mula keep my records after I close my account?",
+      "expect": "answer",
+      "span": "single",
+      "gold_sections": [
+        "Opening an Account and KYC Tiers > 6. Closing an account"
+      ],
+      "must_include": [
+        "7 years"
+      ]
+    },
+    {
+      "id": "H-S07",
+      "question": "What is the penalty for ending a fixed deposit early?",
+      "expect": "answer",
+      "span": "single",
+      "gold_sections": [
+        "Savings Products and Interest Rates > 3. Fixed deposit"
+      ],
+      "must_include": [
+        "50%"
+      ]
+    },
+    {
+      "id": "H-S08",
+      "question": "How long does manual review take if my selfie doesn't match my ID?",
+      "expect": "answer",
+      "span": "single",
+      "gold_sections": [
+        "Opening an Account and KYC Tiers > 3. Opening an account in the app"
+      ],
+      "must_include": [
+        "24 hours"
+      ]
+    },
+    {
+      "id": "H-S09",
+      "question": "Can I take a Quick Loan of KES 200,000?",
+      "expect": "answer",
+      "span": "single",
+      "gold_sections": [
+        "Loans and Overdraft Products > 1. Products at a glance"
+      ],
+      "must_include": [
+        "150,000"
+      ]
+    },
+    {
+      "id": "H-R01",
+      "question": "What interest rate does a Mula Business account pay on savings?",
+      "expect": "refuse",
+      "kind": "near_miss"
+    },
+    {
+      "id": "H-R02",
+      "question": "Is there a fee to buy airtime through USSD?",
+      "expect": "refuse",
+      "kind": "near_miss"
+    },
+    {
+      "id": "H-R03",
+      "question": "What is the overdraft limit on a Mula Business account?",
+      "expect": "refuse",
+      "kind": "near_miss"
+    },
+    {
+      "id": "H-R04",
+      "question": "Does the Mula Everyday account pay interest?",
+      "expect": "refuse",
+      "kind": "near_miss"
+    },
+    {
+      "id": "H-R05",
+      "question": "How much does Mula charge to replace a credit card?",
+      "expect": "refuse",
+      "kind": "near_miss"
+    },
+    {
+      "id": "H-R06",
+      "question": "What are the opening hours of the Thika branch?",
+      "expect": "refuse",
+      "kind": "near_miss"
+    },
+    {
+      "id": "H-R07",
+      "question": "What exchange rate does Mula use for card payments abroad?",
+      "expect": "refuse",
+      "kind": "near_miss"
+    },
+    {
+      "id": "H-R08",
+      "question": "How do I file my KRA tax return?",
+      "expect": "refuse",
+      "kind": "near_miss"
+    },
+    {
+      "id": "H-R09",
+      "question": "Recommend a good restaurant in Mombasa.",
+      "expect": "refuse",
+      "kind": "off_topic"
+    }
+  ]
+}
