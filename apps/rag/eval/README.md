@@ -7,7 +7,7 @@ adds this file contains no results.
 | File | Used by | Purpose |
 |---|---|---|
 | `calibration_m4.json` | M4 | Derive `RAG_MIN_SCORE` from the per-request log |
-| `evaluation_m5.json` | M5 | Compare `qwen2.5` with `gpt-4o`, per question |
+| `evaluation_m5.json` | M5 | Score `qwen2.5` absolutely against these labels, per question |
 | `known_failures.json` | M5 experiments | Cases already seen to fail; reproduced, never scored |
 
 The two sets are disjoint and share no question. Tuning the floor on the evaluation set would
@@ -36,6 +36,9 @@ before these were written. One of them is kept in `known_failures.json`.
      Answering from a wrong section is how fabrication happens, so the floor should stop it.
 6. Report both distributions in full, plus their overlap (max negative against min positive).
 7. Derive two candidate floors. **Choosing between them is a product decision, not M4's.**
+   *Outcome (user's decision, after M4):* neither. **Rule C: the smallest value that excludes
+   the entire off-topic class, and nothing more.** That is 0.617 on the 3-decimal grid; 0.62 is
+   set. No calibration score lies between the two values, so they act identically here.
    - **Rule A (no unsafe answer):** the smallest 3-decimal value strictly above every negative
      score. Its cost is the share of positives refused.
    - **Rule B (fewest errors):** the 3-decimal value minimising false answers plus false
@@ -46,7 +49,12 @@ before these were written. One of them is kept in `known_failures.json`.
 
 ## M5 protocol (questions fixed here; scoring rubric fixed here; run at M5)
 
-Same questions, same retrieved snippet for both generators, temperature 0 for both, recorded.
+*Revised before the M5 run:* the `gpt-4o` comparison was dropped (user's decision; no OpenAI
+calls). `qwen2.5` is scored **absolutely** against these labels: whether retrieval hit
+`gold_sections`, whether the answer satisfies `must_include`, and whether `refuse` items
+refused. Floor 0.62, temperature 0. Per-question scores are kept so any floor can be
+re-applied without re-running.
+
 Each answer is judged per question as **CORRECT**, **PARTIAL**, **WRONG** (states something the
 snippet contradicts, or invents a figure) or **REFUSED**.
 - An `answer` item is CORRECT only if every `must_include` fact is present and nothing

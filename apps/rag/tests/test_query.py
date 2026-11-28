@@ -5,9 +5,18 @@ answer text: real fabrications differ run to run, and the refusal wording is a p
 """
 import logging
 
+import pytest
+
 from tests.conftest import AUTH, figure_hit, text_hit
 
 from rag import main
+
+
+@pytest.fixture(autouse=True)
+def floor_040(monkeypatch):
+    """These tests are about behaviour relative to a floor, written against 0.40. The
+    shipped default is checked separately in test_floor_default.py."""
+    monkeypatch.setattr(main, "MIN_SCORE", 0.40)
 
 
 def post(api, headers=AUTH, **body):
@@ -157,3 +166,9 @@ def test_refusal_log_carries_hit_id_and_three_decimal_floor(api, stub, caplog, m
         post(api)
     assert "outcome=refused" in caplog.text and "hit_id=fig-3" in caplog.text
     assert "min_score=0.746" in caplog.text
+
+
+def test_refusal_wording_is_given_verbatim_not_paraphrasable():
+    # "say you don't know" was echoed back as "You don't know." (M4 calibration).
+    assert "say you don't know" not in main.SYSTEM_PROMPT
+    assert '"I don\'t know."' in main.SYSTEM_PROMPT

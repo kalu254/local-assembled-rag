@@ -21,13 +21,19 @@ if not log.handlers:
     log.setLevel(logging.INFO)
 
 # Minimum cosine similarity a hit needs before the generator may see it. Below it, /query
-# refuses without calling the model: a weak retrieval handed over as context is how the
-# business-loan fabrication happened (top hit 0.368, answered anyway; an in-corpus
-# question scored 0.451). 0.40 is NOT yet calibrated against an eval set.
-# It is a property of the embedding model, not of the corpus: cosine scores are not
-# comparable across models. 0.40 was observed under text-embedding-3-small and is VOID
-# under nomic-embed-text until it is re-derived (M4). Chunking also changed (M2).
-MIN_SCORE = float(os.getenv("RAG_MIN_SCORE", "0.40"))
+# refuses without calling the model.
+#
+# WHAT IT IS: a garbage filter. No model call on retrieval clearly outside the corpus.
+# WHAT IT IS NOT: a safety check. On the M4 calibration set (eval/results/m4_calibration.md)
+# answerable and unanswerable questions overlap (0.615-0.865 against 0.504-0.785), and
+# wrong-section hits score as high as correct ones. No cosine value separates them.
+#
+# RULE (the user's decision, M4): the smallest value that excludes the entire off-topic
+# class of the calibration set, and nothing more. Off-topic topped out at 0.616, so 0.62.
+# Re-derive by the rule, not by this number, whenever the embedder, chunking or corpus
+# changes: cosine scores are a property of all three. Measured cost on the calibration
+# set: 1 of 40 answerable questions refused (C-A07, an RTGS fee lookup at 0.615).
+MIN_SCORE = float(os.getenv("RAG_MIN_SCORE", "0.62"))
 
 # Customer-visible placeholder. Final wording belongs to the app/design, so tests assert
 # on the empty hits, never on this sentence.
@@ -113,7 +119,9 @@ SYSTEM_PROMPT = (
     "You are a precise assistant. Answer using ONLY the provided snippet. "
     "Do not include citations, document ids or page references in your answer; "
     "sources are shown to the user separately. "
-    "If the snippet does not answer the question, say you don't know."
+    # Spelled out as the exact reply: "say you don't know" was echoed back in the second
+    # person ("You don't know.") in 3 of 20 refusals during M4 calibration.
+    'If the snippet does not answer the question, reply with exactly: "I don\'t know."'
 )
 
 

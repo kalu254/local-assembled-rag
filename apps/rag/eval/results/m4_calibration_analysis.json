@@ -99,6 +99,24 @@
     "negatives_refused": 19,
     "negatives": 26
   },
+  "rule_c": {
+    "threshold": 0.617,
+    "false_answers": 17,
+    "false_refusals": 1,
+    "positives_answered": 39,
+    "positives": 40,
+    "negatives_refused": 9,
+    "negatives": 26
+  },
+  "set_floor_0_62": {
+    "threshold": 0.62,
+    "false_answers": 17,
+    "false_refusals": 1,
+    "positives_answered": 39,
+    "positives": 40,
+    "negatives_refused": 9,
+    "negatives": 26
+  },
   "old_floor_0_40": {
     "threshold": 0.4,
     "false_answers": 26,

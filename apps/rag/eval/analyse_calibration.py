@@ -66,6 +66,10 @@ def main():
     rule_a = next(t for t in grid if all(s < t for s in neg)) if neg else 0.0
     # Rule B: fewest false answers + false refusals; ties to the higher value.
     rule_b = min(grid, key=lambda t: (sum(errors_at(t, pos, neg)), -t))
+    # Rule C (adopted after M4, the user's decision): smallest 3-dp value strictly above every
+    # off-topic score, and nothing more.
+    off_topic = [r["score"] for r in rows if r["label"] == "negative_off_topic"]
+    rule_c = next(t for t in grid if all(s < t for s in off_topic)) if off_topic else 0.0
 
     def summary(t):
         fa, fr = errors_at(t, pos, neg)
@@ -80,7 +84,8 @@ def main():
                      for lab in sorted({r["label"] for r in rows})},
         "max_negative": max(neg) if neg else None, "min_positive": min(pos) if pos else None,
         "overlap": (max(neg) >= min(pos)) if pos and neg else None,
-        "rule_a": summary(rule_a), "rule_b": summary(rule_b),
+        "rule_a": summary(rule_a), "rule_b": summary(rule_b), "rule_c": summary(rule_c),
+        "set_floor_0_62": summary(0.62),
         "old_floor_0_40": summary(0.40),
         "rows": sorted(rows, key=lambda r: -r["score"]),
     }
