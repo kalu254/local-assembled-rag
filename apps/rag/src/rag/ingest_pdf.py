@@ -33,9 +33,10 @@ def ingest_pdf(path: str):
             )
     print(f"Ingested {path}")
 
-    # Figures are not ingested until a local vision model replaces caption_vlm (M6): the
-    # captioner sends page images to OpenAI, which this service must not do. The figures
-    # table stays empty, so /query retrieves text only.
+    # Figures are not ingested. The OpenAI captioner was removed (M7); how figures should be
+    # handled is open, since the scope probe showed a gpt-4o caption of the fee table carrying
+    # its numbers without the context that marks them domestic. The figures table stays empty,
+    # so /query retrieves text only.
     print(f"  {len(chunks)} text chunks; figures skipped (no local captioner yet)")
 
 

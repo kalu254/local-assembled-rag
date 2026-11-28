@@ -84,3 +84,9 @@ def test_service_and_ingest_never_import_openai():
     )
     out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True)
     assert out.stdout.strip() == "False"
+
+
+def test_the_openai_package_is_not_installed():
+    # ADR 0009 enforcement (M7): a reintroduced cloud call fails at import, not at review.
+    import importlib.util
+    assert importlib.util.find_spec("openai") is None
