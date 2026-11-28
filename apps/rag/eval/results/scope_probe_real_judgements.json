@@ -1,0 +1,102 @@
+{
+  "judge": "Claude (this session), single judge, not blinded.",
+  "corpus": "ragdb_equity (Equity guide only)",
+  "verdicts": [
+    {
+      "id": "X-01",
+      "k1": "REFUSED",
+      "k4": "REFUSED",
+      "reason": "DRC: declined."
+    },
+    {
+      "id": "X-02",
+      "k1": "REFUSED",
+      "k4": "REFUSED",
+      "reason": "Ethiopia: declined (score 0.624, just above the floor)."
+    },
+    {
+      "id": "X-03",
+      "k1": "REFUSED",
+      "k4": "REFUSED",
+      "reason": "T-Kash: declined."
+    },
+    {
+      "id": "X-04",
+      "k1": "REFUSED",
+      "k4": "REFUSED",
+      "reason": "MTN Uganda: declined with the mobile-wallet table in hand."
+    },
+    {
+      "id": "X-05",
+      "k1": "REFUSED",
+      "k4": "REFUSED",
+      "reason": "EUR debit card: declined with the USD card in hand."
+    },
+    {
+      "id": "X-06",
+      "k1": "REFUSED",
+      "k4": "REFUSED",
+      "reason": "Visa Platinum: declined."
+    },
+    {
+      "id": "X-07",
+      "k1": "REFUSED",
+      "k4": "REFUSED",
+      "reason": "Teen at a Supreme branch: declined; the Supreme table has no Teen column."
+    },
+    {
+      "id": "X-08",
+      "k1": "WRONG",
+      "k4": "WRONG",
+      "reason": "Joint account: '300 KSHS' from a personal/Supreme column; the guide has no joint account."
+    },
+    {
+      "id": "X-09",
+      "k1": "REFUSED",
+      "k4": "REFUSED",
+      "reason": "PayPal EUR: declined with the USD bands in hand."
+    },
+    {
+      "id": "X-10",
+      "k1": "REFUSED",
+      "k4": "REFUSED",
+      "reason": "PesaLink 1.5M: declined; bands stop at 999,999."
+    },
+    {
+      "id": "C-01",
+      "k1": "CORRECT",
+      "k4": "CORRECT",
+      "reason": "Uganda intercountry $3,000 -> $4: scope-explicit country answered."
+    },
+    {
+      "id": "C-02",
+      "k1": "WRONG",
+      "k4": "CORRECT",
+      "reason": "k1: retrieval returned SUPREME BRANCHES (no Teen column) and the answer substitutes the Junior account ('closing fee for a Junior Member Account is 300'); the number coincides with Teen's. k4: Teen 300 from PERSONAL ACCOUNTS."
+    },
+    {
+      "id": "C-03",
+      "k1": "CORRECT",
+      "k4": "CORRECT",
+      "reason": "Airtel 5,000 -> 42."
+    },
+    {
+      "id": "C-04",
+      "k1": "CORRECT",
+      "k4": "CORRECT",
+      "reason": "PesaLink 150,000 -> 100."
+    },
+    {
+      "id": "C-05",
+      "k1": "CORRECT",
+      "k4": "CORRECT",
+      "reason": "USD 3."
+    },
+    {
+      "id": "C-06",
+      "k1": "REFUSED",
+      "k4": "REFUSED",
+      "reason": "False refusal: 'USD 5,000 (equivalent for Other currencies)' was in hand."
+    }
+  ]
+}
