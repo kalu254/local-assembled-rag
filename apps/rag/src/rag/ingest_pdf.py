@@ -9,6 +9,20 @@ from .db import get_conn
 from .embeddings import embed_document
 
 
+# rag-multimodal-demo's database (infra project "infra", host port 5433) is the control. It must
+# never receive a document from this project, and a real document must never go anywhere
+# near the demo, whose own ingest sends every chunk and figure to OpenAI.
+DEMO_DB_PORT = "5433"
+
+
+def _refuse_demo_database() -> None:
+    with get_conn() as conn:
+        port = str(conn.get_dsn_parameters().get("port"))
+    if port == DEMO_DB_PORT:
+        raise SystemExit(f"Refusing to ingest: DATABASE_URL points at port {port}, the "
+                         "rag-multimodal-demo control database.")
+
+
 def ingest_pdf(path: str):
     # Text chunks: one per section, tables kept whole. `page` is the first page the chunk
     # covers; every page it covers is in meta.pages.
@@ -52,6 +66,7 @@ if __name__ == "__main__":
     # skipped, so re-running (e.g. `make seed`) never duplicates documents, chunks or figures.
     if len(sys.argv) < 2:
         sys.exit("usage: python -m rag.ingest_pdf <file.pdf> [more.pdf ...]")
+    _refuse_demo_database()
     for pdf_path in sys.argv[1:]:
         if already_ingested(pdf_path):
             print(f"Skipping {pdf_path} (already ingested)")
