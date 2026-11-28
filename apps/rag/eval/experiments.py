@@ -25,7 +25,14 @@ PROMPT_BASELINE_M4 = (
     "sources are shown to the user separately. "
     "If the snippet does not answer the question, say you don't know."
 )
-PROMPT_CURRENT = main.SYSTEM_PROMPT  # commit 1c919f3: refusal given verbatim
+# Pinned: the single-snippet prompt of commit 1c919f3, as the M5 experiments ran it.
+# main.SYSTEM_PROMPT has since become the multi-source prompt.
+PROMPT_CURRENT = (
+    "You are a precise assistant. Answer using ONLY the provided snippet. "
+    "Do not include citations, document ids or page references in your answer; "
+    "sources are shown to the user separately. "
+    'If the snippet does not answer the question, reply with exactly: "I don\'t know."'
+)
 # Experiment 1a: the targeted instruction only.
 PROMPT_RANGE = PROMPT_CURRENT.replace(
     'If the snippet does not answer',

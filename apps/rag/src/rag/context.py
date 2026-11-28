@@ -26,6 +26,20 @@ def normalise_refusal_echo(text: str) -> tuple[str, bool]:
     return text, False
 
 
+def pack_sources(sources: list[tuple[str, dict]], max_chars_each: int = 6000) -> str:
+    """Formats every source the generator may read, each fenced and numbered so that one
+    cannot run into the next. Carries the section path (so the model can tell them apart)
+    but no doc id, so there is no marker to copy into the answer."""
+    n = len(sources)
+    blocks = []
+    for i, (kind, hit) in enumerate(sources, start=1):
+        body = (hit["text"] if kind == "text" else hit["caption_dense"])[:max_chars_each]
+        label = hit.get("section_path") or hit.get("title") or ("figure" if kind == "figure" else "text")
+        blocks.append(f"=== SOURCE {i} of {n}: {label} (page {hit['page']}) ===\n{body}\n"
+                      f"=== END SOURCE {i} ===")
+    return "\n\n".join(blocks)
+
+
 def pack_snippet(hit: dict, kind: str, max_chars: int = 6000) -> str:
     """Formats the single hit the generator is allowed to read.
 

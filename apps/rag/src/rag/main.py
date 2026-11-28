@@ -8,7 +8,7 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel
 from starlette.middleware.cors import CORSMiddleware
 
-from .context import normalise_refusal_echo, pack_snippet, strip_citation_markers
+from .context import normalise_refusal_echo, pack_sources, strip_citation_markers
 from .embeddings import embed_query
 from .generation import generate
 from .retrieval import search_text, search_figures
@@ -105,8 +105,8 @@ app.add_middleware(
 class QueryReq(BaseModel):
     query: str
     want_figures: bool = True
-    # Accepted for compatibility with existing callers but no longer used: /query returns
-    # at most one source.
+    # Accepted for compatibility with existing callers but ignored: the number of sources is
+    # RAG_MAX_SOURCES, set server-side.
     k: int = 10
 
 
@@ -116,13 +116,18 @@ def health():
 
 
 SYSTEM_PROMPT = (
-    "You are a precise assistant. Answer using ONLY the provided snippet. "
-    "Do not include citations, document ids or page references in your answer; "
-    "sources are shown to the user separately. "
-    # Spelled out as the exact reply: "say you don't know" was echoed back in the second
-    # person ("You don't know.") in 3 of 20 refusals during M4 calibration.
-    'If the snippet does not answer the question, reply with exactly: "I don\'t know."'
+    "You are a precise assistant. Answer using ONLY the provided sources. "
+    "Each source is a separate document section, fenced and numbered. "
+    "Do not include citations, document ids, source numbers or page references in your "
+    "answer; sources are shown to the user separately. "
+    # Verbatim refusal wording kept from the M5 winner (current prompt + Q8).
+    'If the sources do not answer the question, reply with exactly: "I don\'t know."'
 )
+
+# How many sources the generator may read. Default 1 keeps the response shape the app
+# contract promises (one source); MULTISOURCE.md chose 4 on the calibration set. Server-side
+# only: the request's `k` stays ignored, so a caller cannot widen the context.
+MAX_SOURCES = max(1, int(os.getenv("RAG_MAX_SOURCES", "1")))
 
 
 def _best_hit(qvec: list[float], want_figures: bool) -> tuple[str, dict] | None:
@@ -133,6 +138,14 @@ def _best_hit(qvec: list[float], want_figures: bool) -> tuple[str, dict] | None:
     if not candidates:
         return None
     return max(candidates, key=lambda c: c[1]["score"])
+
+
+def _candidates(qvec: list[float], want_figures: bool, k: int) -> list[tuple[str, dict]]:
+    """Top k across text and figures, best first."""
+    cands = [("text", h) for h in search_text(qvec, k=k)]
+    if want_figures:
+        cands += [("figure", h) for h in search_figures(qvec, k=k)]
+    return sorted(cands, key=lambda c: c[1]["score"], reverse=True)[:k]
 
 
 def _hit_id(hit: dict) -> str:
@@ -149,9 +162,11 @@ def _public(hit: dict) -> dict:
 def query(req: QueryReq, x_correlation_id: str | None = Header(default=None)):
     cid = x_correlation_id if x_correlation_id and _CORRELATION_ID.match(x_correlation_id) else "-"
     qvec = embed_query(req.query)
-    best = _best_hit(qvec, req.want_figures)
+    candidates = _candidates(qvec, req.want_figures, MAX_SOURCES)
+    best = candidates[0] if candidates else None
 
     # Never log the question: it can carry customer personal data (Kenya DPA 2019).
+    # The gate is on the BEST hit, which is what MIN_SCORE was derived on (top-1 scores).
     if best is None or best[1]["score"] < MIN_SCORE:
         log.info(
             "correlation_id=%s outcome=refused kind=%s doc_id=%s hit_id=%s score=%s min_score=%.3f",
@@ -164,20 +179,22 @@ def query(req: QueryReq, x_correlation_id: str | None = Header(default=None)):
         )
         return {"answer": REFUSAL_ANSWER, "text_hits": [], "figure_hits": []}
 
-    kind, hit = best
+    # Further sources must clear the same garbage filter on their own.
+    sources = [c for c in candidates if c[1]["score"] >= MIN_SCORE]
+    kind, hit = sources[0]
     log.info(
-        "correlation_id=%s outcome=answered kind=%s doc_id=%s hit_id=%s score=%.3f min_score=%.3f",
-        cid, kind, hit["doc_id"], _hit_id(hit), hit["score"], MIN_SCORE,
+        "correlation_id=%s outcome=answered kind=%s doc_id=%s hit_id=%s score=%.3f min_score=%.3f "
+        "n_sources=%d source_ids=%s source_scores=%s",
+        cid, kind, hit["doc_id"], _hit_id(hit), hit["score"], MIN_SCORE, len(sources),
+        ",".join(_hit_id(h) for _, h in sources), ",".join(f"{h['score']:.3f}" for _, h in sources),
     )
 
-    # The generator reads only the hit it is cited against, so the one returned source
-    # backs everything the answer says.
+    # CONTRACT: the response returns exactly the sources the generator was shown, in the
+    # order shown, and nothing else was available to it. With one source that source backs
+    # the whole answer; with several, no single source is claimed to back any sentence.
     messages = [
         {"role": "system", "content": SYSTEM_PROMPT},
-        {
-            "role": "user",
-            "content": f"Question: {req.query}\n\nSnippet:\n{pack_snippet(hit, kind)}",
-        },
+        {"role": "user", "content": f"Question: {req.query}\n\nSources:\n{pack_sources(sources)}"},
     ]
     answer, normalised = normalise_refusal_echo(strip_citation_markers(generate(messages)))
     if normalised:
@@ -185,6 +202,6 @@ def query(req: QueryReq, x_correlation_id: str | None = Header(default=None)):
 
     return {
         "answer": answer,
-        "text_hits": [_public(hit)] if kind == "text" else [],
-        "figure_hits": [_public(hit)] if kind == "figure" else [],
+        "text_hits": [_public(h) for k, h in sources if k == "text"],
+        "figure_hits": [_public(h) for k, h in sources if k == "figure"],
     }

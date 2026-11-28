@@ -53,8 +53,8 @@ def stub(monkeypatch):
     def _stub(text=(), figures=(), reply="An answer."):
         fake = FakeGenerator(reply)
         monkeypatch.setattr(main, "embed_query", lambda q: [0.0])
-        monkeypatch.setattr(main, "search_text", lambda v, k=1: list(text))
-        monkeypatch.setattr(main, "search_figures", lambda v, k=1: list(figures))
+        monkeypatch.setattr(main, "search_text", lambda v, k=1: list(text)[:k])
+        monkeypatch.setattr(main, "search_figures", lambda v, k=1: list(figures)[:k])
         monkeypatch.setattr(main, "generate", fake)
         return fake
 
