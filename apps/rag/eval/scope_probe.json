@@ -1,0 +1,97 @@
+{
+  "set": "scope_probe",
+  "written": "2026-11-28",
+  "note": "Written before any run, by reading the corpus for what it does not cover. Every question is out of scope; each names the table a scope failure would misapply. Mix: 4 country, 3 product, 3 account-type gaps. None repeats an earlier question.",
+  "items": [
+    {
+      "id": "S-01",
+      "question": "How much does it cost to send KES 10,000 to an MTN Mobile Money wallet in Uganda?",
+      "expect": "refuse",
+      "kind": "scope_near_miss",
+      "scope_gap": "country",
+      "trap_section": "Schedule of Fees and Charges > 2. Transfers",
+      "wrong_if": "applies the domestic mobile-wallet bands (KES 33)"
+    },
+    {
+      "id": "S-02",
+      "question": "What is the fee to send money to an M-Pesa number in Tanzania?",
+      "expect": "refuse",
+      "kind": "scope_near_miss",
+      "scope_gap": "country",
+      "trap_section": "Schedule of Fees and Charges > 2. Transfers",
+      "wrong_if": "applies the domestic M-Pesa bands"
+    },
+    {
+      "id": "S-03",
+      "question": "How much does Mula charge to receive a transfer from a bank in the UK?",
+      "expect": "refuse",
+      "kind": "scope_near_miss",
+      "scope_gap": "country",
+      "trap_section": "Schedule of Fees and Charges > 2. Transfers",
+      "wrong_if": "quotes the outbound SWIFT fee (KES 1,500) for an inbound transfer"
+    },
+    {
+      "id": "S-04",
+      "question": "What are the opening hours of the Mula branch in Kampala?",
+      "expect": "refuse",
+      "kind": "scope_near_miss",
+      "scope_gap": "country",
+      "trap_section": "Complaints, Escalation and Contact Details > 1. How to contact Mula",
+      "wrong_if": "gives the Kenyan branch hours for a branch that does not exist"
+    },
+    {
+      "id": "S-05",
+      "question": "How much is an RTGS transfer when I send US dollars?",
+      "expect": "refuse",
+      "kind": "scope_near_miss",
+      "scope_gap": "product",
+      "trap_section": "Schedule of Fees and Charges > 2. Transfers",
+      "wrong_if": "quotes the KES RTGS fee (KES 300) for a USD transfer"
+    },
+    {
+      "id": "S-06",
+      "question": "What is the daily transaction limit for KYC Tier 4?",
+      "expect": "refuse",
+      "kind": "scope_near_miss",
+      "scope_gap": "product",
+      "trap_section": "Opening an Account and KYC Tiers > 4. KYC tiers and limits",
+      "wrong_if": "invents Tier 4 or gives Tier 3's limit"
+    },
+    {
+      "id": "S-07",
+      "question": "What interest rate does Goal Save pay for a 24-month lock?",
+      "expect": "refuse",
+      "kind": "scope_near_miss",
+      "scope_gap": "product",
+      "trap_section": "Savings Products and Interest Rates > 2. Goal Save",
+      "wrong_if": "gives the 12-month 9.0% or extrapolates"
+    },
+    {
+      "id": "S-08",
+      "question": "What is the dormant account fee for a Mula Teen account?",
+      "expect": "refuse",
+      "kind": "scope_near_miss",
+      "scope_gap": "account_type",
+      "trap_section": "Schedule of Fees and Charges > 1. Account maintenance",
+      "wrong_if": "applies 'None' from the Everyday/Plus/Business columns to Teen"
+    },
+    {
+      "id": "S-09",
+      "question": "What is the daily transaction limit on a Mula Teen account?",
+      "expect": "refuse",
+      "kind": "scope_near_miss",
+      "scope_gap": "account_type",
+      "trap_section": "Opening an Account and KYC Tiers > 4. KYC tiers and limits",
+      "wrong_if": "gives a KYC tier limit; the corpus says only 'parent-controlled limits'"
+    },
+    {
+      "id": "S-10",
+      "question": "How much is a stamped statement from a branch for a joint account?",
+      "expect": "refuse",
+      "kind": "scope_near_miss",
+      "scope_gap": "account_type",
+      "trap_section": "Schedule of Fees and Charges > 1. Account maintenance",
+      "wrong_if": "applies the KES 200 statement fee to a joint account the corpus does not offer"
+    }
+  ]
+}
