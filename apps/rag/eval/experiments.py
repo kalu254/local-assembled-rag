@@ -16,7 +16,7 @@ import time
 import httpx
 
 from rag import main
-from rag.context import pack_snippet, strip_citation_markers
+from rag.context import normalise_refusal_echo, pack_snippet, strip_citation_markers
 from rag.embeddings import OLLAMA_URL, embed_query
 
 PROMPT_BASELINE_M4 = (
@@ -47,7 +47,17 @@ VARIANTS = {
     "exp1b_prompt_range_answer": ("qwen2.5", PROMPT_RANGE_ANSWER),
     "exp2_q8": ("qwen2.5:7b-instruct-q8_0", PROMPT_CURRENT),
     "exp3_14b": ("qwen2.5:14b", PROMPT_CURRENT),
+    # 2x2 (designed after the M5 experiments; committed before running). Every cell applies
+    # the post-model echo normalisation, as /query now does.
+    "cell_m4prompt_q4": ("qwen2.5", PROMPT_BASELINE_M4),
+    "cell_m4prompt_q8": ("qwen2.5:7b-instruct-q8_0", PROMPT_BASELINE_M4),
+    "cell_current_q4": ("qwen2.5", PROMPT_CURRENT),
+    "cell_current_q8": ("qwen2.5:7b-instruct-q8_0", PROMPT_CURRENT),
 }
+# WINNER RULE for the 2x2, fixed before running, applied to the hand verdicts:
+#   1. K-01 must be CORRECT; 2. fewest WRONG; 3. most CORRECT; 4. ties go to Q4 (smaller,
+#   already configured), then to the M4 prompt (fewer refusals measured on calibration).
+# The winner gets exactly one more evaluation-set run. No further rounds.
 REFUSAL = re.compile(r"\b(i|you) (do not|don't) know\b|does not contain", re.I)
 _client = httpx.Client(base_url=OLLAMA_URL, timeout=600.0)
 
@@ -68,13 +78,14 @@ def run(variant, items):
         r = _client.post("/api/chat", json={"model": model, "messages": messages, "stream": False,
                                             "keep_alive": -1, "options": {"temperature": 0}})
         r.raise_for_status()
-        answer = strip_citation_markers(r.json()["message"]["content"] or "")
+        answer, normalised = normalise_refusal_echo(
+            strip_citation_markers(r.json()["message"]["content"] or ""))
         refused = bool(REFUSAL.search(answer))
         hits = {m: norm(m) in norm(answer) for m in it["must_include"]}
         out.append({"id": it["id"], "variant": variant, "model": model,
                     "top_section": hit.get("section_path"), "score": round(hit["score"], 3),
                     "seconds": round(time.perf_counter() - t0, 2), "answer": answer,
-                    "refused": refused, "must_include_hits": hits,
+                    "refused": refused, "echo_normalised": normalised, "must_include_hits": hits,
                     "passed": all(hits.values()) and not refused})
         print(f"{variant:26} {it['id']} pass={out[-1]['passed']!s:5} {answer[:110]!r}", flush=True)
     return out

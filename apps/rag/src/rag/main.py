@@ -8,7 +8,7 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel
 from starlette.middleware.cors import CORSMiddleware
 
-from .context import pack_snippet, strip_citation_markers
+from .context import normalise_refusal_echo, pack_snippet, strip_citation_markers
 from .embeddings import embed_query
 from .generation import generate
 from .retrieval import search_text, search_figures
@@ -179,7 +179,9 @@ def query(req: QueryReq, x_correlation_id: str | None = Header(default=None)):
             "content": f"Question: {req.query}\n\nSnippet:\n{pack_snippet(hit, kind)}",
         },
     ]
-    answer = strip_citation_markers(generate(messages))
+    answer, normalised = normalise_refusal_echo(strip_citation_markers(generate(messages)))
+    if normalised:
+        log.info("correlation_id=%s refusal_echo_normalised=1", cid)
 
     return {
         "answer": answer,
