@@ -2,7 +2,7 @@ COMPOSE := docker compose -f infra/docker-compose.yml
 RAG_PORT := 8001
 RAG_URL := http://127.0.0.1:$(RAG_PORT)
 
-.PHONY: up down db rag web check seed
+.PHONY: up down db db-check rag web check seed
 
 # Everything in infra/ (pgvector + Adminer)
 up:
@@ -14,6 +14,11 @@ down:
 # Database only
 db:
 	$(COMPOSE) up -d db
+
+# Fails unless both vector indexes declared in infra/initdb/01_init.sql exist in the live
+# database. See infra/db-check.sh for why the file alone proves nothing.
+db-check:
+	@sh infra/db-check.sh
 
 # RAG API on loopback only. Reads apps/rag/.env (RAG_API_TOKEN, OPENAI_API_KEY, DATABASE_URL).
 # --app-dir src is needed because the rag package itself is not installed in the venv.

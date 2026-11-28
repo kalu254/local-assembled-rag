@@ -21,6 +21,13 @@ CREATE TABLE IF NOT EXISTS chunks (
     meta JSONB
     );
 CREATE INDEX IF NOT EXISTS idx_chunks_doc ON chunks(doc_id);
+-- HAZARD: ivfflat picks its list centroids from the rows present when the index is built.
+-- Built here, on an empty table, it has none to pick from (the NOTICE "ivfflat index created
+-- with little data" at init is this, not noise). Measured on the 22-chunk synthetic corpus
+-- at the default ivfflat.probes = 1, over five rebuilds: 4-8 of 35 nearest-neighbour queries
+-- returned no row at all and 24-29 of 35 returned the right top hit; HNSW, also built
+-- empty, got 35/35 in three rebuilds. A zero-row search is a refusal in /query. This file
+-- runs only on an empty volume, so `make db-check` is what proves the live database matches it.
 CREATE INDEX IF NOT EXISTS idx_chunks_embed ON chunks USING ivfflat (embedding
     vector_cosine_ops) WITH (lists = 100);
 -- Figures (image-derived)
