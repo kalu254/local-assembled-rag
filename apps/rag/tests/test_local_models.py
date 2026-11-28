@@ -72,6 +72,7 @@ def test_generate_posts_one_non_streamed_chat(monkeypatch):
     path, body = seen[0]
     assert path == "/api/chat" and body["stream"] is False and body["messages"] == msgs
     assert body["model"] == generation.ANSWER_MODEL
+    assert body["options"] == {"temperature": 0.0}
 
 
 def test_service_and_ingest_never_import_openai():

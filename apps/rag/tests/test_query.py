@@ -141,3 +141,19 @@ def test_missing_or_malformed_correlation_id_logs_dash(api, stub, caplog):
         post(api, headers={**AUTH, "X-Correlation-Id": "a" * 65})
     assert caplog.text.count("correlation_id=- ") == 3
     assert "injected" not in caplog.text
+
+
+def test_log_carries_the_hit_id_so_scores_join_to_what_was_retrieved(api, stub, caplog):
+    stub(text=[text_hit(0.45, chunk_id="chunk-7")])
+    with caplog.at_level(logging.INFO, logger="rag.retrieval"):
+        post(api)
+    assert "hit_id=chunk-7" in caplog.text
+
+
+def test_refusal_log_carries_hit_id_and_three_decimal_floor(api, stub, caplog, monkeypatch):
+    monkeypatch.setattr(main, "MIN_SCORE", 0.746)
+    stub(figures=[figure_hit(0.7, figure_id="fig-3")])
+    with caplog.at_level(logging.INFO, logger="rag.retrieval"):
+        post(api)
+    assert "outcome=refused" in caplog.text and "hit_id=fig-3" in caplog.text
+    assert "min_score=0.746" in caplog.text

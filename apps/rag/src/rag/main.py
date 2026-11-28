@@ -127,6 +127,11 @@ def _best_hit(qvec: list[float], want_figures: bool) -> tuple[str, dict] | None:
     return max(candidates, key=lambda c: c[1]["score"])
 
 
+def _hit_id(hit: dict) -> str:
+    """The chunk or figure id, so a logged score can be joined to what was retrieved."""
+    return str(hit.get("chunk_id") or hit.get("figure_id") or "-")
+
+
 def _public(hit: dict) -> dict:
     """The hit as it goes over the wire. Scores are logged, never returned."""
     return {k: v for k, v in hit.items() if k != "score"}
@@ -141,10 +146,11 @@ def query(req: QueryReq, x_correlation_id: str | None = Header(default=None)):
     # Never log the question: it can carry customer personal data (Kenya DPA 2019).
     if best is None or best[1]["score"] < MIN_SCORE:
         log.info(
-            "correlation_id=%s outcome=refused kind=%s doc_id=%s score=%s min_score=%.2f",
+            "correlation_id=%s outcome=refused kind=%s doc_id=%s hit_id=%s score=%s min_score=%.3f",
             cid,
             best[0] if best else "-",
             best[1]["doc_id"] if best else "-",
+            _hit_id(best[1]) if best else "-",
             f"{best[1]['score']:.3f}" if best else "-",
             MIN_SCORE,
         )
@@ -152,8 +158,8 @@ def query(req: QueryReq, x_correlation_id: str | None = Header(default=None)):
 
     kind, hit = best
     log.info(
-        "correlation_id=%s outcome=answered kind=%s doc_id=%s score=%.3f min_score=%.2f",
-        cid, kind, hit["doc_id"], hit["score"], MIN_SCORE,
+        "correlation_id=%s outcome=answered kind=%s doc_id=%s hit_id=%s score=%.3f min_score=%.3f",
+        cid, kind, hit["doc_id"], _hit_id(hit), hit["score"], MIN_SCORE,
     )
 
     # The generator reads only the hit it is cited against, so the one returned source
