@@ -127,6 +127,9 @@ SYSTEM_PROMPT = (
 # How many sources the generator may read. Default 1 keeps the response shape the app
 # contract promises (one source); MULTISOURCE.md chose 4 on the calibration set. Server-side
 # only: the request's `k` stays ignored, so a caller cannot widen the context.
+# CAVEAT: the default of 1 now runs under the multi-source prompt and fenced packing, not
+# M5's. Its only measurement (eval/results/ms_multisource.md, held-out k=1) had 3 WRONG on
+# multi-section questions. The default is less tested than it looks.
 MAX_SOURCES = max(1, int(os.getenv("RAG_MAX_SOURCES", "1")))
 
 
