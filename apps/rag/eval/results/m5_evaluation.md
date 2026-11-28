@@ -66,3 +66,41 @@ clean. Which way to trade is a product decision.
   **+0.001** (−0.017 to +0.063), higher in 13/24. The pipe format is **not** the cause, so
   reformatting tables would not move the scores. The gap comes from table content (one row's
   answer among many), not syntax.
+
+---
+
+# M5 experiments on `known_failures.json` (separate from the evaluation set)
+
+**Design** (committed before running, d14aee1): one variable per variant against the
+baseline, temperature 0, retrieval exactly as `/query`. K-01 is the primary case (KES 3,000
+to M-Pesa → KES 15). K-02..K-07 are the six evaluation failures that had the gold chunk
+retrieved; they are now contaminated for evaluation. Verdicts are by hand
+(`m5_experiment_verdicts.json`). The mechanical check both missed a correct answer (K-06)
+and passed a wrong one (K-04).
+
+| item | M4 prompt, Q4 | **baseline**: current prompt, Q4 | 1a: + range instruction | 1b: 1a + answer if present | **2: Q8**, current prompt |
+|---|---|---|---|---|---|
+| K-01 3,000 → KES 15 | WRONG "free" | WRONG "Free" | CORRECT | CORRECT | CORRECT |
+| K-02 800 → Free | CORRECT | refused | CORRECT | CORRECT | CORRECT |
+| K-03 Airtel 45,000 → 55 | CORRECT | refused | refused | refused | refused |
+| K-04 80,000 > cap | CORRECT | CORRECT | WRONG | WRONG | CORRECT |
+| K-05 PesaLink on Plus → free | WRONG "KES 50" | refused | CORRECT | CORRECT | refused |
+| K-06 QL fee on early repayment | CORRECT | refused | refused | CORRECT | refused |
+| K-07 Finmate approve loans | CORRECT | refused | refused | refused | refused |
+| **correct / wrong / refused** | 5 / 2 / 0 | 1 / 1 / 5 | 3 / 1 / 3 | 4 / 1 / 2 | **3 / 0 / 4** |
+
+**Experiment 3 (14B) was not run.** By the agreed order it runs only if 1 and 2 both fail on
+the primary case, and both fixed it.
+
+**Reading.**
+- **Two independent defects.**
+  1. Range lookup is a capacity or quantisation problem. Q8 fixes K-01 with no new error;
+     the range instruction also fixes it but makes a new WRONG on K-04.
+  2. The false refusals come from the prompt. The current prompt refuses 5/7 at Q4 and 4/7
+     at Q8; the M4 prompt refused none.
+- **Untested, and the next experiment I would propose:** Q8 with the M4 prompt (wording
+  leak aside) or with a refusal instruction that is less trigger-happy. It was not in the
+  committed design, so it was not run.
+- **Evidence is thin:** 7 items, each run once (deterministic at temperature 0). It points
+  the way; it is not a measurement of the rates.
+- **Latency is not measured here.** Q8 evicted Q4 from memory during the run.
