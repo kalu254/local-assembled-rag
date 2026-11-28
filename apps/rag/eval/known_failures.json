@@ -6,7 +6,7 @@
       "id": "K-01",
       "question": "How much is the fee to send KES 3,000 to M-Pesa?",
       "gold_sections": [
-        "Schedule of Fees and Charges > 2. Transfers"
+        "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
       ],
       "must_include": [
         "KES 15"
@@ -18,7 +18,7 @@
       "from": "E-A02",
       "question": "What's the fee to send KES 800 to my M-Pesa?",
       "gold_sections": [
-        "Schedule of Fees and Charges > 2. Transfers"
+        "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
       ],
       "must_include": [
         "free"
@@ -30,7 +30,7 @@
       "from": "E-A03",
       "question": "How much is it to send 45,000 shillings to an Airtel Money wallet?",
       "gold_sections": [
-        "Schedule of Fees and Charges > 2. Transfers"
+        "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
       ],
       "must_include": [
         "KES 55"
@@ -42,7 +42,8 @@
       "from": "E-A04",
       "question": "Can I send KES 80,000 to M-Pesa in one go, and what would it cost?",
       "gold_sections": [
-        "Schedule of Fees and Charges > 2. Transfers"
+        "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)",
+        "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > TRANSFER LIMITS AND QUOTES (TRANSFERS WITHIN KENYA)"
       ],
       "must_include": [
         "70,000"
@@ -54,7 +55,7 @@
       "from": "E-A05",
       "question": "I'm on Mula Plus. What does a PesaLink transfer to another bank cost me?",
       "gold_sections": [
-        "Schedule of Fees and Charges > 2. Transfers"
+        "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
       ],
       "must_include": [
         "free"
@@ -85,5 +86,8 @@
       ],
       "seen": "M5 evaluation (commit 4b60413), qwen2.5 Q4_K_M, new prompt: refused; gold retrieved."
     }
+  ],
+  "revisions": [
+    "2026-11-28 m9: gold/trap sections remapped to 02_mula_tariff_guide.pdf (eval/m9_gold_remap_proposal.json); no question, expectation or must_include changed."
   ]
 }

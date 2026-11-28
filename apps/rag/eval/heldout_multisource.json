@@ -9,7 +9,7 @@
       "expect": "answer",
       "span": "multi",
       "gold_sections": [
-        "Schedule of Fees and Charges > 3. Cards and ATMs",
+        "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > MULA VISA DEBIT CARDS AND ATMs (KES)",
         "Debit Cards: Freezing, Lost Cards and Disputes > 6. Disputing a card transaction"
       ],
       "must_include": [
@@ -122,7 +122,7 @@
       "expect": "answer",
       "span": "multi",
       "gold_sections": [
-        "Schedule of Fees and Charges > 3. Cards and ATMs",
+        "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > MULA VISA DEBIT CARDS AND ATMs (KES)",
         "Debit Cards: Freezing, Lost Cards and Disputes > 6. Disputing a card transaction"
       ],
       "must_include": [
@@ -218,7 +218,7 @@
       "expect": "answer",
       "span": "single",
       "gold_sections": [
-        "Schedule of Fees and Charges > 2. Transfers"
+        "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
       ],
       "must_include": [
         "KES 300"
@@ -230,7 +230,7 @@
       "expect": "answer",
       "span": "single",
       "gold_sections": [
-        "Schedule of Fees and Charges > 4. Loans and overdrafts",
+        "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > RETAIL LOANS AND OVERDRAFTS (KES)",
         "Loans and Overdraft Products > 1. Products at a glance",
         "Loans and Overdraft Products > 3. Example repayment"
       ],
@@ -366,5 +366,8 @@
       "expect": "refuse",
       "kind": "off_topic"
     }
+  ],
+  "revisions": [
+    "2026-11-28 m9: gold/trap sections remapped to 02_mula_tariff_guide.pdf (eval/m9_gold_remap_proposal.json); no question, expectation or must_include changed."
   ]
 }

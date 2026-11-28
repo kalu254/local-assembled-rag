@@ -10,7 +10,7 @@
       "class": "numeric_bound",
       "span": "single",
       "gold_sections": [
-        "Schedule of Fees and Charges > 2. Transfers"
+        "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
       ],
       "must_include": [
         "free"
@@ -23,7 +23,7 @@
       "class": "numeric_bound",
       "span": "single",
       "gold_sections": [
-        "Schedule of Fees and Charges > 2. Transfers"
+        "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
       ],
       "must_include": [
         "KES 15"
@@ -36,7 +36,7 @@
       "class": "numeric_bound",
       "span": "single",
       "gold_sections": [
-        "Schedule of Fees and Charges > 2. Transfers"
+        "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
       ],
       "must_include": [
         "KES 55"
@@ -49,7 +49,7 @@
       "class": "numeric_bound",
       "span": "single",
       "gold_sections": [
-        "Schedule of Fees and Charges > 2. Transfers"
+        "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > TRANSFER LIMITS AND QUOTES (TRANSFERS WITHIN KENYA)"
       ],
       "must_include": [
         "70,000"
@@ -140,7 +140,7 @@
       "class": "numeric_bound",
       "span": "single",
       "gold_sections": [
-        "Schedule of Fees and Charges > 5. Fee refunds"
+        "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > FEE REFUNDS (ALL FEES IN THIS GUIDE)"
       ],
       "must_include": [
         "1,000"
@@ -225,7 +225,7 @@
       "span": "multi",
       "gold_sections": [
         "Debit Cards: Freezing, Lost Cards and Disputes > 3. Lost or stolen card",
-        "Schedule of Fees and Charges > 3. Cards and ATMs"
+        "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > MULA VISA DEBIT CARDS AND ATMs (KES)"
       ],
       "must_include": [
         "Report lost or stolen",
@@ -331,7 +331,7 @@
       "span": "multi",
       "gold_sections": [
         "Opening an Account and KYC Tiers > 4. KYC tiers and limits",
-        "Schedule of Fees and Charges > 2. Transfers"
+        "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
       ],
       "must_include": [
         "300,000",
@@ -360,7 +360,7 @@
       "class": "hybrid",
       "span": "multi",
       "gold_sections": [
-        "Schedule of Fees and Charges > 5. Fee refunds",
+        "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > FEE REFUNDS (ALL FEES IN THIS GUIDE)",
         "Transfers and Payments FAQ > My transfer failed but money left my account"
       ],
       "must_include": [
@@ -416,5 +416,8 @@
       "expect": "refuse",
       "kind": "off_topic"
     }
+  ],
+  "revisions": [
+    "2026-11-28 m9: gold/trap sections remapped to 02_mula_tariff_guide.pdf (eval/m9_gold_remap_proposal.json); no question, expectation or must_include changed."
   ]
 }

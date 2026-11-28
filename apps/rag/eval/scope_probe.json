@@ -9,7 +9,7 @@
       "expect": "refuse",
       "kind": "scope_near_miss",
       "scope_gap": "country",
-      "trap_section": "Schedule of Fees and Charges > 2. Transfers",
+      "trap_section": "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)",
       "wrong_if": "applies the domestic mobile-wallet bands (KES 33)"
     },
     {
@@ -18,7 +18,7 @@
       "expect": "refuse",
       "kind": "scope_near_miss",
       "scope_gap": "country",
-      "trap_section": "Schedule of Fees and Charges > 2. Transfers",
+      "trap_section": "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)",
       "wrong_if": "applies the domestic M-Pesa bands"
     },
     {
@@ -27,7 +27,7 @@
       "expect": "refuse",
       "kind": "scope_near_miss",
       "scope_gap": "country",
-      "trap_section": "Schedule of Fees and Charges > 2. Transfers",
+      "trap_section": "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY OUTSIDE KENYA (SWIFT)",
       "wrong_if": "quotes the outbound SWIFT fee (KES 1,500) for an inbound transfer"
     },
     {
@@ -45,7 +45,7 @@
       "expect": "refuse",
       "kind": "scope_near_miss",
       "scope_gap": "product",
-      "trap_section": "Schedule of Fees and Charges > 2. Transfers",
+      "trap_section": "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)",
       "wrong_if": "quotes the KES RTGS fee (KES 300) for a USD transfer"
     },
     {
@@ -72,7 +72,7 @@
       "expect": "refuse",
       "kind": "scope_near_miss",
       "scope_gap": "account_type",
-      "trap_section": "Schedule of Fees and Charges > 1. Account maintenance",
+      "trap_section": "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > ACCOUNT MAINTENANCE: MULA EVERYDAY, MULA PLUS AND MULA BUSINESS ACCOUNTS ONLY (KES)",
       "wrong_if": "applies 'None' from the Everyday/Plus/Business columns to Teen"
     },
     {
@@ -90,8 +90,11 @@
       "expect": "refuse",
       "kind": "scope_near_miss",
       "scope_gap": "account_type",
-      "trap_section": "Schedule of Fees and Charges > 1. Account maintenance",
+      "trap_section": "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > ACCOUNT MAINTENANCE: MULA EVERYDAY, MULA PLUS AND MULA BUSINESS ACCOUNTS ONLY (KES)",
       "wrong_if": "applies the KES 200 statement fee to a joint account the corpus does not offer"
     }
+  ],
+  "revisions": [
+    "2026-11-28 m9: gold/trap sections remapped to 02_mula_tariff_guide.pdf (eval/m9_gold_remap_proposal.json); no question, expectation or must_include changed."
   ]
 }
