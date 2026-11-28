@@ -11,12 +11,17 @@ from rag.chunking import Chunk, _Para, _Table, chunk_pdf, pack_section
 
 CORPUS = Path(__file__).resolve().parents[1] / "training_data"
 PDFS = sorted(CORPUS.glob("*.pdf"))
+# The superseded two-page fees schedule: still the right fixture for chunker behaviour across
+# page breaks, and the reference the new tariff guide must preserve verbatim.
+OLD_FEES = Path(__file__).resolve().parents[1] / "corpus" / "superseded" / "02_mula_fees_and_charges.pdf"
 
 
 @pytest.fixture(scope="module")
 def chunks() -> dict[str, list[Chunk]]:
     assert len(PDFS) == 10
-    return {p.name: chunk_pdf(str(p)) for p in PDFS}
+    out = {p.name: chunk_pdf(str(p)) for p in PDFS}
+    out[OLD_FEES.name] = chunk_pdf(str(OLD_FEES))
+    return out
 
 
 def _holding(chunks, name, *needles):
@@ -73,7 +78,10 @@ def test_no_table_row_appears_in_two_chunks(chunks):
         rows = []
         for c in cs:
             for table in (b for b in c.text.split("\n\n") if " | " in b):
-                rows.extend(table.splitlines()[1:])
+                lines = table.splitlines()
+                # Skip a leading title row (one non-empty cell), then the column-header row.
+                titled = len([x for x in lines[0].split(" | ") if x.strip()]) == 1
+                rows.extend(lines[2:] if titled else lines[1:])
         assert len(rows) == len(set(rows))
 
 
@@ -174,3 +182,44 @@ def test_equity_business_rows_are_never_under_the_personal_header_alone(equity):
 def test_equity_document_note_is_kept_in_the_preamble(equity):
     pre = [c for c in equity[0] if " > " not in c.section_path]
     assert pre and "All charges are exclusive of taxes" in pre[0].text
+
+
+# --- the Mula tariff guide (training_data/02_mula_tariff_guide.pdf, built by corpus/) -------
+
+GUIDE = CORPUS / "02_mula_tariff_guide.pdf"
+
+
+def test_tariff_guide_preserves_every_old_cell_sentence_and_figure():
+    import re
+    import pdfplumber
+    from rag.chunking import _read_blocks
+    new_text = " ".join(" ".join(c.text.split()) for c in chunk_pdf(str(GUIDE)))
+    with pdfplumber.open(str(OLD_FEES)) as pdf:
+        _, blocks = _read_blocks(pdf)
+    cells = {c for k, b in blocks if k == "table" for r in b.rows for c in r if c}
+    sentences = [x.strip() for k, b in blocks if k == "para"
+                 for x in re.split(r"(?<=[.!?])\s+", b.text) if x.strip()]
+    assert [c for c in cells if c not in new_text] == []
+    assert [x for x in sentences if " ".join(x.split()) not in new_text] == [
+        "Figure 1: Transfer fees by amount and channel."]  # caption of a never-ingested image
+    num = re.compile(r"\d[\d,]*(?:\.\d+)?%?")
+    old_text = " ".join(c.text for c in chunk_pdf(str(OLD_FEES)))
+    assert set(num.findall(new_text)) <= set(num.findall(old_text))
+
+
+def test_tariff_guide_is_one_page_with_a_section_per_scoped_table():
+    import pdfplumber
+    with pdfplumber.open(str(GUIDE)) as pdf:
+        assert len(pdf.pages) == 1
+    cs = chunk_pdf(str(GUIDE))
+    assert [c.section_path.split(" > ")[-1] for c in cs[1:]] == [
+        "ACCOUNT MAINTENANCE: MULA EVERYDAY, MULA PLUS AND MULA BUSINESS ACCOUNTS ONLY (KES)",
+        "SEND MONEY WITHIN KENYA (KES)", "SEND MONEY OUTSIDE KENYA (SWIFT)",
+        "TRANSFER LIMITS AND QUOTES (TRANSFERS WITHIN KENYA)", "MULA VISA DEBIT CARDS AND ATMs (KES)",
+        "RETAIL LOANS AND OVERDRAFTS (KES)", "FEE REFUNDS (ALL FEES IN THIS GUIDE)"]
+
+
+def test_tariff_guide_says_it_is_synthetic_in_the_preamble():
+    pre = chunk_pdf(str(GUIDE))[0]
+    assert " > " not in pre.section_path
+    assert "SYNTHETIC TEST CORPUS" in pre.text and "not a published tariff" in pre.text

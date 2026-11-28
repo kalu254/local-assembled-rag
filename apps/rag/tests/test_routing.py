@@ -83,6 +83,6 @@ def test_chunker_flags_table_chunks_and_only_those():
             assert c.has_table == any(
                 len(b.splitlines()) > 1 and all(" | " in l for l in b.splitlines())
                 for b in c.text.split("\n\n")), c.section_path
-    fees = {c.section_path: c.has_table for c in chunk_pdf(str(CORPUS / "02_mula_fees_and_charges.pdf"))}
-    assert fees["Schedule of Fees and Charges > 2. Transfers"] is True
-    assert fees["Schedule of Fees and Charges > 5. Fee refunds"] is False
+    guide = {c.section_path.split(" > ")[-1]: c.has_table for c in chunk_pdf(str(CORPUS / "02_mula_tariff_guide.pdf"))}
+    assert guide["SEND MONEY WITHIN KENYA (KES)"] is True
+    assert guide["MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE"] is False  # preamble

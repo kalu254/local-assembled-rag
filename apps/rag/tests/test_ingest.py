@@ -6,7 +6,7 @@ import pytest
 
 from rag import embeddings, ingest_pdf
 
-FEES = str(Path(__file__).resolve().parents[1] / "training_data" / "02_mula_fees_and_charges.pdf")
+FEES = str(Path(__file__).resolve().parents[1] / "training_data" / "02_mula_tariff_guide.pdf")
 
 
 class FakeDB:
@@ -66,7 +66,7 @@ def test_success_writes_the_document_then_every_chunk(db, monkeypatch):
     monkeypatch.setattr(ingest_pdf, "embed_document", lambda t: [0.0] * 768)
     ingest_pdf.ingest_pdf(FEES)
     assert db.executed[0] == "documents(doc_id,"
-    assert db.executed[1:] == ["chunks(chunk_id,"] * 6
+    assert db.executed[1:] == ["chunks(chunk_id,"] * 8
 
 
 @pytest.mark.parametrize("raw, sent", [(None, None), ("", None), ("-1", -1), ("0", 0),
