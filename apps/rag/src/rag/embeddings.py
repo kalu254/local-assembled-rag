@@ -17,7 +17,20 @@ EMBED_MODEL = os.getenv("EMBED_MODEL", "nomic-embed-text")
 EMBED_DIM = 768  # must match vector(768) in infra/initdb/01_init.sql
 # Unset means Ollama's default. How long models stay resident is a production setting:
 # a model that has unloaded costs the next request a reload (2.59 s measured on the M5).
-KEEP_ALIVE = os.getenv("OLLAMA_KEEP_ALIVE") or None
+
+
+def _keep_alive(raw: str | None) -> str | int | None:
+    """A bare number must go to Ollama as a JSON number: the string "-1" is a 400
+    ("missing unit in duration"), measured. Durations with a unit ("30m") stay strings."""
+    if not raw:
+        return None
+    try:
+        return int(raw)
+    except ValueError:
+        return raw
+
+
+KEEP_ALIVE = _keep_alive(os.getenv("OLLAMA_KEEP_ALIVE"))
 
 _QUERY_PREFIX = "search_query: "
 _DOCUMENT_PREFIX = "search_document: "

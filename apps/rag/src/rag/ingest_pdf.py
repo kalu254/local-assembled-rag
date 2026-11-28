@@ -9,27 +9,29 @@ from .db import get_conn
 from .embeddings import embed_document
 
 
-def insert(sql, params):
-    with get_conn() as conn, conn.cursor() as cur:
-        cur.execute(sql, params)
-
-
 def ingest_pdf(path: str):
-    doc_id = uuid.uuid4()
-    insert("INSERT INTO documents(doc_id, title, source_uri) VALUES (%s,%s,%s)",
-           (str(doc_id), Path(path).name, str(Path(path).resolve())))
-    print(f"Ingested {path}")
-    # text chunks: one per section, tables kept whole. `page` is the first page the chunk
+    # Text chunks: one per section, tables kept whole. `page` is the first page the chunk
     # covers; every page it covers is in meta.pages.
+    #
+    # Every chunk is embedded before anything is written, and the document row and its
+    # chunks go in one transaction. Previously the document row was inserted first, so a
+    # failed embedding left a document with no chunks that already_ingested then skipped
+    # on every later run: an empty document that looked ingested.
     chunks = chunk_pdf(path)
-    for chunk in chunks:
-        emb = embed_document(chunk.text)
-        insert(
-            "INSERT INTO chunks(chunk_id, doc_id, page, section_path, text, embedding, meta) "
-            "VALUES (%s,%s,%s,%s,%s,%s,%s)",
-            (str(uuid.uuid4()), str(doc_id), chunk.page, chunk.section_path, chunk.text, emb,
-             Json({"pages": chunk.pages}))
-        )
+    vectors = [embed_document(chunk.text) for chunk in chunks]
+
+    doc_id = uuid.uuid4()
+    with get_conn() as conn, conn.cursor() as cur:
+        cur.execute("INSERT INTO documents(doc_id, title, source_uri) VALUES (%s,%s,%s)",
+                    (str(doc_id), Path(path).name, str(Path(path).resolve())))
+        for chunk, emb in zip(chunks, vectors):
+            cur.execute(
+                "INSERT INTO chunks(chunk_id, doc_id, page, section_path, text, embedding, meta) "
+                "VALUES (%s,%s,%s,%s,%s,%s,%s)",
+                (str(uuid.uuid4()), str(doc_id), chunk.page, chunk.section_path, chunk.text,
+                 emb, Json({"pages": chunk.pages}))
+            )
+    print(f"Ingested {path}")
 
     # Figures are not ingested until a local vision model replaces caption_vlm (M6): the
     # captioner sends page images to OpenAI, which this service must not do. The figures
