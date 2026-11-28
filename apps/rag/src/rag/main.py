@@ -132,6 +132,25 @@ SYSTEM_PROMPT = (
 # multi-section questions. The default is less tested than it looks.
 MAX_SOURCES = max(1, int(os.getenv("RAG_MAX_SOURCES", "1")))
 
+# Table-aware routing (eval/ROUTING.md). Numeric comparisons against a bound in a table were
+# misread when the table sat among other sources, so a table-backed query can be answered
+# from its table alone:
+#   none       - always up to MAX_SOURCES
+#   best_table - one source if the best hit has a table
+#   any_table  - one source if any candidate (up to MAX_SOURCES, above the floor) has one
+SOURCE_ROUTING = os.getenv("RAG_SOURCE_ROUTING", "none")
+if SOURCE_ROUTING not in ("none", "best_table", "any_table"):
+    raise RuntimeError(f"RAG_SOURCE_ROUTING={SOURCE_ROUTING!r}: expected none, best_table or any_table")
+
+
+def _route(sources: list[tuple[str, dict]]) -> tuple[list[tuple[str, dict]], bool]:
+    """Returns (sources to show, routed). sources are best first and already above the floor."""
+    if SOURCE_ROUTING == "best_table" and sources[0][1].get("has_table"):
+        return sources[:1], len(sources) > 1
+    if SOURCE_ROUTING == "any_table" and any(h.get("has_table") for _, h in sources):
+        return sources[:1], len(sources) > 1
+    return sources, False
+
 
 def _best_hit(qvec: list[float], want_figures: bool) -> tuple[str, dict] | None:
     """The single best candidate across text and figures, before the cut-off."""
@@ -156,9 +175,13 @@ def _hit_id(hit: dict) -> str:
     return str(hit.get("chunk_id") or hit.get("figure_id") or "-")
 
 
+# Retrieval fields that are internal: logged or used for routing, never on the wire.
+_INTERNAL = {"score", "has_table"}
+
+
 def _public(hit: dict) -> dict:
     """The hit as it goes over the wire. Scores are logged, never returned."""
-    return {k: v for k, v in hit.items() if k != "score"}
+    return {k: v for k, v in hit.items() if k not in _INTERNAL}
 
 
 @app.post("/query", dependencies=[Depends(require_token)])
@@ -183,13 +206,14 @@ def query(req: QueryReq, x_correlation_id: str | None = Header(default=None)):
         return {"answer": REFUSAL_ANSWER, "text_hits": [], "figure_hits": []}
 
     # Further sources must clear the same garbage filter on their own.
-    sources = [c for c in candidates if c[1]["score"] >= MIN_SCORE]
+    sources, routed = _route([c for c in candidates if c[1]["score"] >= MIN_SCORE])
     kind, hit = sources[0]
     log.info(
         "correlation_id=%s outcome=answered kind=%s doc_id=%s hit_id=%s score=%.3f min_score=%.3f "
-        "n_sources=%d source_ids=%s source_scores=%s",
+        "n_sources=%d source_ids=%s source_scores=%s routed=%d",
         cid, kind, hit["doc_id"], _hit_id(hit), hit["score"], MIN_SCORE, len(sources),
         ",".join(_hit_id(h) for _, h in sources), ",".join(f"{h['score']:.3f}" for _, h in sources),
+        int(routed),
     )
 
     # CONTRACT: the response returns exactly the sources the generator was shown, in the

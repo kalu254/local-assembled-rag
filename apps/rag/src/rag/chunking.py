@@ -40,6 +40,9 @@ class Chunk:
     page: int
     pages: list[int]
     section_path: str
+    # True if any block the chunker classified as a table is in this chunk. Stored in
+    # meta.has_table so /query can route table-backed questions (eval/ROUTING.md).
+    has_table: bool = False
 
 
 @dataclass
@@ -242,6 +245,7 @@ def pack_section(path: str, heading: str | None, blocks: list, max_words: int) -
                 page=pages[0],
                 pages=pages,
                 section_path=path,
+                has_table=any(isinstance(p, _Table) for p in g),
             )
         )
     return chunks

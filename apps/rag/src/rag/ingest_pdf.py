@@ -29,7 +29,7 @@ def ingest_pdf(path: str):
                 "INSERT INTO chunks(chunk_id, doc_id, page, section_path, text, embedding, meta) "
                 "VALUES (%s,%s,%s,%s,%s,%s,%s)",
                 (str(uuid.uuid4()), str(doc_id), chunk.page, chunk.section_path, chunk.text,
-                 emb, Json({"pages": chunk.pages}))
+                 emb, Json({"pages": chunk.pages, "has_table": chunk.has_table}))
             )
     print(f"Ingested {path}")
 
