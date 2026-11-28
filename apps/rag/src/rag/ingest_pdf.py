@@ -31,7 +31,10 @@ def ingest_pdf(path: str):
     # chunks go in one transaction. Previously the document row was inserted first, so a
     # failed embedding left a document with no chunks that already_ingested then skipped
     # on every later run: an empty document that looked ingested.
-    chunks = chunk_pdf(path)
+    skipped: list[str] = []
+    chunks = chunk_pdf(path, skipped=skipped)
+    for msg in skipped:
+        print(f"WARNING SKIPPED TABLE: {msg}", file=sys.stderr)
     vectors = [embed_document(chunk.text) for chunk in chunks]
 
     doc_id = uuid.uuid4()

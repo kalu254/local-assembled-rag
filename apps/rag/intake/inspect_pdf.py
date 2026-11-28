@@ -57,7 +57,9 @@ def main(path):
     print(f"\n== chunker view: title={title!r}; headings detected {len(heads)}")
     for h in heads[:40]:
         print("  H:", h[:100])
-    chunks = chunk_pdf(path)
+    skipped = []
+    chunks = chunk_pdf(path, skipped=skipped)
+    print("\n== SKIPPED TABLES (not ingested):", *(skipped or ["none"]), sep="\n  ")
     print(f"\n== chunks {len(chunks)}; with tables {sum(c.has_table for c in chunks)}; "
           f"words min/median/max {sorted(len(c.text.split()) for c in chunks)[0]}/"
           f"{sorted(len(c.text.split()) for c in chunks)[len(chunks)//2]}/"

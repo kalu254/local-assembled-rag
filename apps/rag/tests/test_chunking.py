@@ -124,10 +124,53 @@ def test_a_table_is_kept_whole_rather_than_shared_with_neighbours():
     assert len(holding) == 1 and "r9 | x" in holding[0].text
 
 
-def test_a_table_too_big_alone_splits_by_rows_repeating_its_header():
+def test_a_table_larger_than_max_words_but_embeddable_stays_whole():
     table = _Table([["key", "value"]] + [[f"r{i}", _words(8)] for i in range(12)], [3])
     out = pack_section("Doc > H", "H", [table], max_words=40)
-    assert len(out) > 1
-    assert all("key | value" in c.text for c in out)
-    seen = [line for c in out for line in c.text.splitlines() if line.startswith("r")]
-    assert len(seen) == 12 and len(set(seen)) == 12
+    assert len(out) == 1 and all(f"r{i} |" in out[0].text for i in range(12))
+
+
+def test_a_table_too_large_to_embed_is_skipped_and_reported_never_split(monkeypatch):
+    import rag.chunking as ch
+    monkeypatch.setattr(ch, "TABLE_MAX_WORDS", 50)
+    table = _Table([["Item", "Fee"]] + [[f"r{i}", _words(8)] for i in range(12)], [2])
+    skipped = []
+    out = pack_section("Doc > H", "H", [_Para(_words(10), 2), table], max_words=500, skipped=skipped)
+    assert all("r0 |" not in c.text for c in out)
+    assert len(skipped) == 1 and "NOT ingested" in skipped[0] and "Item | Fee" in skipped[0]
+
+
+# --- the real document (real_documents/, public Equity Bank (Kenya) tariff guide) ----------
+
+EQUITY = Path(__file__).resolve().parents[1] / "real_documents" / "equity_ke_tariff_guide_2025-02.pdf"
+
+
+@pytest.fixture(scope="module")
+def equity():
+    skipped = []
+    return chunk_pdf(str(EQUITY), skipped=skipped), skipped
+
+
+def test_equity_page_frame_is_not_taken_for_a_table(equity):
+    chunks, skipped = equity
+    # The poster's border was detected as a 2x2 "table" holding the whole page (2,774 words).
+    assert max(len(c.text.split()) for c in chunks) < 1000 and skipped == []
+
+
+def test_equity_headless_document_gets_sections_from_table_titles(equity):
+    paths = {c.section_path.split(" > ")[-1] for c in equity[0]}
+    for title in ("PERSONAL ACCOUNTS", "DEBIT CARDS", "PESALINK", "MOBILE MONEY WALLET (Telco charges apply)"):
+        assert title in paths
+
+
+def test_equity_business_rows_are_never_under_the_personal_header_alone(equity):
+    # Splitting the accounts table by "repeat row 1" put business rows under the personal
+    # header. Every chunk that has business-account rows must carry the BUSINESS ACCOUNTS row.
+    for c in equity[0]:
+        if "INSTITUTION ACCOUNT" in c.text:
+            assert "BUSINESS ACCOUNTS" in c.text
+
+
+def test_equity_document_note_is_kept_in_the_preamble(equity):
+    pre = [c for c in equity[0] if " > " not in c.section_path]
+    assert pre and "All charges are exclusive of taxes" in pre[0].text

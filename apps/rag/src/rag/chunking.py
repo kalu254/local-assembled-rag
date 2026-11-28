@@ -30,6 +30,11 @@ _CID_MAP = {"(cid:127)": "•"}
 
 # Lines whose top is this close to the bottom edge are running footers ("... Page 2").
 _FOOTER_MARGIN = 50
+# A table is split only if it alone would overflow the embedder (nomic-embed-text, 2,048
+# tokens). Measured on table chunks of both corpora: 1.16-1.54 tokens per word, so 1,000
+# words is ~1,540 tokens at the densest, with headroom. Splitting a table repeats its first
+# row as a header, which is wrong for tables with internal sub-headers.
+TABLE_MAX_WORDS = 1000
 _NUMBERED_STEP = re.compile(r"^\d+\s")
 _SENTENCE_END = re.compile(r"(?<=[.!?])\s+")
 
@@ -111,11 +116,32 @@ def _read_blocks(pdf) -> tuple[str, list[tuple[str, object]]]:
     sizes = Counter(round(ch["size"], 1) for p in pdf.pages for ch in p.chars)
     body_size = sizes.most_common(1)[0][0] if sizes else 10.0
 
+    # A bottom-margin line is a running footer only if it repeats (digits ignored, so "Page 2"
+    # matches "Page 1") on at least two pages. Otherwise it is a document-level note, kept for
+    # the preamble: the one-page Equity poster states "All charges are exclusive of taxes |
+    # Revised in February 2025" there, which applies to every table.
+    def _footer_key(text):
+        return re.sub(r"\d+", "#", _clean_text(text))
+    margin_lines = Counter()
+    for page in pdf.pages:
+        # Glyphs first: pdfplumber caches extracted text, so any extraction before this
+        # would freeze the unfixed glyphs ("Help fi Report") for the rest of the run.
+        _fix_glyphs(page)
+        for key in {_footer_key(l["text"]) for l in page.extract_text_lines()
+                    if l["top"] > page.height - _FOOTER_MARGIN}:
+            margin_lines[key] += 1
+
     title = ""
     out: list[tuple[str, object]] = []
     for pnum, page in enumerate(pdf.pages, start=1):
-        _fix_glyphs(page)
         tables = page.find_tables()
+        # A "table" whose region encloses other detected tables is a page frame, not a table:
+        # on the Equity tariff poster the outer border is detected as a 2x2 table holding the
+        # whole page's text (2,774 words) and duplicating every real table inside it.
+        def _encloses(a, b):
+            return a is not b and a.bbox[0] <= b.bbox[0] + 1 and a.bbox[1] <= b.bbox[1] + 1 \
+                and a.bbox[2] >= b.bbox[2] - 1 and a.bbox[3] >= b.bbox[3] - 1
+        tables = [t for t in tables if not any(_encloses(t, u) for u in tables)]
         boxes = [t.bbox for t in tables]
         items: list[tuple[float, str, object]] = []
 
@@ -125,18 +151,28 @@ def _read_blocks(pdf) -> tuple[str, list[tuple[str, object]]]:
             if rows:
                 items.append((t.bbox[1], "table", _Table(rows, [pnum])))
 
-        lines = page.extract_text_lines()
-        if pnum == 1 and lines:
-            largest = max(round(l["chars"][0]["size"], 1) for l in lines)
-            title_lines = [l for l in lines if round(l["chars"][0]["size"], 1) == largest]
+        # Exclude table regions character by character, not line by line: on a multi-column
+        # layout one text line runs across several columns, and a line-level test let a whole
+        # page of table text leak into the prose (Equity tariff guide: one 2,774-word chunk).
+        def _outside_tables(obj, boxes=boxes):
+            if obj.get("object_type") != "char":
+                return True
+            return not any(b[0] - 1 <= obj["x0"] and obj["x1"] <= b[2] + 1 and
+                           b[1] - 1 <= obj["top"] and obj["bottom"] <= b[3] + 1 for b in boxes)
+
+        all_lines = page.extract_text_lines()
+        lines = page.filter(_outside_tables).extract_text_lines() if boxes else all_lines
+        if pnum == 1 and all_lines:
+            largest = max(round(l["chars"][0]["size"], 1) for l in all_lines)
+            title_lines = [l for l in all_lines if round(l["chars"][0]["size"], 1) == largest]
             title = _clean_text(" ".join(l["text"] for l in title_lines))
 
         prev_bottom = None
         for line in lines:
             top, bottom = line["top"], line["bottom"]
             if top > page.height - _FOOTER_MARGIN:
-                continue
-            if any(b[1] - 1 <= top <= b[3] + 1 for b in boxes):
+                if margin_lines[_footer_key(line["text"])] < 2 and _clean_text(line["text"]):
+                    out.append(("note", _Para(_clean_text(line["text"]), pnum)))
                 continue
             text = _clean_text(line["text"])
             if not text or (pnum == 1 and text == title):
@@ -166,11 +202,32 @@ def _read_blocks(pdf) -> tuple[str, list[tuple[str, object]]]:
     return title, out
 
 
+def _table_title(table: "_Table") -> str | None:
+    """The table's own title, if its first cell reads as one (mostly capitals)."""
+    first = table.rows[0][0] if table.rows and table.rows[0] else ""
+    # Judge the part before any parenthetical: "MOBILE MONEY WALLET (Telco charges apply)".
+    letters = [ch for ch in first.split("(")[0] if ch.isalpha()]
+    if len(letters) >= 3 and sum(ch.isupper() for ch in letters) / len(letters) >= 0.8:
+        return first
+    return None
+
+
 def _sections(blocks: list[tuple[str, object]]) -> list[_Section]:
+    # A document with no detectable headings (e.g. a one-page tariff poster whose section
+    # titles are body-size first rows of its tables) gets one section per titled table, so
+    # section_path carries the table's own title instead of only the document's.
+    headless = not any(kind == "heading" for kind, _ in blocks)
     sections = [_Section(heading=None)]
     for kind, block in blocks:
+        if kind == "note":
+            sections[0].blocks.append(block)
+            continue
         if kind == "heading":
             sections.append(_Section(heading=block))
+            continue
+        if headless and kind == "table" and _table_title(block):
+            sections.append(_Section(heading=_table_title(block)))
+            sections[-1].blocks.append(block)
             continue
         current = sections[-1]
         last = current.blocks[-1] if current.blocks else None
@@ -212,7 +269,8 @@ def _split_oversized(block, max_words: int) -> list:
     return parts
 
 
-def pack_section(path: str, heading: str | None, blocks: list, max_words: int) -> list[Chunk]:
+def pack_section(path: str, heading: str | None, blocks: list, max_words: int,
+                 skipped: list[str] | None = None) -> list[Chunk]:
     """Packs one section's blocks into chunks of at most max_words, at block boundaries.
 
     Each chunk starts with the section heading so it stands on its own for the embedder and
@@ -223,7 +281,20 @@ def pack_section(path: str, heading: str | None, blocks: list, max_words: int) -
     budget = max(max_words - len(head.split()), 1)
     pieces = []
     for b in blocks:
-        pieces.extend(_split_oversized(b, budget) if b.words() > budget else [b])
+        if isinstance(b, _Table):
+            if b.words() > TABLE_MAX_WORDS:
+                # Splitting a table needs the right header for every part, and "repeat row 1"
+                # is wrong for tables with internal sub-headers: it put Equity's business
+                # account rows under the personal-account header. A fee table under the wrong
+                # header is worse than an absent one, so it is skipped and reported, never split.
+                if skipped is not None:
+                    skipped.append(f"{path}: table of {b.words()} words on page(s) {b.pages} "
+                                   f"exceeds {TABLE_MAX_WORDS} and was NOT ingested "
+                                   f"(first row: {' | '.join(b.rows[0])[:80]!r})")
+                continue
+            pieces.append(b)
+        else:
+            pieces.extend(_split_oversized(b, budget) if b.words() > budget else [b])
 
     groups, current, used = [], [], 0
     for p in pieces:
@@ -251,11 +322,13 @@ def pack_section(path: str, heading: str | None, blocks: list, max_words: int) -
     return chunks
 
 
-def chunk_pdf(path: str, max_words: int = 500) -> list[Chunk]:
+def chunk_pdf(path: str, max_words: int = 500, skipped: list[str] | None = None) -> list[Chunk]:
+    """Chunks a PDF. Tables too large to embed are not ingested; each is described in
+    `skipped` (pass a list to receive them) and the caller must report them."""
     with pdfplumber.open(path) as pdf:
         title, blocks = _read_blocks(pdf)
     chunks: list[Chunk] = []
     for section in _sections(blocks):
         sp = f"{title} > {section.heading}" if section.heading else title
-        chunks.extend(pack_section(sp, section.heading, section.blocks, max_words))
+        chunks.extend(pack_section(sp, section.heading, section.blocks, max_words, skipped))
     return chunks
