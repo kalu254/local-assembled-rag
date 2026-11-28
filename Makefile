@@ -1,5 +1,6 @@
 COMPOSE := docker compose -f infra/docker-compose.yml
-RAG_URL := http://127.0.0.1:8000
+RAG_PORT := 8001
+RAG_URL := http://127.0.0.1:$(RAG_PORT)
 
 .PHONY: up down db rag web check seed
 
@@ -19,7 +20,7 @@ db:
 # experience-service still reaches it via host.docker.internal, which Docker Desktop
 # forwards to the host's loopback.
 rag:
-	cd apps/rag && .venv/bin/uvicorn rag.main:app --app-dir src --host 127.0.0.1 --port 8000
+	cd apps/rag && .venv/bin/uvicorn rag.main:app --app-dir src --host 127.0.0.1 --port $(RAG_PORT)
 
 # Nuxt dev UI on loopback only. Reads apps/web/.env (copy from .env.example).
 web:
