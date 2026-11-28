@@ -17,7 +17,7 @@ CREATE TABLE IF NOT EXISTS chunks (
     page INT,
     section_path TEXT,
     text TEXT,
-    embedding vector(1536),
+    embedding vector(768),
     meta JSONB
     );
 CREATE INDEX IF NOT EXISTS idx_chunks_doc ON chunks(doc_id);
@@ -40,7 +40,7 @@ CREATE TABLE IF NOT EXISTS figures (
     caption_dense TEXT,
     ocr_text TEXT,
     thumb_uri TEXT,
-    embedding vector(1536),
+    embedding vector(768),
     meta JSONB
     );
 CREATE INDEX IF NOT EXISTS idx_figures_doc ON figures(doc_id);

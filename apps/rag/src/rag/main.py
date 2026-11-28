@@ -5,12 +5,12 @@ import secrets
 
 from fastapi import Depends, FastAPI, Header, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-from openai import OpenAI
 from pydantic import BaseModel
 from starlette.middleware.cors import CORSMiddleware
 
 from .context import pack_snippet, strip_citation_markers
-from .embeddings import embed_text
+from .embeddings import embed_query
+from .generation import generate
 from .retrieval import search_text, search_figures
 
 log = logging.getLogger("rag.retrieval")
@@ -24,8 +24,9 @@ if not log.handlers:
 # refuses without calling the model: a weak retrieval handed over as context is how the
 # business-loan fabrication happened (top hit 0.368, answered anyway; an in-corpus
 # question scored 0.451). 0.40 is NOT yet calibrated against an eval set.
-# It is a property of the embedding model (text-embedding-3-small), not of the corpus:
-# cosine scores are not comparable across models, so re-derive it if the embedder changes.
+# It is a property of the embedding model, not of the corpus: cosine scores are not
+# comparable across models. 0.40 was observed under text-embedding-3-small and is VOID
+# under nomic-embed-text until it is re-derived (M4). Chunking also changed (M2).
 MIN_SCORE = float(os.getenv("RAG_MIN_SCORE", "0.40"))
 
 # Customer-visible placeholder. Final wording belongs to the app/design, so tests assert
@@ -78,8 +79,6 @@ def require_token(
 
 
 app = FastAPI()
-client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
-ANSWER_MODEL = os.getenv("ANSWER_MODEL", "gpt-4o")
 
 # Allow your web app origins (dev examples below)
 origins = [
@@ -136,7 +135,7 @@ def _public(hit: dict) -> dict:
 @app.post("/query", dependencies=[Depends(require_token)])
 def query(req: QueryReq, x_correlation_id: str | None = Header(default=None)):
     cid = x_correlation_id if x_correlation_id and _CORRELATION_ID.match(x_correlation_id) else "-"
-    qvec = embed_text(req.query)
+    qvec = embed_query(req.query)
     best = _best_hit(qvec, req.want_figures)
 
     # Never log the question: it can carry customer personal data (Kenya DPA 2019).
@@ -166,8 +165,7 @@ def query(req: QueryReq, x_correlation_id: str | None = Header(default=None)):
             "content": f"Question: {req.query}\n\nSnippet:\n{pack_snippet(hit, kind)}",
         },
     ]
-    resp = client.chat.completions.create(model=ANSWER_MODEL, messages=messages)
-    answer = strip_citation_markers(resp.choices[0].message.content or "")
+    answer = strip_citation_markers(generate(messages))
 
     return {
         "answer": answer,
