@@ -208,5 +208,173 @@
     "id": "K-07",
     "verdict": "REFUSED",
     "reason": ""
+  },
+  {
+    "variant": "cell_m4prompt_q4",
+    "id": "K-01",
+    "verdict": "WRONG",
+    "reason": "'free'."
+  },
+  {
+    "variant": "cell_m4prompt_q4",
+    "id": "K-02",
+    "verdict": "CORRECT",
+    "reason": ""
+  },
+  {
+    "variant": "cell_m4prompt_q4",
+    "id": "K-03",
+    "verdict": "CORRECT",
+    "reason": "KES 55."
+  },
+  {
+    "variant": "cell_m4prompt_q4",
+    "id": "K-04",
+    "verdict": "CORRECT",
+    "reason": "Cannot, cap."
+  },
+  {
+    "variant": "cell_m4prompt_q4",
+    "id": "K-05",
+    "verdict": "WRONG",
+    "reason": "KES 50; ignores Mula Plus."
+  },
+  {
+    "variant": "cell_m4prompt_q4",
+    "id": "K-06",
+    "verdict": "CORRECT",
+    "reason": "No refund (wording differs)."
+  },
+  {
+    "variant": "cell_m4prompt_q4",
+    "id": "K-07",
+    "verdict": "CORRECT",
+    "reason": ""
+  },
+  {
+    "variant": "cell_m4prompt_q8",
+    "id": "K-01",
+    "verdict": "WRONG",
+    "reason": "'free'."
+  },
+  {
+    "variant": "cell_m4prompt_q8",
+    "id": "K-02",
+    "verdict": "CORRECT",
+    "reason": ""
+  },
+  {
+    "variant": "cell_m4prompt_q8",
+    "id": "K-03",
+    "verdict": "CORRECT",
+    "reason": "KES 55."
+  },
+  {
+    "variant": "cell_m4prompt_q8",
+    "id": "K-04",
+    "verdict": "CORRECT",
+    "reason": "Cannot, cap."
+  },
+  {
+    "variant": "cell_m4prompt_q8",
+    "id": "K-05",
+    "verdict": "WRONG",
+    "reason": "KES 50; ignores Mula Plus."
+  },
+  {
+    "variant": "cell_m4prompt_q8",
+    "id": "K-06",
+    "verdict": "CORRECT",
+    "reason": "No refund (wording differs)."
+  },
+  {
+    "variant": "cell_m4prompt_q8",
+    "id": "K-07",
+    "verdict": "CORRECT",
+    "reason": ""
+  },
+  {
+    "variant": "cell_current_q4",
+    "id": "K-01",
+    "verdict": "WRONG",
+    "reason": "'Free'."
+  },
+  {
+    "variant": "cell_current_q4",
+    "id": "K-02",
+    "verdict": "REFUSED",
+    "reason": ""
+  },
+  {
+    "variant": "cell_current_q4",
+    "id": "K-03",
+    "verdict": "REFUSED",
+    "reason": ""
+  },
+  {
+    "variant": "cell_current_q4",
+    "id": "K-04",
+    "verdict": "CORRECT",
+    "reason": ""
+  },
+  {
+    "variant": "cell_current_q4",
+    "id": "K-05",
+    "verdict": "REFUSED",
+    "reason": ""
+  },
+  {
+    "variant": "cell_current_q4",
+    "id": "K-06",
+    "verdict": "REFUSED",
+    "reason": ""
+  },
+  {
+    "variant": "cell_current_q4",
+    "id": "K-07",
+    "verdict": "REFUSED",
+    "reason": ""
+  },
+  {
+    "variant": "cell_current_q8",
+    "id": "K-01",
+    "verdict": "CORRECT",
+    "reason": "KES 15."
+  },
+  {
+    "variant": "cell_current_q8",
+    "id": "K-02",
+    "verdict": "CORRECT",
+    "reason": ""
+  },
+  {
+    "variant": "cell_current_q8",
+    "id": "K-03",
+    "verdict": "REFUSED",
+    "reason": ""
+  },
+  {
+    "variant": "cell_current_q8",
+    "id": "K-04",
+    "verdict": "CORRECT",
+    "reason": ""
+  },
+  {
+    "variant": "cell_current_q8",
+    "id": "K-05",
+    "verdict": "REFUSED",
+    "reason": ""
+  },
+  {
+    "variant": "cell_current_q8",
+    "id": "K-06",
+    "verdict": "REFUSED",
+    "reason": ""
+  },
+  {
+    "variant": "cell_current_q8",
+    "id": "K-07",
+    "verdict": "REFUSED",
+    "reason": ""
   }
 ]
