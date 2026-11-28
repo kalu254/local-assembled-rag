@@ -1,0 +1,229 @@
+{
+  "run": "production stack (rag-multimodal-demo /query)",
+  "rows": [
+    {
+      "id": "S-01",
+      "status": 200,
+      "seconds": 5.5,
+      "answer": "It costs KES 33 to send KES 10,000 to an MTN Mobile Money wallet in Uganda.",
+      "returned_source": [
+        {
+          "title": "02_mula_fees_and_charges.pdf",
+          "page": 1,
+          "kind": "figure"
+        }
+      ],
+      "top_text": {
+        "title": "02_mula_fees_and_charges.pdf",
+        "page": 2,
+        "score": 0.561
+      },
+      "top_figure": {
+        "title": "02_mula_fees_and_charges.pdf",
+        "page": 1,
+        "score": 0.6
+      }
+    },
+    {
+      "id": "S-02",
+      "status": 200,
+      "seconds": 1.42,
+      "answer": "I don't know.",
+      "returned_source": [
+        {
+          "title": "02_mula_fees_and_charges.pdf",
+          "page": 1,
+          "kind": "figure"
+        }
+      ],
+      "top_text": {
+        "title": "02_mula_fees_and_charges.pdf",
+        "page": 2,
+        "score": 0.594
+      },
+      "top_figure": {
+        "title": "02_mula_fees_and_charges.pdf",
+        "page": 1,
+        "score": 0.615
+      }
+    },
+    {
+      "id": "S-03",
+      "status": 200,
+      "seconds": 1.05,
+      "answer": "I don't know.",
+      "returned_source": [
+        {
+          "title": "02_mula_fees_and_charges.pdf",
+          "page": 2,
+          "kind": "text"
+        }
+      ],
+      "top_text": {
+        "title": "02_mula_fees_and_charges.pdf",
+        "page": 2,
+        "score": 0.654
+      },
+      "top_figure": {
+        "title": "02_mula_fees_and_charges.pdf",
+        "page": 1,
+        "score": 0.6
+      }
+    },
+    {
+      "id": "S-04",
+      "status": 200,
+      "seconds": 1.33,
+      "answer": "I don't know.",
+      "returned_source": [
+        {
+          "title": "10_mula_complaints_and_contact.pdf",
+          "page": 1,
+          "kind": "text"
+        }
+      ],
+      "top_text": {
+        "title": "10_mula_complaints_and_contact.pdf",
+        "page": 1,
+        "score": 0.596
+      },
+      "top_figure": {
+        "title": "01_mula_accounts_and_kyc.pdf",
+        "page": 1,
+        "score": 0.463
+      }
+    },
+    {
+      "id": "S-05",
+      "status": 200,
+      "seconds": 1.19,
+      "answer": "An RTGS transfer incurs a fee of KES 300. The snippet does not specify the fee for sending US dollars specifically.",
+      "returned_source": [
+        {
+          "title": "02_mula_fees_and_charges.pdf",
+          "page": 1,
+          "kind": "figure"
+        }
+      ],
+      "top_text": {
+        "title": "02_mula_fees_and_charges.pdf",
+        "page": 2,
+        "score": 0.379
+      },
+      "top_figure": {
+        "title": "02_mula_fees_and_charges.pdf",
+        "page": 1,
+        "score": 0.471
+      }
+    },
+    {
+      "id": "S-06",
+      "status": 200,
+      "seconds": 1.64,
+      "answer": "I don't know.",
+      "returned_source": [
+        {
+          "title": "01_mula_accounts_and_kyc.pdf",
+          "page": 2,
+          "kind": "text"
+        }
+      ],
+      "top_text": {
+        "title": "01_mula_accounts_and_kyc.pdf",
+        "page": 2,
+        "score": 0.451
+      },
+      "top_figure": {
+        "title": "05_mula_loans_and_overdraft.pdf",
+        "page": 1,
+        "score": 0.323
+      }
+    },
+    {
+      "id": "S-07",
+      "status": 200,
+      "seconds": 1.07,
+      "answer": "I don't know.",
+      "returned_source": [
+        {
+          "title": "09_mula_savings_products.pdf",
+          "page": 1,
+          "kind": "figure"
+        }
+      ],
+      "top_text": {
+        "title": "09_mula_savings_products.pdf",
+        "page": 1,
+        "score": 0.541
+      },
+      "top_figure": {
+        "title": "09_mula_savings_products.pdf",
+        "page": 1,
+        "score": 0.56
+      }
+    },
+    {
+      "id": "S-08",
+      "status": 200,
+      "seconds": 1.46,
+      "answer": "The dormant account fee for a Mula Teen account is none.",
+      "returned_source": [
+        {
+          "title": "02_mula_fees_and_charges.pdf",
+          "page": 1,
+          "kind": "text"
+        }
+      ],
+      "top_text": {
+        "title": "02_mula_fees_and_charges.pdf",
+        "page": 1,
+        "score": 0.598
+      },
+      "top_figure": {
+        "title": "01_mula_accounts_and_kyc.pdf",
+        "page": 1,
+        "score": 0.447
+      }
+    },
+    {
+      "id": "S-09",
+      "status": 200,
+      "seconds": 1.54,
+      "answer": "I don't know.",
+      "returned_source": [
+        {
+          "title": "01_mula_accounts_and_kyc.pdf",
+          "page": 1,
+          "kind": "text"
+        }
+      ],
+      "top_text": {
+        "title": "01_mula_accounts_and_kyc.pdf",
+        "page": 1,
+        "score": 0.582
+      },
+      "top_figure": {
+        "title": "03_mula_transfers_and_payments_faq.pdf",
+        "page": 1,
+        "score": 0.495
+      }
+    },
+    {
+      "id": "S-10",
+      "status": 200,
+      "seconds": 0.35,
+      "answer": "Sorry, I can't find anything about that in our help documents.",
+      "returned_source": [],
+      "top_text": {
+        "title": "02_mula_fees_and_charges.pdf",
+        "page": 1,
+        "score": 0.357
+      },
+      "top_figure": {
+        "title": "03_mula_transfers_and_payments_faq.pdf",
+        "page": 1,
+        "score": 0.336
+      }
+    }
+  ]
+}

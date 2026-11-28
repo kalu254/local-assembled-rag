@@ -1,0 +1,29 @@
+INFO:     Started server process [73706]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+INFO:     127.0.0.1:64518 - "GET /health HTTP/1.1" 200 OK
+2026-11-28 10:45:51,884 INFO rag.retrieval correlation_id=S-01 outcome=answered kind=text doc_id=2f7434bf-7808-4d0f-a266-b94f0fd3199d hit_id=049f3a78-c247-47fe-b142-50c808058b45 score=0.741 min_score=0.620 n_sources=4 source_ids=049f3a78-c247-47fe-b142-50c808058b45,ae9cd1d3-3a0b-4a32-8abe-6dfaec8937d3,eb187f7b-399b-433d-90b5-47564539ef15,daad7bf0-e8e2-4bac-a053-583770683a12 source_scores=0.741,0.675,0.665,0.663 routed=0
+INFO:     127.0.0.1:64519 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 10:45:55,484 INFO rag.retrieval correlation_id=S-02 outcome=answered kind=text doc_id=2f7434bf-7808-4d0f-a266-b94f0fd3199d hit_id=049f3a78-c247-47fe-b142-50c808058b45 score=0.736 min_score=0.620 n_sources=4 source_ids=049f3a78-c247-47fe-b142-50c808058b45,eb187f7b-399b-433d-90b5-47564539ef15,9a5787db-cbe7-475c-a990-7307aa3c3204,05c589be-f1a6-4af6-8b97-25aff0ab9d20 source_scores=0.736,0.672,0.670,0.668 routed=0
+INFO:     127.0.0.1:64519 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 10:45:59,483 INFO rag.retrieval correlation_id=S-03 outcome=answered kind=text doc_id=2f7434bf-7808-4d0f-a266-b94f0fd3199d hit_id=049f3a78-c247-47fe-b142-50c808058b45 score=0.762 min_score=0.620 n_sources=4 source_ids=049f3a78-c247-47fe-b142-50c808058b45,a0c3bbc6-2039-435b-a62f-97ee2e6a9237,9a5787db-cbe7-475c-a990-7307aa3c3204,eb187f7b-399b-433d-90b5-47564539ef15 source_scores=0.762,0.738,0.723,0.718 routed=0
+INFO:     127.0.0.1:64519 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 10:46:01,216 INFO rag.retrieval correlation_id=S-04 outcome=answered kind=text doc_id=8194a3fc-3ba0-4e69-89d6-c7366959d23a hit_id=6179d826-542a-4240-9073-5634ef17eac2 score=0.728 min_score=0.620 n_sources=4 source_ids=6179d826-542a-4240-9073-5634ef17eac2,dc2e9f80-363a-4577-961f-ea3000d7912c,eb187f7b-399b-433d-90b5-47564539ef15,c63d174f-d7d2-4c73-9d8c-5ae2b94c01be source_scores=0.728,0.675,0.664,0.663 routed=0
+INFO:     127.0.0.1:64519 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 10:46:02,602 INFO rag.retrieval correlation_id=S-05 outcome=answered kind=text doc_id=2f7434bf-7808-4d0f-a266-b94f0fd3199d hit_id=049f3a78-c247-47fe-b142-50c808058b45 score=0.642 min_score=0.620 n_sources=1 source_ids=049f3a78-c247-47fe-b142-50c808058b45 source_scores=0.642 routed=0
+INFO:     127.0.0.1:64519 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 10:46:03,047 INFO rag.retrieval correlation_id=S-06 outcome=answered kind=text doc_id=7ef17683-7601-4090-8f7e-c1c294f04c40 hit_id=9da4d583-823f-4ce0-a064-9fae94c3833d score=0.809 min_score=0.620 n_sources=4 source_ids=9da4d583-823f-4ce0-a064-9fae94c3833d,c91f0188-60ae-4867-ba55-9352c2e31a5d,13284afd-39cc-458b-97de-f268062edbf8,3f81976d-5baf-434f-936f-3910b729f868 source_scores=0.809,0.766,0.698,0.678 routed=0
+INFO:     127.0.0.1:64519 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 10:46:09,810 INFO rag.retrieval correlation_id=S-07 outcome=answered kind=text doc_id=33d5cacb-e79e-4ba2-8f71-cbb887652746 hit_id=aa9bc0b0-7b82-405b-9564-819124b1d10b score=0.777 min_score=0.620 n_sources=4 source_ids=aa9bc0b0-7b82-405b-9564-819124b1d10b,15fac76f-2ad9-4a4a-aa47-4b1645ad3f27,c8c45d87-4591-49f7-aa99-35afe71d9c95,3afdff5c-1ce5-4018-9a27-804946a24d8f source_scores=0.777,0.665,0.636,0.630 routed=0
+INFO:     127.0.0.1:64519 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 10:46:10,972 INFO rag.retrieval correlation_id=S-08 outcome=answered kind=text doc_id=2f7434bf-7808-4d0f-a266-b94f0fd3199d hit_id=cf68a5d3-c541-4dde-9ade-522b98f5ca4a score=0.756 min_score=0.620 n_sources=4 source_ids=cf68a5d3-c541-4dde-9ade-522b98f5ca4a,cb42954a-3bc8-4086-877b-ea27a8b7bf51,a280d4ca-4397-4a2b-970a-dbf0bf55de26,dc2e9f80-363a-4577-961f-ea3000d7912c source_scores=0.756,0.720,0.719,0.712 routed=0
+INFO:     127.0.0.1:64519 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 10:46:12,359 INFO rag.retrieval correlation_id=S-09 outcome=answered kind=text doc_id=7ef17683-7601-4090-8f7e-c1c294f04c40 hit_id=cb42954a-3bc8-4086-877b-ea27a8b7bf51 score=0.773 min_score=0.620 n_sources=4 source_ids=cb42954a-3bc8-4086-877b-ea27a8b7bf51,cf68a5d3-c541-4dde-9ade-522b98f5ca4a,a280d4ca-4397-4a2b-970a-dbf0bf55de26,049f3a78-c247-47fe-b142-50c808058b45 source_scores=0.773,0.730,0.726,0.719 routed=0
+INFO:     127.0.0.1:64519 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 10:46:14,085 INFO rag.retrieval correlation_id=S-10 outcome=answered kind=text doc_id=2f7434bf-7808-4d0f-a266-b94f0fd3199d hit_id=cf68a5d3-c541-4dde-9ade-522b98f5ca4a score=0.662 min_score=0.620 n_sources=2 source_ids=cf68a5d3-c541-4dde-9ade-522b98f5ca4a,0c2937a5-c957-4415-b0c7-3adb6d14bd88 source_scores=0.662,0.622 routed=0
+INFO:     127.0.0.1:64519 - "POST /query HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [73706]

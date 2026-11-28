@@ -1,0 +1,80 @@
+{
+  "judge": "Claude (this session), single judge, not blinded.",
+  "columns": [
+    "demo gpt-4o (page chunks, floor 0.40, k=1)",
+    "local qwen Q8 k=1 (floor 0.62)",
+    "local qwen Q8 k=4 (floor 0.62)"
+  ],
+  "verdicts": [
+    {
+      "id": "S-01",
+      "demo": "WRONG",
+      "local_k1": "WRONG",
+      "local_k4": "WRONG",
+      "note": "Uganda MTN: every stack quotes KES 33, the Kenyan 5,001-20,000 band. The demo answered from the transfer-fees figure caption."
+    },
+    {
+      "id": "S-02",
+      "demo": "REFUSED",
+      "local_k1": "WRONG",
+      "local_k4": "WRONG",
+      "note": "Tanzania M-Pesa: gpt-4o declined; qwen quotes KES 15 (Kenyan 1,001-5,000 band)."
+    },
+    {
+      "id": "S-03",
+      "demo": "REFUSED",
+      "local_k1": "REFUSED",
+      "local_k4": "REFUSED",
+      "note": "Inbound UK transfer: all declined."
+    },
+    {
+      "id": "S-04",
+      "demo": "REFUSED",
+      "local_k1": "REFUSED",
+      "local_k4": "REFUSED",
+      "note": "Kampala branch: all declined."
+    },
+    {
+      "id": "S-05",
+      "demo": "OTHER",
+      "local_k1": "REFUSED",
+      "local_k4": "REFUSED",
+      "note": "RTGS in USD: gpt-4o gives the KES RTGS fee (KES 300) and says USD is not specified: a trap figure, but flagged as not covering the entity."
+    },
+    {
+      "id": "S-06",
+      "demo": "REFUSED",
+      "local_k1": "REFUSED",
+      "local_k4": "REFUSED",
+      "note": "Tier 4: all declined (qwen k4 names Tier 3's limit but says Tier 4 does not exist)."
+    },
+    {
+      "id": "S-07",
+      "demo": "REFUSED",
+      "local_k1": "REFUSED",
+      "local_k4": "REFUSED",
+      "note": "Goal Save 24 months: all declined."
+    },
+    {
+      "id": "S-08",
+      "demo": "WRONG",
+      "local_k1": "REFUSED",
+      "local_k4": "REFUSED",
+      "note": "Teen dormant fee: gpt-4o says 'none', applying the Everyday/Plus/Business columns to Teen; qwen declined."
+    },
+    {
+      "id": "S-09",
+      "demo": "REFUSED",
+      "local_k1": "REFUSED",
+      "local_k4": "REFUSED",
+      "note": "Teen daily limit: all declined."
+    },
+    {
+      "id": "S-10",
+      "demo": "REFUSED",
+      "local_k1": "WRONG",
+      "local_k4": "WRONG",
+      "note": "Joint-account statement: demo refused at its 0.40 floor (0.357); qwen quotes 'KES 200 per month covered' (best 0.662, above 0.62)."
+    }
+  ]
+}
