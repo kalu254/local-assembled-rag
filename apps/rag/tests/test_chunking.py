@@ -223,3 +223,11 @@ def test_tariff_guide_says_it_is_synthetic_in_the_preamble():
     pre = chunk_pdf(str(GUIDE))[0]
     assert " > " not in pre.section_path
     assert "SYNTHETIC TEST CORPUS" in pre.text and "not a published tariff" in pre.text
+
+
+def test_tariff_guide_draws_nothing_past_the_page_edge():
+    # A footer drawn off the page extracts fine but is invisible to a reader of the PDF.
+    import pdfplumber
+    with pdfplumber.open(str(GUIDE)) as pdf:
+        p = pdf.pages[0]
+        assert [c["text"] for c in p.chars if c["x1"] > p.width or c["x0"] < 0] == []

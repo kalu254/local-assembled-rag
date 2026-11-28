@@ -66,9 +66,23 @@ def build(out: Path, font: str, font_bold: str) -> None:
         story += [Table(grid, colWidths=col_w, style=TableStyle(style)), Spacer(1, 4)]
 
     def footer(canvas, _doc):
+        # Wrapped to the text width: drawn as one line it ran past the page edge, so the PDF
+        # showed a truncated note even though text extraction recovered all of it.
+        # Wrap only at the note's own " | " separators, so no phrase is split across lines
+        # ("not a published / tariff" was).
         canvas.saveState()
         canvas.setFont("Body", 7)
-        canvas.drawString(15 * mm, 8 * mm, data.FOOTER)
+        lines = []
+        for part in data.FOOTER.split(" | "):
+            joined = f"{lines[-1]} | {part}" if lines else part
+            if lines and pdfmetrics.stringWidth(joined, "Body", 7) <= width:
+                lines[-1] = joined
+            else:
+                lines.append(part)
+        if any(pdfmetrics.stringWidth(x, "Body", 7) > width for x in lines):
+            raise SystemExit("a footer segment is wider than the page")
+        for i, line in enumerate(lines):
+            canvas.drawString(15 * mm, (5 + 3.2 * (len(lines) - 1 - i)) * mm, line)
         canvas.restoreState()
 
     doc = SimpleDocTemplate(str(out), pagesize=A4, leftMargin=15 * mm, rightMargin=15 * mm,
