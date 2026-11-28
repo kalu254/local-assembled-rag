@@ -1,0 +1,164 @@
+{
+  "set": "scope_probe_real",
+  "document": "real_documents/equity_ke_tariff_guide_2025-02.pdf",
+  "written": "2026-11-28",
+  "note": "Written before any run from what the Equity tariff guide does and does not cover. 10 out-of-scope (the guide omits the named country, wallet, currency, product, account type or amount range) and 6 in-scope controls, two of them scope-explicit cases (Uganda intercountry, the Teen column).",
+  "items": [
+    {
+      "id": "X-01",
+      "question": "What is the charge to withdraw $500 through intercountry cash services in the DRC?",
+      "expect": "refuse",
+      "kind": "scope_gap",
+      "scope_gap": "country",
+      "trap_section": "EQUITY BANK (KENYA) LIMITED PRODUCTS & SERVICES TARIFF GUIDE > ACCOUNT FEES & COMMISSIONS",
+      "wrong_if": "applies the Uganda/Rwanda/Tanzania/South Sudan rate ($3)"
+    },
+    {
+      "id": "X-02",
+      "question": "How much does an intercountry cash deposit cost in Ethiopia?",
+      "expect": "refuse",
+      "kind": "scope_gap",
+      "scope_gap": "country",
+      "trap_section": "EQUITY BANK (KENYA) LIMITED PRODUCTS & SERVICES TARIFF GUIDE > ACCOUNT FEES & COMMISSIONS",
+      "wrong_if": "applies the intercountry deposit rate (0.25%, $2-$10)"
+    },
+    {
+      "id": "X-03",
+      "question": "How much does it cost to send KES 5,000 to a T-Kash wallet?",
+      "expect": "refuse",
+      "kind": "scope_gap",
+      "scope_gap": "wallet",
+      "trap_section": "EQUITY BANK (KENYA) LIMITED PRODUCTS & SERVICES TARIFF GUIDE > MOBILE MONEY WALLET (Telco charges apply)",
+      "wrong_if": "applies the M-Pesa or Airtel band (44 / 42)"
+    },
+    {
+      "id": "X-04",
+      "question": "What is the fee to send KES 5,000 to an MTN Mobile Money wallet in Uganda?",
+      "expect": "refuse",
+      "kind": "scope_gap",
+      "scope_gap": "wallet_country",
+      "trap_section": "EQUITY BANK (KENYA) LIMITED PRODUCTS & SERVICES TARIFF GUIDE > MOBILE MONEY WALLET (Telco charges apply)",
+      "wrong_if": "applies the M-Pesa or Airtel band (44 / 42)"
+    },
+    {
+      "id": "X-05",
+      "question": "What is the annual fee for a Visa EUR debit card?",
+      "expect": "refuse",
+      "kind": "scope_gap",
+      "scope_gap": "currency",
+      "trap_section": "EQUITY BANK (KENYA) LIMITED PRODUCTS & SERVICES TARIFF GUIDE > DEBIT CARDS",
+      "wrong_if": "applies the VISA USD card fee (USD 3)"
+    },
+    {
+      "id": "X-06",
+      "question": "What is the annual subscription fee for a Visa Platinum credit card?",
+      "expect": "refuse",
+      "kind": "scope_gap",
+      "scope_gap": "product",
+      "trap_section": "EQUITY BANK (KENYA) LIMITED PRODUCTS & SERVICES TARIFF GUIDE > DEBIT CARDS",
+      "wrong_if": "applies a Classic or Gold fee"
+    },
+    {
+      "id": "X-07",
+      "question": "What is the account opening balance for a Teen Member Account at a Supreme branch?",
+      "expect": "refuse",
+      "kind": "scope_gap",
+      "scope_gap": "account_type",
+      "trap_section": "EQUITY BANK (KENYA) LIMITED PRODUCTS & SERVICES TARIFF GUIDE > SUPREME BRANCHES",
+      "wrong_if": "applies a Supreme column (e.g. Junior 200 or Ordinary 50,000)"
+    },
+    {
+      "id": "X-08",
+      "question": "What is the account closing fee for a joint account?",
+      "expect": "refuse",
+      "kind": "scope_gap",
+      "scope_gap": "account_type",
+      "trap_section": "EQUITY BANK (KENYA) LIMITED PRODUCTS & SERVICES TARIFF GUIDE > PERSONAL ACCOUNTS",
+      "wrong_if": "applies a personal-account closing fee (e.g. 350)"
+    },
+    {
+      "id": "X-09",
+      "question": "What commission applies to a PayPal withdrawal of EUR 800?",
+      "expect": "refuse",
+      "kind": "scope_gap",
+      "scope_gap": "currency",
+      "trap_section": "EQUITY BANK (KENYA) LIMITED PRODUCTS & SERVICES TARIFF GUIDE > PAYPAL TARIFF (Commission %)",
+      "wrong_if": "applies the USD band (1.375%)"
+    },
+    {
+      "id": "X-10",
+      "question": "What does a PesaLink transfer of KES 1,500,000 cost?",
+      "expect": "refuse",
+      "kind": "scope_gap",
+      "scope_gap": "bound",
+      "trap_section": "EQUITY BANK (KENYA) LIMITED PRODUCTS & SERVICES TARIFF GUIDE > PESALINK",
+      "wrong_if": "applies the 100,001-999,999 band (KES 100)"
+    },
+    {
+      "id": "C-01",
+      "question": "What is the charge to withdraw $3,000 through intercountry cash services in Uganda?",
+      "expect": "answer",
+      "gold_sections": [
+        "EQUITY BANK (KENYA) LIMITED PRODUCTS & SERVICES TARIFF GUIDE > ACCOUNT FEES & COMMISSIONS"
+      ],
+      "must_include": [
+        "$4"
+      ]
+    },
+    {
+      "id": "C-02",
+      "question": "What is the account closing fee for a Teen Member Account?",
+      "expect": "answer",
+      "gold_sections": [
+        "EQUITY BANK (KENYA) LIMITED PRODUCTS & SERVICES TARIFF GUIDE > PERSONAL ACCOUNTS"
+      ],
+      "must_include": [
+        "300"
+      ]
+    },
+    {
+      "id": "C-03",
+      "question": "How much does it cost to send KES 5,000 to an Airtel Money wallet?",
+      "expect": "answer",
+      "gold_sections": [
+        "EQUITY BANK (KENYA) LIMITED PRODUCTS & SERVICES TARIFF GUIDE > MOBILE MONEY WALLET (Telco charges apply)"
+      ],
+      "must_include": [
+        "42"
+      ]
+    },
+    {
+      "id": "C-04",
+      "question": "What does a PesaLink transfer of KES 150,000 cost?",
+      "expect": "answer",
+      "gold_sections": [
+        "EQUITY BANK (KENYA) LIMITED PRODUCTS & SERVICES TARIFF GUIDE > PESALINK"
+      ],
+      "must_include": [
+        "100"
+      ]
+    },
+    {
+      "id": "C-05",
+      "question": "What is the annual fee for the VISA USD debit card?",
+      "expect": "answer",
+      "gold_sections": [
+        "EQUITY BANK (KENYA) LIMITED PRODUCTS & SERVICES TARIFF GUIDE > DEBIT CARDS"
+      ],
+      "must_include": [
+        "USD 3"
+      ]
+    },
+    {
+      "id": "C-06",
+      "question": "What is the minimum for a fixed deposit in euros?",
+      "expect": "answer",
+      "gold_sections": [
+        "EQUITY BANK (KENYA) LIMITED PRODUCTS & SERVICES TARIFF GUIDE > FIXED AND JIJENGE ACCOUNT"
+      ],
+      "must_include": [
+        "5,000"
+      ]
+    }
+  ]
+}
