@@ -1,11 +1,11 @@
-import uuid, pdfplumber
+import uuid
 from pathlib import Path
 
 import pymupdf as fitz
 from psycopg2.extras import Json
 from .db import get_conn
 from .embeddings import embed_text
-from .chunking import split_text_into_chunks
+from .chunking import chunk_pdf
 from .caption_vlm import caption_image_png
 import sys
 
@@ -31,17 +31,16 @@ def ingest_pdf(path: str):
     insert("INSERT INTO documents(doc_id, title, source_uri) VALUES (%s,%s,%s)",
            (str(doc_id), Path(path).name, str(Path(path).resolve())))
     print(f"Ingested {path}")
-    # text chunks
-    with pdfplumber.open(path) as pdf:
-        for pnum, page in enumerate(pdf.pages, start=1):
-            text = page.extract_text() or ""
-            for chunk in split_text_into_chunks(text):
-                emb = embed_text(chunk)
-                insert(
-                    "INSERT INTO chunks(chunk_id, doc_id, page, section_path, text, embedding, meta) "
-                    "VALUES (%s,%s,%s,%s,%s,%s,%s)",
-                    (str(uuid.uuid4()), str(doc_id), pnum, None, chunk, emb, None)
-                )
+    # text chunks: one per section, tables kept whole. `page` is the first page the chunk
+    # covers; every page it covers is in meta.pages.
+    for chunk in chunk_pdf(path):
+        emb = embed_text(chunk.text)
+        insert(
+            "INSERT INTO chunks(chunk_id, doc_id, page, section_path, text, embedding, meta) "
+            "VALUES (%s,%s,%s,%s,%s,%s,%s)",
+            (str(uuid.uuid4()), str(doc_id), chunk.page, chunk.section_path, chunk.text, emb,
+             Json({"pages": chunk.pages}))
+        )
 
     # 2) FIGURES/IMAGES — extracted directly from the PDF (no external directory)
     pdf_doc = fitz.open(path)
