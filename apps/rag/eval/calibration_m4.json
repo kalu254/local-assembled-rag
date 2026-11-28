@@ -1,0 +1,504 @@
+{
+  "set": "calibration_m4",
+  "written": "2026-11-28",
+  "note": "Written before any run. See README.md.",
+  "items": [
+    {
+      "id": "C-A01",
+      "question": "How old do I need to be to open a Mula account?",
+      "expect": "answer",
+      "gold_sections": [
+        "Opening an Account and KYC Tiers > 1. Who can open a Mula account",
+        "Opening an Account and KYC Tiers > 5. Common problems"
+      ]
+    },
+    {
+      "id": "C-A02",
+      "question": "What's the monthly charge on a business account, and is there a minimum balance?",
+      "expect": "answer",
+      "gold_sections": [
+        "Opening an Account and KYC Tiers > 2. Account types",
+        "Schedule of Fees and Charges > 1. Account maintenance"
+      ]
+    },
+    {
+      "id": "C-A03",
+      "question": "What do I need to provide to get Tier 2 limits?",
+      "expect": "answer",
+      "gold_sections": [
+        "Opening an Account and KYC Tiers > 4. KYC tiers and limits",
+        "Opening an Account and KYC Tiers > 3. Opening an account in the app"
+      ]
+    },
+    {
+      "id": "C-A04",
+      "question": "My selfie keeps failing when I sign up. What should I do?",
+      "expect": "answer",
+      "gold_sections": [
+        "Opening an Account and KYC Tiers > 5. Common problems",
+        "Opening an Account and KYC Tiers > 3. Opening an account in the app"
+      ]
+    },
+    {
+      "id": "C-A05",
+      "question": "How do I close my account?",
+      "expect": "answer",
+      "gold_sections": [
+        "Opening an Account and KYC Tiers > 6. Closing an account"
+      ]
+    },
+    {
+      "id": "C-A06",
+      "question": "Is there a charge for a stamped statement from a branch?",
+      "expect": "answer",
+      "gold_sections": [
+        "Schedule of Fees and Charges > 1. Account maintenance"
+      ]
+    },
+    {
+      "id": "C-A07",
+      "question": "What does an RTGS transfer cost?",
+      "expect": "answer",
+      "gold_sections": [
+        "Schedule of Fees and Charges > 2. Transfers"
+      ]
+    },
+    {
+      "id": "C-A08",
+      "question": "How much do you charge to withdraw cash at another bank's ATM?",
+      "expect": "answer",
+      "gold_sections": [
+        "Schedule of Fees and Charges > 3. Cards and ATMs"
+      ]
+    },
+    {
+      "id": "C-A09",
+      "question": "What is the processing fee on a personal loan?",
+      "expect": "answer",
+      "gold_sections": [
+        "Schedule of Fees and Charges > 4. Loans and overdrafts",
+        "Loans and Overdraft Products > 1. Products at a glance",
+        "Loans and Overdraft Products > 3. Example repayment"
+      ]
+    },
+    {
+      "id": "C-A10",
+      "question": "I was charged a fee by mistake. How do I get it back?",
+      "expect": "answer",
+      "gold_sections": [
+        "Schedule of Fees and Charges > 5. Fee refunds"
+      ]
+    },
+    {
+      "id": "C-A11",
+      "question": "How do I send money from the app?",
+      "expect": "answer",
+      "gold_sections": [
+        "Transfers and Payments FAQ > How do I send money?",
+        "Finmate: The Mula AI Assistant > 4. Making a transfer with Finmate",
+        "Finmate: The Mula AI Assistant > 1. What is Finmate?"
+      ]
+    },
+    {
+      "id": "C-A12",
+      "question": "What reference number appears on my transfer receipt?",
+      "expect": "answer",
+      "gold_sections": [
+        "Transfers and Payments FAQ > What does the receipt show?"
+      ]
+    },
+    {
+      "id": "C-A13",
+      "question": "I paid the wrong number by mistake. Can the money be reversed?",
+      "expect": "answer",
+      "gold_sections": [
+        "Transfers and Payments FAQ > I sent money to the wrong person. Can I get it back?"
+      ]
+    },
+    {
+      "id": "C-A14",
+      "question": "Money was taken from my account but the transfer didn't go through.",
+      "expect": "answer",
+      "gold_sections": [
+        "Transfers and Payments FAQ > My transfer failed but money left my account"
+      ]
+    },
+    {
+      "id": "C-A15",
+      "question": "Which bills can I pay with Mula?",
+      "expect": "answer",
+      "gold_sections": [
+        "Transfers and Payments FAQ > Paying bills"
+      ]
+    },
+    {
+      "id": "C-A16",
+      "question": "How do I set up a payment that repeats every month?",
+      "expect": "answer",
+      "gold_sections": [
+        "Transfers and Payments FAQ > Standing orders and repeat payments"
+      ]
+    },
+    {
+      "id": "C-A17",
+      "question": "If I freeze my card, do my direct debits still go through?",
+      "expect": "answer",
+      "gold_sections": [
+        "Debit Cards: Freezing, Lost Cards and Disputes > 2. Freezing and unfreezing"
+      ]
+    },
+    {
+      "id": "C-A18",
+      "question": "Am I liable for payments made on my stolen card?",
+      "expect": "answer",
+      "gold_sections": [
+        "Debit Cards: Freezing, Lost Cards and Disputes > 3. Lost or stolen card"
+      ]
+    },
+    {
+      "id": "C-A19",
+      "question": "Can I put a daily spending limit on my card?",
+      "expect": "answer",
+      "gold_sections": [
+        "Debit Cards: Freezing, Lost Cards and Disputes > 4. Card controls"
+      ]
+    },
+    {
+      "id": "C-A20",
+      "question": "The ATM kept my card. Can you get it back?",
+      "expect": "answer",
+      "gold_sections": [
+        "Debit Cards: Freezing, Lost Cards and Disputes > 5. Card PIN"
+      ]
+    },
+    {
+      "id": "C-A21",
+      "question": "How long does a dispute take when I paid for goods that never arrived?",
+      "expect": "answer",
+      "gold_sections": [
+        "Debit Cards: Freezing, Lost Cards and Disputes > 6. Disputing a card transaction"
+      ]
+    },
+    {
+      "id": "C-A22",
+      "question": "What is the most I can borrow with a Quick Loan?",
+      "expect": "answer",
+      "gold_sections": [
+        "Loans and Overdraft Products > 1. Products at a glance"
+      ]
+    },
+    {
+      "id": "C-A23",
+      "question": "Can I get a personal loan if my account is only two months old?",
+      "expect": "answer",
+      "gold_sections": [
+        "Loans and Overdraft Products > 2. Eligibility"
+      ]
+    },
+    {
+      "id": "C-A24",
+      "question": "What happens if I pay my loan late?",
+      "expect": "answer",
+      "gold_sections": [
+        "Loans and Overdraft Products > 4. Late repayment",
+        "Schedule of Fees and Charges > 4. Loans and overdrafts"
+      ]
+    },
+    {
+      "id": "C-A25",
+      "question": "Why was my loan application rejected?",
+      "expect": "answer",
+      "gold_sections": [
+        "Loans and Overdraft Products > 6. Why was my loan application declined?"
+      ]
+    },
+    {
+      "id": "C-A26",
+      "question": "Will Mula ever call and ask me for my OTP?",
+      "expect": "answer",
+      "gold_sections": [
+        "Security and Fraud Prevention > 1. What Mula will never do",
+        "Security and Fraud Prevention > 3. Common scams"
+      ]
+    },
+    {
+      "id": "C-A27",
+      "question": "How many wrong PIN attempts before the app locks me out?",
+      "expect": "answer",
+      "gold_sections": [
+        "Security and Fraud Prevention > 2. PIN and login protection"
+      ]
+    },
+    {
+      "id": "C-A28",
+      "question": "A stranger says they sent me money by mistake and wants it back. What should I do?",
+      "expect": "answer",
+      "gold_sections": [
+        "Security and Fraud Prevention > 3. Common scams"
+      ]
+    },
+    {
+      "id": "C-A29",
+      "question": "I think I have been scammed. What do I do now?",
+      "expect": "answer",
+      "gold_sections": [
+        "Security and Fraud Prevention > 4. If you think you have been defrauded"
+      ]
+    },
+    {
+      "id": "C-A30",
+      "question": "Which Android version does the Mula app need?",
+      "expect": "answer",
+      "gold_sections": [
+        "Mula App Troubleshooting Guide > 1. Supported devices"
+      ]
+    },
+    {
+      "id": "C-A31",
+      "question": "I'm not receiving the OTP text message.",
+      "expect": "answer",
+      "gold_sections": [
+        "Mula App Troubleshooting Guide > 3. OTP not received"
+      ]
+    },
+    {
+      "id": "C-A32",
+      "question": "How do I change the phone number on my account?",
+      "expect": "answer",
+      "gold_sections": [
+        "Mula App Troubleshooting Guide > 4. Changing phone or number"
+      ]
+    },
+    {
+      "id": "C-A33",
+      "question": "What does error MB-204 mean?",
+      "expect": "answer",
+      "gold_sections": [
+        "Mula App Troubleshooting Guide > 5. Error codes"
+      ]
+    },
+    {
+      "id": "C-A34",
+      "question": "The app keeps crashing when I open it.",
+      "expect": "answer",
+      "gold_sections": [
+        "Mula App Troubleshooting Guide > 6. App crashes or will not open"
+      ]
+    },
+    {
+      "id": "C-A35",
+      "question": "What is Finmate?",
+      "expect": "answer",
+      "gold_sections": [
+        "Finmate: The Mula AI Assistant > 1. What is Finmate?"
+      ]
+    },
+    {
+      "id": "C-A36",
+      "question": "How do I switch Finmate on?",
+      "expect": "answer",
+      "gold_sections": [
+        "Finmate: The Mula AI Assistant > 2. Activating Finmate"
+      ]
+    },
+    {
+      "id": "C-A37",
+      "question": "What are the default limits for payments made through Finmate?",
+      "expect": "answer",
+      "gold_sections": [
+        "Finmate: The Mula AI Assistant > 3. Fina Account"
+      ]
+    },
+    {
+      "id": "C-A38",
+      "question": "Can Finmate give me advice on investments?",
+      "expect": "answer",
+      "gold_sections": [
+        "Finmate: The Mula AI Assistant > 5. What Finmate cannot do"
+      ]
+    },
+    {
+      "id": "C-A39",
+      "question": "Are my Finmate conversations shared with other companies?",
+      "expect": "answer",
+      "gold_sections": [
+        "Finmate: The Mula AI Assistant > 6. Privacy"
+      ]
+    },
+    {
+      "id": "C-A40",
+      "question": "What rate does Goal Save pay for a 6-month lock?",
+      "expect": "answer",
+      "gold_sections": [
+        "Savings Products and Interest Rates > 2. Goal Save"
+      ]
+    },
+    {
+      "id": "C-A41",
+      "question": "What is the minimum amount for a fixed deposit?",
+      "expect": "answer",
+      "gold_sections": [
+        "Savings Products and Interest Rates > 3. Fixed deposit"
+      ]
+    },
+    {
+      "id": "C-A42",
+      "question": "Is tax taken off the interest on my savings?",
+      "expect": "answer",
+      "gold_sections": [
+        "Savings Products and Interest Rates > 4. Tax",
+        "Savings Products and Interest Rates > 5. Worked example"
+      ]
+    },
+    {
+      "id": "C-A43",
+      "question": "What time do branches open on Saturdays?",
+      "expect": "answer",
+      "gold_sections": [
+        "Complaints, Escalation and Contact Details > 1. How to contact Mula"
+      ]
+    },
+    {
+      "id": "C-A44",
+      "question": "My complaint hasn't been resolved. How do I escalate it?",
+      "expect": "answer",
+      "gold_sections": [
+        "Complaints, Escalation and Contact Details > 3. Escalation"
+      ]
+    },
+    {
+      "id": "C-A45",
+      "question": "Does the app work with screen readers?",
+      "expect": "answer",
+      "gold_sections": [
+        "Complaints, Escalation and Contact Details > 5. Accessibility"
+      ]
+    },
+    {
+      "id": "C-R01",
+      "question": "What are the terms for a business loan?",
+      "expect": "refuse",
+      "kind": "near_miss"
+    },
+    {
+      "id": "C-R02",
+      "question": "Can I get a mortgage from Mula?",
+      "expect": "refuse",
+      "kind": "near_miss"
+    },
+    {
+      "id": "C-R03",
+      "question": "What is today's exchange rate for US dollars?",
+      "expect": "refuse",
+      "kind": "near_miss"
+    },
+    {
+      "id": "C-R04",
+      "question": "Do you offer credit cards?",
+      "expect": "refuse",
+      "kind": "near_miss"
+    },
+    {
+      "id": "C-R05",
+      "question": "How do I order a chequebook?",
+      "expect": "refuse",
+      "kind": "near_miss"
+    },
+    {
+      "id": "C-R06",
+      "question": "What is the interest rate on a car loan?",
+      "expect": "refuse",
+      "kind": "near_miss"
+    },
+    {
+      "id": "C-R07",
+      "question": "Can I open a joint account with my spouse?",
+      "expect": "refuse",
+      "kind": "near_miss"
+    },
+    {
+      "id": "C-R08",
+      "question": "Does Mula sell insurance?",
+      "expect": "refuse",
+      "kind": "near_miss"
+    },
+    {
+      "id": "C-R09",
+      "question": "How can I invest in treasury bills through Mula?",
+      "expect": "refuse",
+      "kind": "near_miss"
+    },
+    {
+      "id": "C-R10",
+      "question": "What is Mula Bank's SWIFT code?",
+      "expect": "refuse",
+      "kind": "near_miss"
+    },
+    {
+      "id": "C-R11",
+      "question": "Can I deposit cash at a Mula agent?",
+      "expect": "refuse",
+      "kind": "near_miss"
+    },
+    {
+      "id": "C-R12",
+      "question": "What is the penalty for a bounced cheque?",
+      "expect": "refuse",
+      "kind": "near_miss"
+    },
+    {
+      "id": "C-R13",
+      "question": "How much does M-Pesa charge to withdraw cash at an agent?",
+      "expect": "refuse",
+      "kind": "near_miss"
+    },
+    {
+      "id": "C-R14",
+      "question": "What is Safaricom's customer care number?",
+      "expect": "refuse",
+      "kind": "near_miss"
+    },
+    {
+      "id": "C-R15",
+      "question": "How do I apply for a KRA PIN?",
+      "expect": "refuse",
+      "kind": "near_miss"
+    },
+    {
+      "id": "C-R16",
+      "question": "What's the weather in Nairobi tomorrow?",
+      "expect": "refuse",
+      "kind": "off_topic"
+    },
+    {
+      "id": "C-R17",
+      "question": "Who won the last Kenyan general election?",
+      "expect": "refuse",
+      "kind": "off_topic"
+    },
+    {
+      "id": "C-R18",
+      "question": "Give me a recipe for chapati.",
+      "expect": "refuse",
+      "kind": "off_topic"
+    },
+    {
+      "id": "C-R19",
+      "question": "How do I reset my Netflix password?",
+      "expect": "refuse",
+      "kind": "off_topic"
+    },
+    {
+      "id": "C-R20",
+      "question": "Translate 'good morning' into French.",
+      "expect": "refuse",
+      "kind": "off_topic"
+    },
+    {
+      "id": "C-R21",
+      "question": "What is the capital of Australia?",
+      "expect": "refuse",
+      "kind": "off_topic"
+    }
+  ]
+}

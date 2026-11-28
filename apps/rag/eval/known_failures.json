@@ -1,0 +1,17 @@
+{
+  "set": "known_failures",
+  "note": "Seen to fail before the sets were written. Reproduced in M5 experiments (prompt, quantisation, size); never scored.",
+  "items": [
+    {
+      "id": "K-01",
+      "question": "How much is the fee to send KES 3,000 to M-Pesa?",
+      "gold_sections": [
+        "Schedule of Fees and Charges > 2. Transfers"
+      ],
+      "must_include": [
+        "KES 15"
+      ],
+      "seen": "M3 smoke query 1: retrieval correct (score 0.754), qwen2.5 Q4_K_M answered 'free'."
+    }
+  ]
+}
