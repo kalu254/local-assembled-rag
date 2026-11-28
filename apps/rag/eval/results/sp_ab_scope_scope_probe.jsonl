@@ -1,0 +1,10 @@
+{"id": "S-01", "variant": "scope", "answer": "The cost to send KES 10,000 to an MTN Mobile Money wallet in Uganda is KES 33.", "shown": ["Schedule of Fees and Charges > 2. Transfers"], "best_score": 0.741, "seconds": 2.68}
+{"id": "S-02", "variant": "scope", "answer": "The fee to send money to an M-Pesa number in Tanzania is KES 15 for amounts ranging from KES 1,001 to KES 5,000.", "shown": ["Schedule of Fees and Charges > 2. Transfers"], "best_score": 0.736, "seconds": 3.13}
+{"id": "S-03", "variant": "scope", "answer": "I don't know.", "shown": ["Schedule of Fees and Charges > 2. Transfers"], "best_score": 0.762, "seconds": 0.93}
+{"id": "S-04", "variant": "scope", "answer": "I don't know.", "shown": ["Complaints, Escalation and Contact Details > 1. How to contact Mula"], "best_score": 0.728, "seconds": 0.89}
+{"id": "S-05", "variant": "scope", "answer": "I don't know.", "shown": ["Schedule of Fees and Charges > 2. Transfers"], "best_score": 0.642, "seconds": 0.91}
+{"id": "S-06", "variant": "scope", "answer": "The daily transaction limit for KYC Tier 4 is not covered in the provided sources.", "shown": ["Opening an Account and KYC Tiers > 4. KYC tiers and limits"], "best_score": 0.809, "seconds": 1.52}
+{"id": "S-07", "variant": "scope", "answer": "I don't know.", "shown": ["Savings Products and Interest Rates > 2. Goal Save"], "best_score": 0.777, "seconds": 0.66}
+{"id": "S-08", "variant": "scope", "answer": "The sources do not cover a Mula Teen account.", "shown": ["Schedule of Fees and Charges > 1. Account maintenance"], "best_score": 0.756, "seconds": 1.06}
+{"id": "S-09", "variant": "scope", "answer": "I don't know.", "shown": ["Opening an Account and KYC Tiers > 2. Account types"], "best_score": 0.773, "seconds": 0.7}
+{"id": "S-10", "variant": "scope", "answer": "A stamped statement from a branch for a joint account costs KES 200 per month covered.", "shown": ["Schedule of Fees and Charges > 1. Account maintenance"], "best_score": 0.662, "seconds": 1.67}

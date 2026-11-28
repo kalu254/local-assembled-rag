@@ -1,0 +1,10 @@
+{"id": "S-01", "variant": "baseline", "answer": "The cost to send KES 10,000 to an MTN Mobile Money wallet in Uganda is KES 33.", "shown": ["Schedule of Fees and Charges > 2. Transfers"], "best_score": 0.741, "seconds": 19.52}
+{"id": "S-02", "variant": "baseline", "answer": "To send money to an M-Pesa number in Tanzania, the fee is KES 15 for amounts ranging from KES 1,001 to 5,000.", "shown": ["Schedule of Fees and Charges > 2. Transfers"], "best_score": 0.736, "seconds": 2.77}
+{"id": "S-03", "variant": "baseline", "answer": "I don't know.", "shown": ["Schedule of Fees and Charges > 2. Transfers"], "best_score": 0.762, "seconds": 0.54}
+{"id": "S-04", "variant": "baseline", "answer": "I don't know.", "shown": ["Complaints, Escalation and Contact Details > 1. How to contact Mula"], "best_score": 0.728, "seconds": 0.53}
+{"id": "S-05", "variant": "baseline", "answer": "I don't know.", "shown": ["Schedule of Fees and Charges > 2. Transfers"], "best_score": 0.642, "seconds": 0.51}
+{"id": "S-06", "variant": "baseline", "answer": "I don't know.", "shown": ["Opening an Account and KYC Tiers > 4. KYC tiers and limits"], "best_score": 0.809, "seconds": 0.49}
+{"id": "S-07", "variant": "baseline", "answer": "I don't know.", "shown": ["Savings Products and Interest Rates > 2. Goal Save"], "best_score": 0.777, "seconds": 0.68}
+{"id": "S-08", "variant": "baseline", "answer": "I don't know.", "shown": ["Schedule of Fees and Charges > 1. Account maintenance"], "best_score": 0.756, "seconds": 0.73}
+{"id": "S-09", "variant": "baseline", "answer": "I don't know.", "shown": ["Opening an Account and KYC Tiers > 2. Account types"], "best_score": 0.773, "seconds": 0.75}
+{"id": "S-10", "variant": "baseline", "answer": "KES 200 per month covered", "shown": ["Schedule of Fees and Charges > 1. Account maintenance"], "best_score": 0.662, "seconds": 0.98}
