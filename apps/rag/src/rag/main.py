@@ -1,0 +1,176 @@
+import logging
+import os
+import re
+import secrets
+
+from fastapi import Depends, FastAPI, Header, HTTPException, status
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from openai import OpenAI
+from pydantic import BaseModel
+from starlette.middleware.cors import CORSMiddleware
+
+from .context import pack_snippet, strip_citation_markers
+from .embeddings import embed_text
+from .retrieval import search_text, search_figures
+
+log = logging.getLogger("rag.retrieval")
+if not log.handlers:
+    _handler = logging.StreamHandler()
+    _handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s %(message)s"))
+    log.addHandler(_handler)
+    log.setLevel(logging.INFO)
+
+# Minimum cosine similarity a hit needs before the generator may see it. Below it, /query
+# refuses without calling the model: a weak retrieval handed over as context is how the
+# business-loan fabrication happened (top hit 0.368, answered anyway; an in-corpus
+# question scored 0.451). 0.40 is NOT yet calibrated against an eval set.
+# It is a property of the embedding model (text-embedding-3-small), not of the corpus:
+# cosine scores are not comparable across models, so re-derive it if the embedder changes.
+MIN_SCORE = float(os.getenv("RAG_MIN_SCORE", "0.40"))
+
+# Customer-visible placeholder. Final wording belongs to the app/design, so tests assert
+# on the empty hits, never on this sentence.
+REFUSAL_ANSWER = os.getenv(
+    "RAG_REFUSAL_ANSWER",
+    "Sorry, I can't find anything about that in our help documents.",
+)
+
+# experience-service mints this per request: [A-Za-z0-9-], at most 64 chars. Anything
+# else is logged as "-" so a hostile header cannot forge or split log lines.
+_CORRELATION_ID = re.compile(r"^[A-Za-z0-9-]{1,64}$")
+
+
+def _required_env(name: str) -> str:
+    """Reads a required setting at import time so a misconfiguration refuses to start."""
+    value = os.getenv(name, "").strip()
+    if not value:
+        raise RuntimeError(
+            f"{name} is not set. Refusing to start: an unset token would leave /query open."
+        )
+    return value
+
+
+# Read at startup, never inside a handler: a missing value must stop the process, not
+# turn into a 500 on the first request.
+API_TOKEN = _required_env("RAG_API_TOKEN")
+
+# auto_error=False is deliberate. With auto_error=True, FastAPI answers a MISSING
+# Authorization header with 403, and a client that refreshes its token on 401 will
+# never retry. The status code is behaviour, not decoration.
+_bearer = HTTPBearer(auto_error=False)
+
+
+def require_token(
+    credentials: HTTPAuthorizationCredentials | None = Depends(_bearer),
+) -> None:
+    """Rejects anything without a matching bearer token.
+
+    Compares as bytes: secrets.compare_digest raises TypeError on a non-ASCII str, so a
+    caller-supplied unicode token would otherwise become a 500 instead of a 401.
+    """
+    supplied = credentials.credentials if credentials else ""
+    if not secrets.compare_digest(supplied.encode("utf-8"), API_TOKEN.encode("utf-8")):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="invalid or missing bearer token",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+
+app = FastAPI()
+client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+ANSWER_MODEL = os.getenv("ANSWER_MODEL", "gpt-4o")
+
+# Allow your web app origins (dev examples below)
+origins = [
+    "http://localhost:3000",   # Nuxt/Vite/Next dev
+    "http://127.0.0.1:3000",
+    # "https://your-prod-domain.com",
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,             # or ["*"] for all
+    allow_credentials=True,
+    allow_methods=["*"],               # includes OPTIONS automatically
+    allow_headers=["*"],               # e.g., "Authorization", "Content-Type"
+    max_age=86400,                     # cache preflight (seconds)
+)
+
+class QueryReq(BaseModel):
+    query: str
+    want_figures: bool = True
+    # Accepted for compatibility with existing callers but no longer used: /query returns
+    # at most one source.
+    k: int = 10
+
+
+@app.get("/health")
+def health():
+    return {"ok": True}
+
+
+SYSTEM_PROMPT = (
+    "You are a precise assistant. Answer using ONLY the provided snippet. "
+    "Do not include citations, document ids or page references in your answer; "
+    "sources are shown to the user separately. "
+    "If the snippet does not answer the question, say you don't know."
+)
+
+
+def _best_hit(qvec: list[float], want_figures: bool) -> tuple[str, dict] | None:
+    """The single best candidate across text and figures, before the cut-off."""
+    candidates = [("text", h) for h in search_text(qvec, k=1)]
+    if want_figures:
+        candidates += [("figure", h) for h in search_figures(qvec, k=1)]
+    if not candidates:
+        return None
+    return max(candidates, key=lambda c: c[1]["score"])
+
+
+def _public(hit: dict) -> dict:
+    """The hit as it goes over the wire. Scores are logged, never returned."""
+    return {k: v for k, v in hit.items() if k != "score"}
+
+
+@app.post("/query", dependencies=[Depends(require_token)])
+def query(req: QueryReq, x_correlation_id: str | None = Header(default=None)):
+    cid = x_correlation_id if x_correlation_id and _CORRELATION_ID.match(x_correlation_id) else "-"
+    qvec = embed_text(req.query)
+    best = _best_hit(qvec, req.want_figures)
+
+    # Never log the question: it can carry customer personal data (Kenya DPA 2019).
+    if best is None or best[1]["score"] < MIN_SCORE:
+        log.info(
+            "correlation_id=%s outcome=refused kind=%s doc_id=%s score=%s min_score=%.2f",
+            cid,
+            best[0] if best else "-",
+            best[1]["doc_id"] if best else "-",
+            f"{best[1]['score']:.3f}" if best else "-",
+            MIN_SCORE,
+        )
+        return {"answer": REFUSAL_ANSWER, "text_hits": [], "figure_hits": []}
+
+    kind, hit = best
+    log.info(
+        "correlation_id=%s outcome=answered kind=%s doc_id=%s score=%.3f min_score=%.2f",
+        cid, kind, hit["doc_id"], hit["score"], MIN_SCORE,
+    )
+
+    # The generator reads only the hit it is cited against, so the one returned source
+    # backs everything the answer says.
+    messages = [
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {
+            "role": "user",
+            "content": f"Question: {req.query}\n\nSnippet:\n{pack_snippet(hit, kind)}",
+        },
+    ]
+    resp = client.chat.completions.create(model=ANSWER_MODEL, messages=messages)
+    answer = strip_citation_markers(resp.choices[0].message.content or "")
+
+    return {
+        "answer": answer,
+        "text_hits": [_public(hit)] if kind == "text" else [],
+        "figure_hits": [_public(hit)] if kind == "figure" else [],
+    }

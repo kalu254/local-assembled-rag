@@ -1,0 +1,143 @@
+"""/query behaviour around the minimum-similarity cut-off.
+
+Refusal is asserted structurally (no hits, generator never called), never by matching the
+answer text: real fabrications differ run to run, and the refusal wording is a placeholder.
+"""
+import logging
+
+from tests.conftest import AUTH, figure_hit, text_hit
+
+from rag import main
+
+
+def post(api, headers=AUTH, **body):
+    return api.post("/query", json={"query": "q", **body}, headers=headers)
+
+
+# --- cut-off --------------------------------------------------------------------------
+
+
+def test_below_threshold_refuses_without_calling_generator(api, stub):
+    # The business-loan case: best hit 0.368, which was answered with invented terms.
+    fake = stub(text=[text_hit(0.368)], figures=[figure_hit(0.33)])
+    r = post(api)
+    assert r.status_code == 200
+    body = r.json()
+    assert body["text_hits"] == [] and body["figure_hits"] == []
+    assert body["answer"]
+    assert fake.calls == []
+
+
+def test_figure_below_threshold_is_also_refused(api, stub):
+    fake = stub(text=[], figures=[figure_hit(0.39)])
+    body = post(api).json()
+    assert body["figure_hits"] == [] and body["text_hits"] == []
+    assert fake.calls == []
+
+
+def test_no_candidates_at_all_refuses(api, stub):
+    fake = stub(text=[], figures=[])
+    body = post(api).json()
+    assert body["text_hits"] == [] and body["figure_hits"] == []
+    assert fake.calls == []
+
+
+def test_above_threshold_answers(api, stub):
+    # The KYC Tier 2 case: 0.451, answered correctly.
+    fake = stub(text=[text_hit(0.451)])
+    body = post(api).json()
+    assert len(body["text_hits"]) == 1
+    assert body["figure_hits"] == []
+    assert len(fake.calls) == 1
+
+
+def test_exactly_at_threshold_answers(api, stub):
+    fake = stub(text=[text_hit(main.MIN_SCORE)])
+    assert len(post(api).json()["text_hits"]) == 1
+    assert len(fake.calls) == 1
+
+
+# --- single source ---------------------------------------------------------------------
+
+
+def test_returns_only_the_single_best_hit_across_kinds(api, stub):
+    stub(text=[text_hit(0.45)], figures=[figure_hit(0.52)])
+    body = post(api).json()
+    assert body["text_hits"] == []
+    assert [h["figure_id"] for h in body["figure_hits"]] == ["f1"]
+
+
+def test_want_figures_false_never_returns_a_figure(api, stub):
+    stub(text=[text_hit(0.45)], figures=[figure_hit(0.9)])
+    body = post(api, want_figures=False).json()
+    assert body["figure_hits"] == []
+    assert len(body["text_hits"]) == 1
+
+
+def test_generator_reads_only_the_cited_hit(api, stub):
+    fake = stub(text=[text_hit(0.45, text="ONLY THIS SNIPPET")], figures=[figure_hit(0.41)])
+    post(api)
+    prompt = fake.calls[0][-1]["content"]
+    assert "ONLY THIS SNIPPET" in prompt
+    assert "A debit card." not in prompt
+
+
+def test_scores_never_go_over_the_wire_and_title_does(api, stub):
+    stub(text=[text_hit(0.45)])
+    hit = post(api).json()["text_hits"][0]
+    assert "score" not in hit
+    assert hit["title"] == "02_mula_fees_and_charges.pdf"
+
+
+# --- citation markers ------------------------------------------------------------------
+
+
+def test_prompt_carries_no_doc_id_to_copy(api, stub):
+    fake = stub(text=[text_hit(0.45)])
+    post(api)
+    assert "d-text" not in fake.calls[0][-1]["content"]
+
+
+def test_markers_the_model_still_emits_are_stripped(api, stub):
+    stub(
+        text=[text_hit(0.45)],
+        reply="The fee is KES 50 [doc:4c623de9-0000-4000-8000-000000000000 p:2]. Done [doc:x].",
+    )
+    answer = post(api).json()["answer"]
+    assert "[doc:" not in answer
+    assert answer == "The fee is KES 50. Done."
+
+
+# --- logging ---------------------------------------------------------------------------
+
+
+def test_logs_correlation_doc_and_score_but_never_the_question(api, stub, caplog):
+    stub(text=[text_hit(0.45)])
+    secret = "why was my transfer to my landlord declined"
+    with caplog.at_level(logging.INFO, logger="rag.retrieval"):
+        api.post(
+            "/query",
+            json={"query": secret},
+            headers={**AUTH, "X-Correlation-Id": "abc-123"},
+        )
+    line = caplog.text
+    assert "correlation_id=abc-123" in line
+    assert "doc_id=d-text" in line and "score=0.450" in line
+    assert secret not in line and "landlord" not in line
+
+
+def test_refusal_is_logged_with_the_rejected_score(api, stub, caplog):
+    stub(text=[text_hit(0.368)])
+    with caplog.at_level(logging.INFO, logger="rag.retrieval"):
+        post(api)
+    assert "outcome=refused" in caplog.text and "score=0.368" in caplog.text
+
+
+def test_missing_or_malformed_correlation_id_logs_dash(api, stub, caplog):
+    stub(text=[text_hit(0.45)])
+    with caplog.at_level(logging.INFO, logger="rag.retrieval"):
+        post(api)
+        post(api, headers={**AUTH, "X-Correlation-Id": "bad id\ninjected=1"})
+        post(api, headers={**AUTH, "X-Correlation-Id": "a" * 65})
+    assert caplog.text.count("correlation_id=- ") == 3
+    assert "injected" not in caplog.text
