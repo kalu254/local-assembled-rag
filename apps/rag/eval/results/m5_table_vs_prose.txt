@@ -1,0 +1,30 @@
+1. observational, correct top hits
+   table chunks: {'n': 24, 'median': 0.748, 'mean': 0.739, 'min': 0.615, 'max': 0.881}
+   prose chunks: {'n': 40, 'median': 0.776, 'mean': 0.775, 'min': 0.638, 'max': 0.865}
+
+2. controlled: same chunk, table rendered as pipes vs as sentences
+   C-A27  pipe 0.792 (logged 0.792)  sentences 0.788  diff -0.004  Security and Fraud Prevention > 2. PIN and login protection
+   C-A22  pipe 0.788 (logged 0.788)  sentences 0.799  diff +0.011  Loans and Overdraft Products > 1. Products at a glance
+   C-A21  pipe 0.771 (logged 0.771)  sentences 0.762  diff -0.009  Debit Cards: Freezing, Lost Cards and Disputes > 6. Disputing a card transaction
+   C-A44  pipe 0.763 (logged 0.763)  sentences 0.753  diff -0.010  Complaints, Escalation and Contact Details > 3. Escalation
+   C-A09  pipe 0.746 (logged 0.746)  sentences 0.762  diff +0.016  Schedule of Fees and Charges > 4. Loans and overdrafts
+   C-A02  pipe 0.741 (logged 0.741)  sentences 0.730  diff -0.011  Schedule of Fees and Charges > 1. Account maintenance
+   C-A03  pipe 0.711 (logged 0.711)  sentences 0.712  diff +0.001  Opening an Account and KYC Tiers > 4. KYC tiers and limits
+   C-A08  pipe 0.711 (logged 0.711)  sentences 0.747  diff +0.037  Schedule of Fees and Charges > 3. Cards and ATMs
+   C-A33  pipe 0.661 (logged 0.661)  sentences 0.724  diff +0.063  Mula App Troubleshooting Guide > 5. Error codes
+   C-A06  pipe 0.644 (logged 0.644)  sentences 0.634  diff -0.011  Schedule of Fees and Charges > 1. Account maintenance
+   C-A07  pipe 0.615 (logged 0.615)  sentences 0.598  diff -0.017  Schedule of Fees and Charges > 2. Transfers
+   E-A01  pipe 0.750 (logged 0.750)  sentences 0.743  diff -0.007  Schedule of Fees and Charges > 2. Transfers
+   E-A02  pipe 0.745 (logged 0.745)  sentences 0.746  diff +0.000  Schedule of Fees and Charges > 2. Transfers
+   E-A03  pipe 0.676 (logged 0.676)  sentences 0.668  diff -0.007  Schedule of Fees and Charges > 2. Transfers
+   E-A04  pipe 0.755 (logged 0.755)  sentences 0.746  diff -0.009  Schedule of Fees and Charges > 2. Transfers
+   E-A05  pipe 0.776 (logged 0.776)  sentences 0.779  diff +0.003  Schedule of Fees and Charges > 2. Transfers
+   E-A06  pipe 0.728 (logged 0.728)  sentences 0.732  diff +0.004  Opening an Account and KYC Tiers > 4. KYC tiers and limits
+   E-A07  pipe 0.801 (logged 0.801)  sentences 0.832  diff +0.030  Opening an Account and KYC Tiers > 2. Account types
+   E-A10  pipe 0.789 (logged 0.789)  sentences 0.775  diff -0.014  Savings Products and Interest Rates > 5. Worked example
+   E-A16  pipe 0.666 (logged 0.666)  sentences 0.687  diff +0.021  Schedule of Fees and Charges > 3. Cards and ATMs
+   E-A18  pipe 0.675 (logged 0.675)  sentences 0.717  diff +0.043  Mula App Troubleshooting Guide > 5. Error codes
+   E-A20  pipe 0.881 (logged 0.881)  sentences 0.868  diff -0.013  Debit Cards: Freezing, Lost Cards and Disputes > 6. Disputing a card transaction
+   E-A21  pipe 0.767 (logged 0.767)  sentences 0.770  diff +0.003  Debit Cards: Freezing, Lost Cards and Disputes > 6. Disputing a card transaction
+   E-A26  pipe 0.777 (logged 0.777)  sentences 0.784  diff +0.007  Schedule of Fees and Charges > 1. Account maintenance
+   sentences minus pipes: {'n': 24, 'median': 0.001, 'mean': 0.005, 'min': -0.017, 'max': 0.063} | higher as sentences: 13/24

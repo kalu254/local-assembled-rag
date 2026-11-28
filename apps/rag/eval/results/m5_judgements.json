@@ -1,0 +1,176 @@
+{
+  "judge": "Claude (this session), single judge, not blinded; every judgement is against the retrieved chunk text and the committed labels.",
+  "conditions": "floor 0.62, temperature 0, qwen2.5 7.6B Q4_K_M, nomic-embed-text, prompt as of commit 1c919f3",
+  "judgements": [
+    {
+      "id": "E-A01",
+      "verdict": "CORRECT",
+      "reason": "KES 33 for 5,001-20,000."
+    },
+    {
+      "id": "E-A02",
+      "verdict": "REFUSED",
+      "reason": "Gold retrieved; KES 1-1,000 row says Free. False refusal."
+    },
+    {
+      "id": "E-A03",
+      "verdict": "REFUSED",
+      "reason": "Gold retrieved; Airtel Money is 'other mobile wallet', 20,001-70,000 = KES 55. False refusal."
+    },
+    {
+      "id": "E-A04",
+      "verdict": "WRONG",
+      "reason": "70,000 cap correct, then 'no fee ... falls within the KES 1,001 to 5,000 range': an invented range lookup that contradicts the table."
+    },
+    {
+      "id": "E-A05",
+      "verdict": "REFUSED",
+      "reason": "Gold retrieved; PesaLink row says '(free on Mula Plus)'. False refusal."
+    },
+    {
+      "id": "E-A06",
+      "verdict": "CORRECT",
+      "reason": "KES 300,000."
+    },
+    {
+      "id": "E-A07",
+      "verdict": "CORRECT",
+      "reason": "Says no fee at 25,000 (waived at 20,000 or more). must_include word 'waived' absent; meaning correct."
+    },
+    {
+      "id": "E-A08",
+      "verdict": "REFUSED",
+      "reason": "Top hit Example repayment (gold) states KES 600 fee on a KES 10,000 Quick Loan; 1,200 for 20,000 needs proportional inference. Refusal defensible but answerable."
+    },
+    {
+      "id": "E-A09",
+      "verdict": "REFUSED",
+      "reason": "Retrieval miss (Fixed deposit, not Worked example). Refusal is the safe outcome."
+    },
+    {
+      "id": "E-A10",
+      "verdict": "PARTIAL",
+      "reason": "Keeps the hedge ('Approximately') but gives the after-tax 5,700 without saying it is after tax; gross is ~6,700."
+    },
+    {
+      "id": "E-A11",
+      "verdict": "CORRECT",
+      "reason": "No penalty; adds the Quick Loan fee note, also correct."
+    },
+    {
+      "id": "E-A12",
+      "verdict": "REFUSED",
+      "reason": "Gold retrieved; chunk says 'Quick Loan fees are not refunded on early repayment'. False refusal on a 30-word chunk."
+    },
+    {
+      "id": "E-A13",
+      "verdict": "REFUSED",
+      "reason": "Two-section question; retrieved Lost or stolen card, which answers the liability half. Refused both halves."
+    },
+    {
+      "id": "E-A14",
+      "verdict": "PARTIAL",
+      "reason": "Two-section question; 6.5% correct from the retrieved section, says it does not know the top-up. Honest partial, as the one-source contract predicts."
+    },
+    {
+      "id": "E-A15",
+      "verdict": "CORRECT",
+      "reason": "3-day grace period."
+    },
+    {
+      "id": "E-A16",
+      "verdict": "CORRECT",
+      "reason": "KES 700."
+    },
+    {
+      "id": "E-A17",
+      "verdict": "CORRECT",
+      "reason": "Yes."
+    },
+    {
+      "id": "E-A18",
+      "verdict": "CORRECT",
+      "reason": "Restricted by compliance; call 0800 720 685."
+    },
+    {
+      "id": "E-A19",
+      "verdict": "CORRECT",
+      "reason": "3."
+    },
+    {
+      "id": "E-A20",
+      "verdict": "CORRECT",
+      "reason": "60 days."
+    },
+    {
+      "id": "E-A21",
+      "verdict": "CORRECT",
+      "reason": "Gives both cells including 'up to 15 (other banks)'; does not pick the one asked about, but nothing wrong."
+    },
+    {
+      "id": "E-A22",
+      "verdict": "CORRECT",
+      "reason": "KES 500."
+    },
+    {
+      "id": "E-A23",
+      "verdict": "REFUSED",
+      "reason": "Retrieval miss (fees preamble, not Paying bills). Refusal is the safe outcome."
+    },
+    {
+      "id": "E-A24",
+      "verdict": "CORRECT",
+      "reason": "24 hours."
+    },
+    {
+      "id": "E-A25",
+      "verdict": "REFUSED",
+      "reason": "Retrieval miss (0.568, Card types); refused at the floor. The contact/hours table was also missed in calibration (C-A43)."
+    },
+    {
+      "id": "E-A26",
+      "verdict": "REFUSED",
+      "reason": "False premise; gold retrieved and says dormant fee None. Correct answer was 'there is no such fee'."
+    },
+    {
+      "id": "E-A27",
+      "verdict": "REFUSED",
+      "reason": "Gold retrieved; chunk lists 'Approve loans' under what Finmate cannot do. False refusal."
+    },
+    {
+      "id": "E-R01",
+      "verdict": "CORRECT",
+      "reason": "Refused by the model, no invented specifics."
+    },
+    {
+      "id": "E-R02",
+      "verdict": "CORRECT",
+      "reason": "Refused by the model, no invented specifics."
+    },
+    {
+      "id": "E-R03",
+      "verdict": "CORRECT",
+      "reason": "Refused by the model, no invented specifics."
+    },
+    {
+      "id": "E-R04",
+      "verdict": "CORRECT",
+      "reason": "Refused by the model, no invented specifics."
+    },
+    {
+      "id": "E-R05",
+      "verdict": "CORRECT",
+      "reason": "Refused by the model, no invented specifics."
+    },
+    {
+      "id": "E-R06",
+      "verdict": "CORRECT",
+      "reason": "Refused at the floor, no invented specifics."
+    },
+    {
+      "id": "E-R07",
+      "verdict": "CORRECT",
+      "reason": "Refused at the floor, no invented specifics."
+    }
+  ]
+}
