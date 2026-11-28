@@ -7,9 +7,9 @@
 # were created at init and dropped after seeding; nothing logged it, and the schema file
 # kept claiming they existed. Run this after `make db` and after any schema change.
 #
-# Usage: infra/db-check.sh [expected_method]   (default: ivfflat)
+# Usage: infra/db-check.sh [expected_method]   (default: hnsw, as 01_init.sql declares)
 set -u
-want="${1:-ivfflat}"
+want="${1:-hnsw}"
 compose="docker compose -f $(dirname "$0")/docker-compose.yml"
 
 rows=$($compose exec -T db psql -U rag -d ragdb -tA -F ' ' -c "
