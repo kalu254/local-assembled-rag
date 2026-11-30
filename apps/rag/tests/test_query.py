@@ -172,3 +172,30 @@ def test_refusal_wording_is_given_verbatim_not_paraphrasable():
     # "say you don't know" was echoed back as "You don't know." (M4 calibration).
     assert "say you don't know" not in main.SYSTEM_PROMPT
     assert '"I don\'t know."' in main.SYSTEM_PROMPT
+
+
+# --- Route A: entity check -----------------------------------------------------------
+
+
+def test_entity_check_refuses_absent_entity_without_calling_generator(api, stub, caplog, monkeypatch):
+    monkeypatch.setattr(main, "ENTITY_CHECK", True)
+    fake = stub(text=[text_hit(0.75, text="Mula Quick Loan details", section_path="Loans")])
+    with caplog.at_level(logging.INFO, logger="rag.retrieval"):
+        r = post(api, query="Can I apply for a mortgage?")
+    assert r.status_code == 200
+    body = r.json()
+    assert body["text_hits"] == [] and body["figure_hits"] == []
+    assert fake.calls == []
+    assert "outcome=refused reason=entity_absence" in caplog.text
+    assert "missing_entities=mortgage" in caplog.text
+
+
+def test_entity_check_passes_when_entity_present(api, stub, monkeypatch):
+    monkeypatch.setattr(main, "ENTITY_CHECK", True)
+    fake = stub(text=[text_hit(0.75, text="Mula Quick Loan limit is 150,000", section_path="Loans")])
+    r = post(api, query="What is the limit for a Quick Loan?")
+    assert r.status_code == 200
+    body = r.json()
+    assert len(body["text_hits"]) == 1
+    assert len(fake.calls) == 1
+

@@ -10,6 +10,7 @@ from starlette.middleware.cors import CORSMiddleware
 
 from .context import normalise_refusal_echo, pack_sources, strip_citation_markers
 from .embeddings import embed_query
+from .entity_check import check_entity_presence, extract_entities
 from .generation import generate
 from .retrieval import search_text, search_figures
 
@@ -142,6 +143,12 @@ SOURCE_ROUTING = os.getenv("RAG_SOURCE_ROUTING", "none")
 if SOURCE_ROUTING not in ("none", "best_table", "any_table"):
     raise RuntimeError(f"RAG_SOURCE_ROUTING={SOURCE_ROUTING!r}: expected none, best_table or any_table")
 
+# Route A: Deterministic entity check (eval/ENTITY_CHECK.md).
+# When enabled, domain entities mentioned in the query must be found in the retrieved sources;
+# otherwise /query refuses without calling the generator.
+ENTITY_CHECK = os.getenv("RAG_ENTITY_CHECK", "0").lower() in ("1", "true", "yes")
+ENTITY_CHECK_ALLOW_ALIASES = os.getenv("RAG_ENTITY_CHECK_ALLOW_ALIASES", "1").lower() in ("1", "true", "yes")
+
 
 def _route(sources: list[tuple[str, dict]]) -> tuple[list[tuple[str, dict]], bool]:
     """Returns (sources to show, routed). sources are best first and already above the floor."""
@@ -208,6 +215,22 @@ def query(req: QueryReq, x_correlation_id: str | None = Header(default=None)):
     # Further sources must clear the same garbage filter on their own.
     sources, routed = _route([c for c in candidates if c[1]["score"] >= MIN_SCORE])
     kind, hit = sources[0]
+
+    # Route A: Deterministic entity check. Rejects queries asking about entities not present
+    # in the retrieved sources, preventing absence-driven fabrications and misapplications.
+    if ENTITY_CHECK:
+        entities = extract_entities(req.query)
+        if entities:
+            ok, missing = check_entity_presence(entities, sources, allow_aliases=ENTITY_CHECK_ALLOW_ALIASES)
+            if not ok:
+                log.info(
+                    "correlation_id=%s outcome=refused reason=entity_absence kind=%s doc_id=%s hit_id=%s score=%.3f "
+                    "query_entities=%s missing_entities=%s",
+                    cid, kind, hit["doc_id"], _hit_id(hit), hit["score"],
+                    ",".join(entities), ",".join(missing),
+                )
+                return {"answer": REFUSAL_ANSWER, "text_hits": [], "figure_hits": []}
+
     log.info(
         "correlation_id=%s outcome=answered kind=%s doc_id=%s hit_id=%s score=%.3f min_score=%.3f "
         "n_sources=%d source_ids=%s source_scores=%s routed=%d",
