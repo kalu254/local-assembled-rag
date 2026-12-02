@@ -49,10 +49,49 @@ def test_one_word_the_customer_did_not_say_drops_the_whole_argument():
     assert check({"service": "send to M-Pesa wallet"}, "send money to M-Pesa").dropped == ["service"]
 
 
-def test_a_hyphen_and_case_do_not_matter_and_a_space_does():
+def test_a_hyphen_and_case_do_not_matter():
     assert check({"provider": "M-Pesa"}, "to mpesa").arguments == {"provider": "M-Pesa"}
     assert check({"provider": "MPESA"}, "to M-Pesa").arguments == {"provider": "MPESA"}
-    assert check({"provider": "PesaLink"}, "by pesa link").dropped == ["provider"]
+    assert check({"provider": "M-Pesa"}, "to mpesa").repairs == {}
+
+
+# --- another form of a word (FR-R-19; the user, 2 December 2026) -----------------------------------
+
+
+@pytest.mark.parametrize("passed,written", [
+    ("M-Pesa", "send it to m pesa"),            # the same letters, spaced another way
+    ("PesaLink", "by pesa link"),
+    ("pesa link", "by PesaLink"),
+    ("t kash", "to T-Kash"),
+    ("refund", "Is the fee refunded when a transfer fails?"),
+    ("withdrawal", "How much to withdraw at an ATM?"),
+    ("withdraw", "ATM withdrawal abroad"),
+    ("sending", "I want to send money"),
+    ("fees", "what is the fee"),
+    ("closing", "close my account"),
+    ("transferring", "a transfer to another bank"),
+    ("charges", "what do you charge"),
+])
+def test_another_form_of_a_word_the_customer_wrote_counts_as_said_and_is_counted(passed, written):
+    result = check({"service": passed}, written)
+    assert result.arguments == {"service": passed} and result.repairs == {"word_form": 1}
+
+
+@pytest.mark.parametrize("passed,written", [
+    ("replacement card", "Do I pay for the new one?"),      # a different word, however close in meaning
+    ("cash withdrawal", "take money out of an ATM"),
+    ("Mula Plus", "what is the monthly fee"),
+    ("personal loan", "a person asked about a loan"),
+    ("statement", "what is the state of my account"),
+    ("card", "my car loan"),
+])
+def test_a_different_word_is_still_dropped(passed, written):
+    assert check({"service": passed}, written).dropped == ["service"]
+
+
+def test_another_form_is_never_allowed_in_an_amount():
+    assert check({"service": "send", "amount_kes": 3000}, "send 300 or 30000").dropped == ["amount_kes"]
+    assert check({"service": "send", "amount_kes": 30}, "send 3,000").dropped == ["amount_kes"]
 
 
 def test_small_joining_words_need_not_have_been_said():
@@ -80,9 +119,67 @@ def test_a_string_argument_that_names_nothing_is_dropped(value):
     assert "service" not in check({"service": value}, "send 5 to the bank").arguments
 
 
-def test_a_number_inside_a_string_must_have_been_written_too():
-    assert check({"service": "send 3000 to mpesa"}, "send 3k to mpesa").arguments
-    assert check({"service": "send 4000 to mpesa"}, "send 3k to mpesa").dropped == ["service"]
+# --- a number inside a name (FR-R-19, contract §11.20) ---------------------------------------------
+# Each case is what the real model passed for a calibration question or a scenario.
+
+
+def test_a_number_in_the_services_name_with_a_provider_and_no_amount_becomes_the_amount():
+    result = check({"service": "send KES 3,000", "provider": "M-Pesa"},
+                   "How much is the fee to send KES 3,000 to M-Pesa?")
+    assert result.arguments == {"service": "send", "provider": "M-Pesa", "amount_kes": 3000}
+    assert result.repairs == {"number_out_of_name": 1, "amount_from_name": 1}
+
+
+def test_a_number_in_the_name_is_taken_out_when_the_amount_is_given_as_well():
+    result = check({"service": "sending KES 7,000", "amount_kes": 7000},
+                   "What's the charge for sending KES 7,000 to another Mula account?")
+    assert result.arguments == {"service": "sending", "amount_kes": 7000}
+    assert result.repairs == {"number_out_of_name": 1}
+
+
+def test_bob_beside_the_number_makes_it_money():
+    result = check({"service": "sending 4500 bob to mpesa"}, "how much for sending 4500 bob to mpesa")
+    assert result.arguments == {"service": "sending to mpesa", "amount_kes": 4500}
+
+
+def test_a_number_in_the_middle_of_a_name_leaves_the_words_either_side():
+    result = check({"service": "PesaLink KES 300000 to a different bank"},
+                   "I want to PesaLink KES 300,000 to a different bank. What's the fee?")
+    assert result.arguments == {"service": "PesaLink to a different bank", "amount_kes": 300000}
+
+
+def test_a_bare_number_is_taken_out_of_the_name_and_does_not_become_the_amount():
+    result = check({"service": "send 3000 to mpesa"}, "send 3000 to mpesa, how much?")
+    assert result.arguments == {"service": "send to mpesa"}
+    assert result.repairs == {"number_out_of_name": 1}
+
+
+def test_a_number_the_customer_did_not_write_as_money_does_not_become_the_amount():
+    # The model wrote a currency word beside it; the customer did not.
+    assert check({"service": "send KES 3000"}, "send 3000 please").arguments == {"service": "send"}
+    # And a number that is not the customer's at all is taken out and goes nowhere.
+    assert check({"service": "send KES 5,000"}, "send KES 3,000 please").arguments == {"service": "send"}
+
+
+def test_an_amount_the_call_already_carries_is_not_replaced_and_is_still_checked():
+    result = check({"service": "send KES 3,000", "amount_kes": 5000}, "send KES 3,000 to M-Pesa")
+    assert result.arguments == {"service": "send"} and result.dropped == ["amount_kes"]
+
+
+def test_a_name_that_was_only_a_number_names_nothing_and_is_dropped():
+    assert check({"service": "KES 3,000"}, "send KES 3,000").dropped == ["service"]
+
+
+def test_a_number_comes_out_of_any_name_and_a_k_is_part_of_it():
+    result = check({"service": "send", "provider": "M-Pesa 3k", "account_type": "Mula Plus 2"},
+                   "send 3k to M-Pesa from Mula Plus")
+    assert result.arguments == {"service": "send", "provider": "M-Pesa", "account_type": "Mula Plus"}
+
+
+def test_a_k_or_m_that_begins_a_name_is_not_a_suffix():
+    result = check({"service": "send 3000 m-pesa"}, "send KES 3000 m-pesa")
+    assert result.arguments == {"service": "send m-pesa", "amount_kes": 3000}
+    assert hooks.numbers_said(["send 3000 m-pesa"]) == {3000}
 
 
 # --- the prose scan ----------------------------------------------------------------------------

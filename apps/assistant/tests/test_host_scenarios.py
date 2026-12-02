@@ -174,8 +174,11 @@ async def test_12_no_figure_is_taken_from_the_assistants_earlier_words():
 
 
 async def test_13_a_model_that_keeps_asking_for_lookups_is_stopped_at_its_bound():
-    two = reply("", call(**MPESA_3000), call(service="send to M-Pesa"))
-    model, door = ScriptedModel([two]), FakeDoor(default="ok")
+    # Two new lookups every time it is asked: nothing repeats, so nothing but a bound stops it.
+    replies = [reply("", call(service="send to M-Pesa", amount_kes=3000), call(service="send to M-Pesa")),
+               reply("", call(service="send", amount_kes=3000), call(service="send")),
+               reply("", call(service="fee to send"), call(service="M-Pesa fee"))]
+    model, door = ScriptedModel(replies), FakeDoor(default="ok")
     events = await run(Q7, model, door, max_model_calls=3, max_tool_calls=4)
 
     done = completed(events)

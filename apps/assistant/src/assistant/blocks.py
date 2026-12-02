@@ -36,13 +36,16 @@ def build(result: dict[str, Any], arguments: dict[str, Any], skill: Skill) -> li
         outcome = result["outcome"]
         if outcome == "ok":
             return _fee_blocks(result["rows"], arguments, skill)
+        # `said` is the customer's own words. It is given back only when it holds no number and no
+        # currency word: the host never repeats a figure the customer wrote (FR-R-21).
+        said = render.repeatable(result.get("said"))
         if outcome == "not_listed":
             listed = list(result.get("listed") or [])
-            return [{"type": "not_listed", "field": result.get("field"), "said": result.get("said"),
-                     "listed": listed, "text": render.not_listed(result.get("said"), listed, skill)}]
+            return [{"type": "not_listed", "field": result.get("field"), "said": said,
+                     "listed": listed, "text": render.not_listed(said, listed, skill)}]
         if outcome == "clarify":
             candidates = list(result.get("candidates") or [])
-            return [{"type": "clarify", "field": result.get("field"), "said": result.get("said"),
+            return [{"type": "clarify", "field": result.get("field"), "said": said,
                      "candidates": candidates, "text": render.clarify(result.get("field"), candidates, skill)}]
         if outcome == "needs_input":
             return [{"type": "clarify", "field": name, "said": None, "candidates": [],

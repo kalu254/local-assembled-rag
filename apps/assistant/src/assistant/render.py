@@ -6,6 +6,7 @@ string the facts service wrote. No template omits a condition.
 """
 from typing import Any
 
+from assistant import hooks
 from assistant.skill import Skill
 
 
@@ -20,11 +21,27 @@ def fee(title: str, rows: list[dict[str, Any]], skill: Skill) -> str:
     return "\n".join(line for row in rows for line in _row_lines(row, title, skill.sentences))
 
 
+def repeatable(said: Any) -> str | None:
+    """The customer's words, if the host may say them back: not when they hold a number or a
+    currency word. The host's own lines never repeat a figure the customer wrote (FR-R-21)."""
+    if not isinstance(said, str) or not said.strip():
+        return None
+    if any(char.isdigit() for char in said) or hooks.figures_in(said) or hooks.CURRENCY_WORD.search(said):
+        return None
+    return said
+
+
+def _names(listed: list[str]) -> list[str]:
+    """What is listed, without section headings: a heading in capitals is not a name the customer
+    can ask for, and reads badly aloud. The block still carries the whole list."""
+    return [item for item in listed if not item.isupper()]
+
+
 def not_listed(said: str | None, listed: list[str], skill: Skill) -> str:
     s = skill.sentences
     lines = [s["not_listed"].format(said=said) if said else s["not_listed_nothing_said"]]
-    if listed:
-        lines.append(s["not_listed_listed"].format(listed=s["list_join"].join(listed)))
+    if _names(listed):
+        lines.append(s["not_listed_listed"].format(listed=s["list_join"].join(_names(listed))))
     return "\n".join(lines)
 
 

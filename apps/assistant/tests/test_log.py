@@ -97,6 +97,29 @@ async def test_an_error_inside_a_turn_is_one_failed_line_and_no_traceback_of_the
     assert "assistant turn failed correlation_id=corr-77 profile=customer-app reason=internal" in lines
 
 
+async def test_the_sdks_real_client_writes_no_argument_either(lines):
+    """R-061: the tests above use a fake door, so the lines the SDK's client writes are never
+    made in them. Here the host's own door client speaks MCP to the real door, in this process,
+    with every logger captured at DEBUG."""
+    from tests import test_door_client as real
+
+    from cryptography.hazmat.primitives.asymmetric import rsa
+    make = lambda: rsa.generate_private_key(public_exponent=65537, key_size=2048)  # noqa: E731
+    keys = real.H.Keys(private=make(), other=make())
+    lookup = call(service="send to M-Pesa", amount_kes=3000, account_type="Mula Qwerty")
+    async with real.H.running(keys) as harness:
+        door, _ = real.host_door(harness, real.Auth(keys))
+        response = await _post(ScriptedModel([reply(PROSE, lookup)]), door)
+        token = harness.upstream.door_token
+
+    assert [json.loads(line)["type"] for line in response.text.splitlines()] == ["block", "prose", "completed"]
+    text = "\n".join(lines)
+    assert any(line.startswith("tools_door tool call") for line in lines), "the real door ran"
+    assert any(line.startswith("mcp.") for line in lines), "the SDK logged something, and it was captured"
+    for word in [*WORDS, token]:
+        assert word not in text, f"{word!r} is in a log line"
+
+
 def test_a_log_line_cannot_be_forged_through_a_field():
     assert log.correlation_id("abc\nINFO forged") == "-" and log.correlation_id("x" * 65) == "-"
     events = [{"type": "block", "block": {"rows": [{"id": "ke-tariff-3.2/a/b"}, {"id": "send to M-Pesa"}, {"id": 5}]}},

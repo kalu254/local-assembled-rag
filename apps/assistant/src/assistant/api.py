@@ -83,8 +83,9 @@ def build_app(settings: Settings, *, model: Model, door: Door, lifespan=None) ->
         messages = _messages(body)
         if messages is None:
             return _refuse(400, "invalid_messages", correlation)
+        name = body.get("profile")
         try:
-            profile = load_profile(body.get("profile")) if body.get("profile") in profiles else None
+            profile = load_profile(name) if isinstance(name, str) and name in profiles else None
         except UnknownProfile:
             profile = None
         if profile is None:
