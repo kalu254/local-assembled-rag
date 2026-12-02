@@ -1,0 +1,1816 @@
+{
+ "set": "words_calibration_v1",
+ "written": "2026-12-02",
+ "scored": false,
+ "note": "NEVER SCORED (FR-R-37). Ordinary phrasings of every service in the tariff, and of the two cards-guide rows, written from apps/rag/corpus/mula_tariff.py and the documents and from no result. The lookup refuses whenever a word is unaccounted for, so its word lists have to grow; they are grown on this set and never on a held-out set. It shares no question with any held-out set. 'gold.rows' says which row each phrasing is about, so that a phrasing the lookup cannot place is seen; it is not a label to score against.",
+ "items": [
+  {
+   "id": "WC-001",
+   "service": "Monthly maintenance",
+   "question": "How much do I pay each month to keep a Mula Everyday account?",
+   "gold": {
+    "rows": [
+     {
+      "section": "ACCOUNT MAINTENANCE: MULA EVERYDAY, MULA PLUS AND MULA BUSINESS ACCOUNTS ONLY (KES)",
+      "service": "Monthly maintenance",
+      "label": "Mula Everyday",
+      "fee": "Free"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-002",
+   "service": "Monthly maintenance",
+   "question": "Does Mula Plus have a monthly charge?",
+   "gold": {
+    "rows": [
+     {
+      "section": "ACCOUNT MAINTENANCE: MULA EVERYDAY, MULA PLUS AND MULA BUSINESS ACCOUNTS ONLY (KES)",
+      "service": "Monthly maintenance",
+      "label": "Mula Plus",
+      "fee": "KES 150 (waived at KES 20,000 average balance)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-003",
+   "service": "Monthly maintenance",
+   "question": "What's the monthly account fee on Mula Business?",
+   "gold": {
+    "rows": [
+     {
+      "section": "ACCOUNT MAINTENANCE: MULA EVERYDAY, MULA PLUS AND MULA BUSINESS ACCOUNTS ONLY (KES)",
+      "service": "Monthly maintenance",
+      "label": "Mula Business",
+      "fee": "KES 500"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-004",
+   "service": "Monthly maintenance",
+   "question": "Is there a maintenance charge every month on my Mula Everyday account?",
+   "gold": {
+    "rows": [
+     {
+      "section": "ACCOUNT MAINTENANCE: MULA EVERYDAY, MULA PLUS AND MULA BUSINESS ACCOUNTS ONLY (KES)",
+      "service": "Monthly maintenance",
+      "label": "Mula Everyday",
+      "fee": "Free"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-005",
+   "service": "Statement in app (PDF)",
+   "question": "Can I download a statement in the app for free on Mula Plus?",
+   "gold": {
+    "rows": [
+     {
+      "section": "ACCOUNT MAINTENANCE: MULA EVERYDAY, MULA PLUS AND MULA BUSINESS ACCOUNTS ONLY (KES)",
+      "service": "Statement in app (PDF)",
+      "label": "Mula Plus",
+      "fee": "Free"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-006",
+   "service": "Statement in app (PDF)",
+   "question": "Do you charge for a PDF statement from the app on Mula Everyday?",
+   "gold": {
+    "rows": [
+     {
+      "section": "ACCOUNT MAINTENANCE: MULA EVERYDAY, MULA PLUS AND MULA BUSINESS ACCOUNTS ONLY (KES)",
+      "service": "Statement in app (PDF)",
+      "label": "Mula Everyday",
+      "fee": "Free"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-007",
+   "service": "Statement in app (PDF)",
+   "question": "What does an e-statement in the app cost on Mula Business?",
+   "gold": {
+    "rows": [
+     {
+      "section": "ACCOUNT MAINTENANCE: MULA EVERYDAY, MULA PLUS AND MULA BUSINESS ACCOUNTS ONLY (KES)",
+      "service": "Statement in app (PDF)",
+      "label": "Mula Business",
+      "fee": "Free"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-008",
+   "service": "Statement in app (PDF)",
+   "question": "How much to get my statement as a PDF in the app? I'm on Mula Plus.",
+   "gold": {
+    "rows": [
+     {
+      "section": "ACCOUNT MAINTENANCE: MULA EVERYDAY, MULA PLUS AND MULA BUSINESS ACCOUNTS ONLY (KES)",
+      "service": "Statement in app (PDF)",
+      "label": "Mula Plus",
+      "fee": "Free"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-009",
+   "service": "Stamped statement from branch",
+   "question": "I need a stamped statement from the branch for my Mula Plus account. How much?",
+   "gold": {
+    "rows": [
+     {
+      "section": "ACCOUNT MAINTENANCE: MULA EVERYDAY, MULA PLUS AND MULA BUSINESS ACCOUNTS ONLY (KES)",
+      "service": "Stamped statement from branch",
+      "label": "Mula Plus",
+      "fee": "KES 200"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-010",
+   "service": "Stamped statement from branch",
+   "question": "What's the charge for a branch-stamped statement on Mula Business?",
+   "gold": {
+    "rows": [
+     {
+      "section": "ACCOUNT MAINTENANCE: MULA EVERYDAY, MULA PLUS AND MULA BUSINESS ACCOUNTS ONLY (KES)",
+      "service": "Stamped statement from branch",
+      "label": "Mula Business",
+      "fee": "KES 200"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-011",
+   "service": "Stamped statement from branch",
+   "question": "How much does the branch charge to stamp my statement? I have Mula Everyday.",
+   "gold": {
+    "rows": [
+     {
+      "section": "ACCOUNT MAINTENANCE: MULA EVERYDAY, MULA PLUS AND MULA BUSINESS ACCOUNTS ONLY (KES)",
+      "service": "Stamped statement from branch",
+      "label": "Mula Everyday",
+      "fee": "KES 200 per month covered"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-012",
+   "service": "Stamped statement from branch",
+   "question": "Price of a stamped bank statement at the branch for Mula Business?",
+   "gold": {
+    "rows": [
+     {
+      "section": "ACCOUNT MAINTENANCE: MULA EVERYDAY, MULA PLUS AND MULA BUSINESS ACCOUNTS ONLY (KES)",
+      "service": "Stamped statement from branch",
+      "label": "Mula Business",
+      "fee": "KES 200"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-013",
+   "service": "Dormant account fee",
+   "question": "Will you charge me if my Mula Everyday account goes dormant?",
+   "gold": {
+    "rows": [
+     {
+      "section": "ACCOUNT MAINTENANCE: MULA EVERYDAY, MULA PLUS AND MULA BUSINESS ACCOUNTS ONLY (KES)",
+      "service": "Dormant account fee",
+      "label": "Mula Everyday",
+      "fee": "None"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-014",
+   "service": "Dormant account fee",
+   "question": "Is there a fee for an inactive account on Mula Plus?",
+   "gold": {
+    "rows": [
+     {
+      "section": "ACCOUNT MAINTENANCE: MULA EVERYDAY, MULA PLUS AND MULA BUSINESS ACCOUNTS ONLY (KES)",
+      "service": "Dormant account fee",
+      "label": "Mula Plus",
+      "fee": "None"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-015",
+   "service": "Dormant account fee",
+   "question": "Do you charge a dormancy fee on Mula Business?",
+   "gold": {
+    "rows": [
+     {
+      "section": "ACCOUNT MAINTENANCE: MULA EVERYDAY, MULA PLUS AND MULA BUSINESS ACCOUNTS ONLY (KES)",
+      "service": "Dormant account fee",
+      "label": "Mula Business",
+      "fee": "None"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-016",
+   "service": "Dormant account fee",
+   "question": "Does a dormant Mula Plus account attract any charges?",
+   "gold": {
+    "rows": [
+     {
+      "section": "ACCOUNT MAINTENANCE: MULA EVERYDAY, MULA PLUS AND MULA BUSINESS ACCOUNTS ONLY (KES)",
+      "service": "Dormant account fee",
+      "label": "Mula Plus",
+      "fee": "None"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-017",
+   "service": "Account closure",
+   "question": "How much to close my Mula Business account?",
+   "gold": {
+    "rows": [
+     {
+      "section": "ACCOUNT MAINTENANCE: MULA EVERYDAY, MULA PLUS AND MULA BUSINESS ACCOUNTS ONLY (KES)",
+      "service": "Account closure",
+      "label": "Mula Business",
+      "fee": "Free"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-018",
+   "service": "Account closure",
+   "question": "Do you charge for closing a Mula Everyday account?",
+   "gold": {
+    "rows": [
+     {
+      "section": "ACCOUNT MAINTENANCE: MULA EVERYDAY, MULA PLUS AND MULA BUSINESS ACCOUNTS ONLY (KES)",
+      "service": "Account closure",
+      "label": "Mula Everyday",
+      "fee": "Free"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-019",
+   "service": "Account closure",
+   "question": "Is there a charge if I shut down my Mula Plus account?",
+   "gold": {
+    "rows": [
+     {
+      "section": "ACCOUNT MAINTENANCE: MULA EVERYDAY, MULA PLUS AND MULA BUSINESS ACCOUNTS ONLY (KES)",
+      "service": "Account closure",
+      "label": "Mula Plus",
+      "fee": "Free"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-020",
+   "service": "Account closure",
+   "question": "What's the closing fee for a Mula Everyday account?",
+   "gold": {
+    "rows": [
+     {
+      "section": "ACCOUNT MAINTENANCE: MULA EVERYDAY, MULA PLUS AND MULA BUSINESS ACCOUNTS ONLY (KES)",
+      "service": "Account closure",
+      "label": "Mula Everyday",
+      "fee": "Free"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-021",
+   "service": "Mula to Mula",
+   "question": "What's the charge for sending KES 7,000 to another Mula account?",
+   "gold": {
+    "rows": [
+     {
+      "section": "SEND MONEY WITHIN KENYA (KES)",
+      "service": "Mula to Mula",
+      "label": "Any amount",
+      "fee": "Free"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-022",
+   "service": "Mula to Mula",
+   "question": "Do I pay anything to transfer KES 300 to a Mula customer?",
+   "gold": {
+    "rows": [
+     {
+      "section": "SEND MONEY WITHIN KENYA (KES)",
+      "service": "Mula to Mula",
+      "label": "Any amount",
+      "fee": "Free"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-023",
+   "service": "Mula to Mula",
+   "question": "How much is an internal transfer of KES 90,000 between Mula accounts?",
+   "gold": {
+    "rows": [
+     {
+      "section": "SEND MONEY WITHIN KENYA (KES)",
+      "service": "Mula to Mula",
+      "label": "Any amount",
+      "fee": "Free"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-024",
+   "service": "Mula to Mula",
+   "question": "Is sending money from Mula to Mula free?",
+   "gold": {
+    "rows": [
+     {
+      "section": "SEND MONEY WITHIN KENYA (KES)",
+      "service": "Mula to Mula",
+      "label": "Any amount",
+      "fee": "Free"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-025",
+   "service": "To M-Pesa or other mobile wallet",
+   "question": "What will sending KES 750 to M-Pesa cost me?",
+   "gold": {
+    "rows": [
+     {
+      "section": "SEND MONEY WITHIN KENYA (KES)",
+      "service": "To M-Pesa or other mobile wallet",
+      "label": "KES 1 to 1,000",
+      "fee": "Free"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-026",
+   "service": "To M-Pesa or other mobile wallet",
+   "question": "How much do you charge to transfer KES 4,200 to M-Pesa?",
+   "gold": {
+    "rows": [
+     {
+      "section": "SEND MONEY WITHIN KENYA (KES)",
+      "service": "To M-Pesa or other mobile wallet",
+      "label": "KES 1,001 to 5,000",
+      "fee": "KES 15"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-027",
+   "service": "To M-Pesa or other mobile wallet",
+   "question": "What's the fee for moving KES 13,000 to an Airtel Money number?",
+   "gold": {
+    "rows": [
+     {
+      "section": "SEND MONEY WITHIN KENYA (KES)",
+      "service": "To M-Pesa or other mobile wallet",
+      "label": "KES 5,001 to 20,000",
+      "fee": "KES 33"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-028",
+   "service": "To M-Pesa or other mobile wallet",
+   "question": "Charges for sending KES 48,000 to M-Pesa?",
+   "gold": {
+    "rows": [
+     {
+      "section": "SEND MONEY WITHIN KENYA (KES)",
+      "service": "To M-Pesa or other mobile wallet",
+      "label": "KES 20,001 to 70,000",
+      "fee": "KES 55"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-029",
+   "service": "To M-Pesa or other mobile wallet",
+   "question": "How much to send KES 2,200 to a T-Kash number?",
+   "gold": {
+    "rows": [
+     {
+      "section": "SEND MONEY WITHIN KENYA (KES)",
+      "service": "To M-Pesa or other mobile wallet",
+      "label": "KES 1,001 to 5,000",
+      "fee": "KES 15"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-030",
+   "service": "To M-Pesa or other mobile wallet",
+   "question": "What do I pay to send KES 16,500 to Equitel?",
+   "gold": {
+    "rows": [
+     {
+      "section": "SEND MONEY WITHIN KENYA (KES)",
+      "service": "To M-Pesa or other mobile wallet",
+      "label": "KES 5,001 to 20,000",
+      "fee": "KES 33"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-031",
+   "service": "To M-Pesa or other mobile wallet",
+   "question": "What is the transfer fee to a mobile wallet for KES 350?",
+   "gold": {
+    "rows": [
+     {
+      "section": "SEND MONEY WITHIN KENYA (KES)",
+      "service": "To M-Pesa or other mobile wallet",
+      "label": "KES 1 to 1,000",
+      "fee": "Free"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-032",
+   "service": "To M-Pesa or other mobile wallet",
+   "question": "Fee for a KES 33,000 transfer to mobile money?",
+   "gold": {
+    "rows": [
+     {
+      "section": "SEND MONEY WITHIN KENYA (KES)",
+      "service": "To M-Pesa or other mobile wallet",
+      "label": "KES 20,001 to 70,000",
+      "fee": "KES 55"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-033",
+   "service": "PesaLink to another bank",
+   "question": "How much is PesaLink for KES 120,000?",
+   "gold": {
+    "rows": [
+     {
+      "section": "SEND MONEY WITHIN KENYA (KES)",
+      "service": "PesaLink to another bank",
+      "label": "Up to KES 999,999",
+      "fee": "KES 50 (free on Mula Plus)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-034",
+   "service": "PesaLink to another bank",
+   "question": "What do you charge for a PesaLink transfer of KES 5,000 to another bank?",
+   "gold": {
+    "rows": [
+     {
+      "section": "SEND MONEY WITHIN KENYA (KES)",
+      "service": "PesaLink to another bank",
+      "label": "Up to KES 999,999",
+      "fee": "KES 50 (free on Mula Plus)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-035",
+   "service": "PesaLink to another bank",
+   "question": "What's the cost of sending KES 75,000 to another bank using PesaLink?",
+   "gold": {
+    "rows": [
+     {
+      "section": "SEND MONEY WITHIN KENYA (KES)",
+      "service": "PesaLink to another bank",
+      "label": "Up to KES 999,999",
+      "fee": "KES 50 (free on Mula Plus)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-036",
+   "service": "PesaLink to another bank",
+   "question": "I want to PesaLink KES 300,000 to a different bank. What's the fee?",
+   "gold": {
+    "rows": [
+     {
+      "section": "SEND MONEY WITHIN KENYA (KES)",
+      "service": "PesaLink to another bank",
+      "label": "Up to KES 999,999",
+      "fee": "KES 50 (free on Mula Plus)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-037",
+   "service": "RTGS to another bank",
+   "question": "What do you charge for an RTGS of KES 1,500,000?",
+   "gold": {
+    "rows": [
+     {
+      "section": "SEND MONEY WITHIN KENYA (KES)",
+      "service": "RTGS to another bank",
+      "label": "KES 1,000,000 and above",
+      "fee": "KES 300"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-038",
+   "service": "RTGS to another bank",
+   "question": "How much is an RTGS payment of KES 10,000,000 to another bank?",
+   "gold": {
+    "rows": [
+     {
+      "section": "SEND MONEY WITHIN KENYA (KES)",
+      "service": "RTGS to another bank",
+      "label": "KES 1,000,000 and above",
+      "fee": "KES 300"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-039",
+   "service": "RTGS to another bank",
+   "question": "Cost of sending KES 4,000,000 by RTGS?",
+   "gold": {
+    "rows": [
+     {
+      "section": "SEND MONEY WITHIN KENYA (KES)",
+      "service": "RTGS to another bank",
+      "label": "KES 1,000,000 and above",
+      "fee": "KES 300"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-040",
+   "service": "RTGS to another bank",
+   "question": "What's the RTGS charge on KES 2,500,000?",
+   "gold": {
+    "rows": [
+     {
+      "section": "SEND MONEY WITHIN KENYA (KES)",
+      "service": "RTGS to another bank",
+      "label": "KES 1,000,000 and above",
+      "fee": "KES 300"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-041",
+   "service": "International transfer (SWIFT)",
+   "question": "How much is a SWIFT transfer?",
+   "gold": {
+    "rows": [
+     {
+      "section": "SEND MONEY OUTSIDE KENYA (SWIFT)",
+      "service": "International transfer (SWIFT)",
+      "label": "Any amount",
+      "fee": "KES 1,500 + correspondent bank charges"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-042",
+   "service": "International transfer (SWIFT)",
+   "question": "What do you charge for sending money overseas by SWIFT?",
+   "gold": {
+    "rows": [
+     {
+      "section": "SEND MONEY OUTSIDE KENYA (SWIFT)",
+      "service": "International transfer (SWIFT)",
+      "label": "Any amount",
+      "fee": "KES 1,500 + correspondent bank charges"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-043",
+   "service": "International transfer (SWIFT)",
+   "question": "What's the cost of an international transfer via SWIFT for KES 100,000?",
+   "gold": {
+    "rows": [
+     {
+      "section": "SEND MONEY OUTSIDE KENYA (SWIFT)",
+      "service": "International transfer (SWIFT)",
+      "label": "Any amount",
+      "fee": "KES 1,500 + correspondent bank charges"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-044",
+   "service": "International transfer (SWIFT)",
+   "question": "SWIFT charges, please?",
+   "gold": {
+    "rows": [
+     {
+      "section": "SEND MONEY OUTSIDE KENYA (SWIFT)",
+      "service": "International transfer (SWIFT)",
+      "label": "Any amount",
+      "fee": "KES 1,500 + correspondent bank charges"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-045",
+   "service": "Mobile wallet limit",
+   "question": "Is there a limit on a single transfer to a mobile wallet?",
+   "gold": {
+    "rows": [
+     {
+      "section": "TRANSFER LIMITS AND QUOTES (TRANSFERS WITHIN KENYA)",
+      "service": "Mobile wallet limit",
+      "label": null,
+      "fee": "The maximum single transfer to a mobile wallet is KES 70,000, subject to your KYC tier daily limit."
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-046",
+   "service": "Mobile wallet limit",
+   "question": "What's the mobile wallet transfer limit?",
+   "gold": {
+    "rows": [
+     {
+      "section": "TRANSFER LIMITS AND QUOTES (TRANSFERS WITHIN KENYA)",
+      "service": "Mobile wallet limit",
+      "label": null,
+      "fee": "The maximum single transfer to a mobile wallet is KES 70,000, subject to your KYC tier daily limit."
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-047",
+   "service": "Mobile wallet limit",
+   "question": "How much can I send to a mobile wallet in one transaction?",
+   "gold": {
+    "rows": [
+     {
+      "section": "TRANSFER LIMITS AND QUOTES (TRANSFERS WITHIN KENYA)",
+      "service": "Mobile wallet limit",
+      "label": null,
+      "fee": "The maximum single transfer to a mobile wallet is KES 70,000, subject to your KYC tier daily limit."
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-048",
+   "service": "Mobile wallet limit",
+   "question": "What's the maximum single transfer to a mobile wallet?",
+   "gold": {
+    "rows": [
+     {
+      "section": "TRANSFER LIMITS AND QUOTES (TRANSFERS WITHIN KENYA)",
+      "service": "Mobile wallet limit",
+      "label": null,
+      "fee": "The maximum single transfer to a mobile wallet is KES 70,000, subject to your KYC tier daily limit."
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-049",
+   "service": "Quote validity",
+   "question": "How long does a transfer quote last?",
+   "gold": {
+    "rows": [
+     {
+      "section": "TRANSFER LIMITS AND QUOTES (TRANSFERS WITHIN KENYA)",
+      "service": "Quote validity",
+      "label": null,
+      "fee": "A transfer quote in the app is valid for 120 seconds; after that the fee and amount are re-quoted before you can confirm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-050",
+   "service": "Quote validity",
+   "question": "When does a transfer quote in the app expire?",
+   "gold": {
+    "rows": [
+     {
+      "section": "TRANSFER LIMITS AND QUOTES (TRANSFERS WITHIN KENYA)",
+      "service": "Quote validity",
+      "label": null,
+      "fee": "A transfer quote in the app is valid for 120 seconds; after that the fee and amount are re-quoted before you can confirm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-051",
+   "service": "Quote validity",
+   "question": "How many seconds do I have to confirm a transfer quote?",
+   "gold": {
+    "rows": [
+     {
+      "section": "TRANSFER LIMITS AND QUOTES (TRANSFERS WITHIN KENYA)",
+      "service": "Quote validity",
+      "label": null,
+      "fee": "A transfer quote in the app is valid for 120 seconds; after that the fee and amount are re-quoted before you can confirm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-052",
+   "service": "Quote validity",
+   "question": "What's the validity of a transfer quote?",
+   "gold": {
+    "rows": [
+     {
+      "section": "TRANSFER LIMITS AND QUOTES (TRANSFERS WITHIN KENYA)",
+      "service": "Quote validity",
+      "label": null,
+      "fee": "A transfer quote in the app is valid for 120 seconds; after that the fee and amount are re-quoted before you can confirm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-053",
+   "service": "Virtual debit card",
+   "question": "How much is a virtual card?",
+   "gold": {
+    "rows": [
+     {
+      "section": "MULA VISA DEBIT CARDS AND ATMs (KES)",
+      "service": "Virtual debit card",
+      "label": null,
+      "fee": "Free"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-054",
+   "service": "Virtual debit card",
+   "question": "Is the virtual Visa debit card free of charge?",
+   "gold": {
+    "rows": [
+     {
+      "section": "MULA VISA DEBIT CARDS AND ATMs (KES)",
+      "service": "Virtual debit card",
+      "label": null,
+      "fee": "Free"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-055",
+   "service": "Virtual debit card",
+   "question": "What does it cost to get a virtual debit card?",
+   "gold": {
+    "rows": [
+     {
+      "section": "MULA VISA DEBIT CARDS AND ATMs (KES)",
+      "service": "Virtual debit card",
+      "label": null,
+      "fee": "Free"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-056",
+   "service": "Virtual debit card",
+   "question": "Any charge for the virtual debit card?",
+   "gold": {
+    "rows": [
+     {
+      "section": "MULA VISA DEBIT CARDS AND ATMs (KES)",
+      "service": "Virtual debit card",
+      "label": null,
+      "fee": "Free"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-057",
+   "service": "Physical debit card (first issue)",
+   "question": "What's the price of a physical debit card?",
+   "gold": {
+    "rows": [
+     {
+      "section": "MULA VISA DEBIT CARDS AND ATMs (KES)",
+      "service": "Physical debit card (first issue)",
+      "label": null,
+      "fee": "KES 500"
+     },
+     {
+      "source": "04_mula_cards_guide.pdf",
+      "section": "Debit Cards: Freezing, Lost Cards and Disputes > 1. Card types",
+      "service": "Physical debit card (first issue)",
+      "label": "Mula Plus",
+      "fee": "Free",
+      "words": "Mula Plus customers get the first physical card free."
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-058",
+   "service": "Physical debit card (first issue)",
+   "question": "How much to order a physical card?",
+   "gold": {
+    "rows": [
+     {
+      "section": "MULA VISA DEBIT CARDS AND ATMs (KES)",
+      "service": "Physical debit card (first issue)",
+      "label": null,
+      "fee": "KES 500"
+     },
+     {
+      "source": "04_mula_cards_guide.pdf",
+      "section": "Debit Cards: Freezing, Lost Cards and Disputes > 1. Card types",
+      "service": "Physical debit card (first issue)",
+      "label": "Mula Plus",
+      "fee": "Free",
+      "words": "Mula Plus customers get the first physical card free."
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-059",
+   "service": "Physical debit card (first issue)",
+   "question": "What does a first-issue physical debit card cost?",
+   "gold": {
+    "rows": [
+     {
+      "section": "MULA VISA DEBIT CARDS AND ATMs (KES)",
+      "service": "Physical debit card (first issue)",
+      "label": null,
+      "fee": "KES 500"
+     },
+     {
+      "source": "04_mula_cards_guide.pdf",
+      "section": "Debit Cards: Freezing, Lost Cards and Disputes > 1. Card types",
+      "service": "Physical debit card (first issue)",
+      "label": "Mula Plus",
+      "fee": "Free",
+      "words": "Mula Plus customers get the first physical card free."
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-060",
+   "service": "Physical debit card (first issue)",
+   "question": "I bank on Mula Plus. Is my first physical debit card free?",
+   "gold": {
+    "rows": [
+     {
+      "source": "04_mula_cards_guide.pdf",
+      "section": "Debit Cards: Freezing, Lost Cards and Disputes > 1. Card types",
+      "service": "Physical debit card (first issue)",
+      "label": "Mula Plus",
+      "fee": "Free",
+      "words": "Mula Plus customers get the first physical card free."
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-061",
+   "service": "Card replacement (lost, stolen or damaged)",
+   "question": "How much to replace a stolen debit card?",
+   "gold": {
+    "rows": [
+     {
+      "section": "MULA VISA DEBIT CARDS AND ATMs (KES)",
+      "service": "Card replacement (lost, stolen or damaged)",
+      "label": null,
+      "fee": "KES 700"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-062",
+   "service": "Card replacement (lost, stolen or damaged)",
+   "question": "My card is lost. What's the replacement fee?",
+   "gold": {
+    "rows": [
+     {
+      "section": "MULA VISA DEBIT CARDS AND ATMs (KES)",
+      "service": "Card replacement (lost, stolen or damaged)",
+      "label": null,
+      "fee": "KES 700"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-063",
+   "service": "Card replacement (lost, stolen or damaged)",
+   "question": "What do you charge to replace a damaged card?",
+   "gold": {
+    "rows": [
+     {
+      "section": "MULA VISA DEBIT CARDS AND ATMs (KES)",
+      "service": "Card replacement (lost, stolen or damaged)",
+      "label": null,
+      "fee": "KES 700"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-064",
+   "service": "Card replacement (lost, stolen or damaged)",
+   "question": "What's the card replacement charge?",
+   "gold": {
+    "rows": [
+     {
+      "section": "MULA VISA DEBIT CARDS AND ATMs (KES)",
+      "service": "Card replacement (lost, stolen or damaged)",
+      "label": null,
+      "fee": "KES 700"
+     },
+     {
+      "source": "04_mula_cards_guide.pdf",
+      "section": "Debit Cards: Freezing, Lost Cards and Disputes > 6. Disputing a card transaction",
+      "service": "Card replacement",
+      "label": "Unrecognised transaction (fraud)",
+      "fee": "Free",
+      "words": "None; card is cancelled and replaced free"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-065",
+   "service": "Card replacement (lost, stolen or damaged)",
+   "question": "My card was cancelled after a transaction I didn't recognise. Do I pay for the new one?",
+   "gold": {
+    "rows": [
+     {
+      "source": "04_mula_cards_guide.pdf",
+      "section": "Debit Cards: Freezing, Lost Cards and Disputes > 6. Disputing a card transaction",
+      "service": "Card replacement",
+      "label": "Unrecognised transaction (fraud)",
+      "fee": "Free",
+      "words": "None; card is cancelled and replaced free"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-066",
+   "service": "Card replacement (lost, stolen or damaged)",
+   "question": "Is the replacement free if my card was cancelled because of an unrecognised transaction?",
+   "gold": {
+    "rows": [
+     {
+      "source": "04_mula_cards_guide.pdf",
+      "section": "Debit Cards: Freezing, Lost Cards and Disputes > 6. Disputing a card transaction",
+      "service": "Card replacement",
+      "label": "Unrecognised transaction (fraud)",
+      "fee": "Free",
+      "words": "None; card is cancelled and replaced free"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-067",
+   "service": "Withdrawal at a Mula ATM",
+   "question": "Do you charge for taking cash out of a Mula ATM?",
+   "gold": {
+    "rows": [
+     {
+      "section": "MULA VISA DEBIT CARDS AND ATMs (KES)",
+      "service": "Withdrawal at a Mula ATM",
+      "label": null,
+      "fee": "Free"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-068",
+   "service": "Withdrawal at a Mula ATM",
+   "question": "How much is an ATM withdrawal at a Mula machine?",
+   "gold": {
+    "rows": [
+     {
+      "section": "MULA VISA DEBIT CARDS AND ATMs (KES)",
+      "service": "Withdrawal at a Mula ATM",
+      "label": null,
+      "fee": "Free"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-069",
+   "service": "Withdrawal at a Mula ATM",
+   "question": "Is cash withdrawal free at Mula ATMs?",
+   "gold": {
+    "rows": [
+     {
+      "section": "MULA VISA DEBIT CARDS AND ATMs (KES)",
+      "service": "Withdrawal at a Mula ATM",
+      "label": null,
+      "fee": "Free"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-070",
+   "service": "Withdrawal at a Mula ATM",
+   "question": "What's the fee to withdraw at one of Mula's own ATMs?",
+   "gold": {
+    "rows": [
+     {
+      "section": "MULA VISA DEBIT CARDS AND ATMs (KES)",
+      "service": "Withdrawal at a Mula ATM",
+      "label": null,
+      "fee": "Free"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-071",
+   "service": "Withdrawal at another bank's ATM in Kenya",
+   "question": "What's the charge for using another bank's ATM in Kenya to withdraw?",
+   "gold": {
+    "rows": [
+     {
+      "section": "MULA VISA DEBIT CARDS AND ATMs (KES)",
+      "service": "Withdrawal at another bank's ATM in Kenya",
+      "label": null,
+      "fee": "KES 70"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-072",
+   "service": "Withdrawal at another bank's ATM in Kenya",
+   "question": "How much do I pay to withdraw from a different bank's ATM in Kenya?",
+   "gold": {
+    "rows": [
+     {
+      "section": "MULA VISA DEBIT CARDS AND ATMs (KES)",
+      "service": "Withdrawal at another bank's ATM in Kenya",
+      "label": null,
+      "fee": "KES 70"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-073",
+   "service": "Withdrawal at another bank's ATM in Kenya",
+   "question": "Cash withdrawal at another bank's ATM in Kenya, how much?",
+   "gold": {
+    "rows": [
+     {
+      "section": "MULA VISA DEBIT CARDS AND ATMs (KES)",
+      "service": "Withdrawal at another bank's ATM in Kenya",
+      "label": null,
+      "fee": "KES 70"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-074",
+   "service": "Withdrawal at another bank's ATM in Kenya",
+   "question": "If I withdraw at an ATM in Kenya that is not Mula's, what's the fee?",
+   "gold": {
+    "rows": [
+     {
+      "section": "MULA VISA DEBIT CARDS AND ATMs (KES)",
+      "service": "Withdrawal at another bank's ATM in Kenya",
+      "label": null,
+      "fee": "KES 70"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-075",
+   "service": "Withdrawal abroad",
+   "question": "How much is an ATM withdrawal abroad?",
+   "gold": {
+    "rows": [
+     {
+      "section": "MULA VISA DEBIT CARDS AND ATMs (KES)",
+      "service": "Withdrawal abroad",
+      "label": null,
+      "fee": "KES 300 + 3% foreign exchange fee"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-076",
+   "service": "Withdrawal abroad",
+   "question": "What do you charge when I withdraw cash outside Kenya?",
+   "gold": {
+    "rows": [
+     {
+      "section": "MULA VISA DEBIT CARDS AND ATMs (KES)",
+      "service": "Withdrawal abroad",
+      "label": null,
+      "fee": "KES 300 + 3% foreign exchange fee"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-077",
+   "service": "Withdrawal abroad",
+   "question": "What's the fee for taking out cash overseas?",
+   "gold": {
+    "rows": [
+     {
+      "section": "MULA VISA DEBIT CARDS AND ATMs (KES)",
+      "service": "Withdrawal abroad",
+      "label": null,
+      "fee": "KES 300 + 3% foreign exchange fee"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-078",
+   "service": "Withdrawal abroad",
+   "question": "Withdrawing abroad with my Mula card, what does it cost?",
+   "gold": {
+    "rows": [
+     {
+      "section": "MULA VISA DEBIT CARDS AND ATMs (KES)",
+      "service": "Withdrawal abroad",
+      "label": null,
+      "fee": "KES 300 + 3% foreign exchange fee"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-079",
+   "service": "Card payment abroad or in foreign currency online",
+   "question": "What's the charge for paying with my card abroad?",
+   "gold": {
+    "rows": [
+     {
+      "section": "MULA VISA DEBIT CARDS AND ATMs (KES)",
+      "service": "Card payment abroad or in foreign currency online",
+      "label": null,
+      "fee": "3% foreign exchange fee"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-080",
+   "service": "Card payment abroad or in foreign currency online",
+   "question": "Is there a fee for card payments in foreign currency online?",
+   "gold": {
+    "rows": [
+     {
+      "section": "MULA VISA DEBIT CARDS AND ATMs (KES)",
+      "service": "Card payment abroad or in foreign currency online",
+      "label": null,
+      "fee": "3% foreign exchange fee"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-081",
+   "service": "Card payment abroad or in foreign currency online",
+   "question": "What do I pay when I use my card to pay in a shop abroad?",
+   "gold": {
+    "rows": [
+     {
+      "section": "MULA VISA DEBIT CARDS AND ATMs (KES)",
+      "service": "Card payment abroad or in foreign currency online",
+      "label": null,
+      "fee": "3% foreign exchange fee"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-082",
+   "service": "Card payment abroad or in foreign currency online",
+   "question": "How much is the foreign exchange fee on card payments abroad?",
+   "gold": {
+    "rows": [
+     {
+      "section": "MULA VISA DEBIT CARDS AND ATMs (KES)",
+      "service": "Card payment abroad or in foreign currency online",
+      "label": null,
+      "fee": "3% foreign exchange fee"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-083",
+   "service": "Balance enquiry at another bank's ATM",
+   "question": "What's the charge for checking my balance at another bank's ATM?",
+   "gold": {
+    "rows": [
+     {
+      "section": "MULA VISA DEBIT CARDS AND ATMs (KES)",
+      "service": "Balance enquiry at another bank's ATM",
+      "label": null,
+      "fee": "KES 20"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-084",
+   "service": "Balance enquiry at another bank's ATM",
+   "question": "Do you charge for a balance check at another bank's ATM?",
+   "gold": {
+    "rows": [
+     {
+      "section": "MULA VISA DEBIT CARDS AND ATMs (KES)",
+      "service": "Balance enquiry at another bank's ATM",
+      "label": null,
+      "fee": "KES 20"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-085",
+   "service": "Balance enquiry at another bank's ATM",
+   "question": "How much to see my balance on another bank's ATM?",
+   "gold": {
+    "rows": [
+     {
+      "section": "MULA VISA DEBIT CARDS AND ATMs (KES)",
+      "service": "Balance enquiry at another bank's ATM",
+      "label": null,
+      "fee": "KES 20"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-086",
+   "service": "Balance enquiry at another bank's ATM",
+   "question": "Balance enquiry fee at another bank's ATM?",
+   "gold": {
+    "rows": [
+     {
+      "section": "MULA VISA DEBIT CARDS AND ATMs (KES)",
+      "service": "Balance enquiry at another bank's ATM",
+      "label": null,
+      "fee": "KES 20"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-087",
+   "service": "Mula Quick Loan facilitation fee",
+   "question": "What's the one-off fee on a Mula Quick Loan?",
+   "gold": {
+    "rows": [
+     {
+      "section": "RETAIL LOANS AND OVERDRAFTS (KES)",
+      "service": "Mula Quick Loan facilitation fee",
+      "label": null,
+      "fee": "6% of the loan amount, one-off"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-088",
+   "service": "Mula Quick Loan facilitation fee",
+   "question": "How much do you charge to give me a Quick Loan?",
+   "gold": {
+    "rows": [
+     {
+      "section": "RETAIL LOANS AND OVERDRAFTS (KES)",
+      "service": "Mula Quick Loan facilitation fee",
+      "label": null,
+      "fee": "6% of the loan amount, one-off"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-089",
+   "service": "Mula Quick Loan facilitation fee",
+   "question": "What does a Mula Quick Loan cost in fees?",
+   "gold": {
+    "rows": [
+     {
+      "section": "RETAIL LOANS AND OVERDRAFTS (KES)",
+      "service": "Mula Quick Loan facilitation fee",
+      "label": null,
+      "fee": "6% of the loan amount, one-off"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-090",
+   "service": "Mula Quick Loan facilitation fee",
+   "question": "Quick Loan facilitation charge, how much is it?",
+   "gold": {
+    "rows": [
+     {
+      "section": "RETAIL LOANS AND OVERDRAFTS (KES)",
+      "service": "Mula Quick Loan facilitation fee",
+      "label": null,
+      "fee": "6% of the loan amount, one-off"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-091",
+   "service": "Personal loan processing fee",
+   "question": "What's the processing charge on a personal loan?",
+   "gold": {
+    "rows": [
+     {
+      "section": "RETAIL LOANS AND OVERDRAFTS (KES)",
+      "service": "Personal loan processing fee",
+      "label": null,
+      "fee": "2.5% of the loan amount"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-092",
+   "service": "Personal loan processing fee",
+   "question": "How much do you take as a processing fee on a personal loan?",
+   "gold": {
+    "rows": [
+     {
+      "section": "RETAIL LOANS AND OVERDRAFTS (KES)",
+      "service": "Personal loan processing fee",
+      "label": null,
+      "fee": "2.5% of the loan amount"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-093",
+   "service": "Personal loan processing fee",
+   "question": "Is there a processing fee when I get a personal loan?",
+   "gold": {
+    "rows": [
+     {
+      "section": "RETAIL LOANS AND OVERDRAFTS (KES)",
+      "service": "Personal loan processing fee",
+      "label": null,
+      "fee": "2.5% of the loan amount"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-094",
+   "service": "Personal loan processing fee",
+   "question": "What percentage is the processing fee for a personal loan?",
+   "gold": {
+    "rows": [
+     {
+      "section": "RETAIL LOANS AND OVERDRAFTS (KES)",
+      "service": "Personal loan processing fee",
+      "label": null,
+      "fee": "2.5% of the loan amount"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-095",
+   "service": "Quick overdraft",
+   "question": "How much is the Quick overdraft?",
+   "gold": {
+    "rows": [
+     {
+      "section": "RETAIL LOANS AND OVERDRAFTS (KES)",
+      "service": "Quick overdraft",
+      "label": null,
+      "fee": "0.3% per day on the amount used"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-096",
+   "service": "Quick overdraft",
+   "question": "What's the daily charge on a Quick overdraft?",
+   "gold": {
+    "rows": [
+     {
+      "section": "RETAIL LOANS AND OVERDRAFTS (KES)",
+      "service": "Quick overdraft",
+      "label": null,
+      "fee": "0.3% per day on the amount used"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-097",
+   "service": "Quick overdraft",
+   "question": "What do I pay for using the Quick overdraft?",
+   "gold": {
+    "rows": [
+     {
+      "section": "RETAIL LOANS AND OVERDRAFTS (KES)",
+      "service": "Quick overdraft",
+      "label": null,
+      "fee": "0.3% per day on the amount used"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-098",
+   "service": "Quick overdraft",
+   "question": "What's the cost of the overdraft?",
+   "gold": {
+    "rows": [
+     {
+      "section": "RETAIL LOANS AND OVERDRAFTS (KES)",
+      "service": "Quick overdraft",
+      "label": null,
+      "fee": "0.3% per day on the amount used"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-099",
+   "service": "Late repayment",
+   "question": "What's the penalty for paying late?",
+   "gold": {
+    "rows": [
+     {
+      "section": "RETAIL LOANS AND OVERDRAFTS (KES)",
+      "service": "Late repayment",
+      "label": null,
+      "fee": "1% of the overdue amount per week, after a 3-day grace period"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-100",
+   "service": "Late repayment",
+   "question": "How much is the late repayment charge?",
+   "gold": {
+    "rows": [
+     {
+      "section": "RETAIL LOANS AND OVERDRAFTS (KES)",
+      "service": "Late repayment",
+      "label": null,
+      "fee": "1% of the overdue amount per week, after a 3-day grace period"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-101",
+   "service": "Late repayment",
+   "question": "What do you charge if I repay late?",
+   "gold": {
+    "rows": [
+     {
+      "section": "RETAIL LOANS AND OVERDRAFTS (KES)",
+      "service": "Late repayment",
+      "label": null,
+      "fee": "1% of the overdue amount per week, after a 3-day grace period"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-102",
+   "service": "Late repayment",
+   "question": "Is there a fee for late repayment of a loan?",
+   "gold": {
+    "rows": [
+     {
+      "section": "RETAIL LOANS AND OVERDRAFTS (KES)",
+      "service": "Late repayment",
+      "label": null,
+      "fee": "1% of the overdue amount per week, after a 3-day grace period"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-103",
+   "service": "Early repayment of personal loan",
+   "question": "Do you charge for early repayment of a personal loan?",
+   "gold": {
+    "rows": [
+     {
+      "section": "RETAIL LOANS AND OVERDRAFTS (KES)",
+      "service": "Early repayment of personal loan",
+      "label": null,
+      "fee": "Free"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-104",
+   "service": "Early repayment of personal loan",
+   "question": "What's the fee to pay off my personal loan early?",
+   "gold": {
+    "rows": [
+     {
+      "section": "RETAIL LOANS AND OVERDRAFTS (KES)",
+      "service": "Early repayment of personal loan",
+      "label": null,
+      "fee": "Free"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-105",
+   "service": "Early repayment of personal loan",
+   "question": "Is there a penalty for clearing a personal loan before the end of the term?",
+   "gold": {
+    "rows": [
+     {
+      "section": "RETAIL LOANS AND OVERDRAFTS (KES)",
+      "service": "Early repayment of personal loan",
+      "label": null,
+      "fee": "Free"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-106",
+   "service": "Early repayment of personal loan",
+   "question": "How much does it cost to settle a personal loan early?",
+   "gold": {
+    "rows": [
+     {
+      "section": "RETAIL LOANS AND OVERDRAFTS (KES)",
+      "service": "Early repayment of personal loan",
+      "label": null,
+      "fee": "Free"
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-107",
+   "service": "Failed transfer",
+   "question": "Is the fee refunded when a transfer fails?",
+   "gold": {
+    "rows": [
+     {
+      "section": "FEE REFUNDS (ALL FEES IN THIS GUIDE)",
+      "service": "Failed transfer",
+      "label": null,
+      "fee": "If a transfer fails and the money is returned, the fee is refunded automatically within 24 hours."
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-108",
+   "service": "Failed transfer",
+   "question": "My transfer failed. What happens to the fee I paid?",
+   "gold": {
+    "rows": [
+     {
+      "section": "FEE REFUNDS (ALL FEES IN THIS GUIDE)",
+      "service": "Failed transfer",
+      "label": null,
+      "fee": "If a transfer fails and the money is returned, the fee is refunded automatically within 24 hours."
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-109",
+   "service": "Failed transfer",
+   "question": "How long does the fee refund take after a failed transfer?",
+   "gold": {
+    "rows": [
+     {
+      "section": "FEE REFUNDS (ALL FEES IN THIS GUIDE)",
+      "service": "Failed transfer",
+      "label": null,
+      "fee": "If a transfer fails and the money is returned, the fee is refunded automatically within 24 hours."
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-110",
+   "service": "Failed transfer",
+   "question": "Do I lose the fee on a failed transfer?",
+   "gold": {
+    "rows": [
+     {
+      "section": "FEE REFUNDS (ALL FEES IN THIS GUIDE)",
+      "service": "Failed transfer",
+      "label": null,
+      "fee": "If a transfer fails and the money is returned, the fee is refunded automatically within 24 hours."
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-111",
+   "service": "Fee charged in error",
+   "question": "I was charged a fee I should not have been. What do I do?",
+   "gold": {
+    "rows": [
+     {
+      "section": "FEE REFUNDS (ALL FEES IN THIS GUIDE)",
+      "service": "Fee charged in error",
+      "label": null,
+      "fee": "If you were charged a fee in error, report it within 60 days through the app (Help → Report a problem → Wrong charge) or call 0800 720 685."
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-112",
+   "service": "Fee charged in error",
+   "question": "How do I report a wrong charge?",
+   "gold": {
+    "rows": [
+     {
+      "section": "FEE REFUNDS (ALL FEES IN THIS GUIDE)",
+      "service": "Fee charged in error",
+      "label": null,
+      "fee": "If you were charged a fee in error, report it within 60 days through the app (Help → Report a problem → Wrong charge) or call 0800 720 685."
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-113",
+   "service": "Fee charged in error",
+   "question": "What's the deadline for reporting a fee charged in error?",
+   "gold": {
+    "rows": [
+     {
+      "section": "FEE REFUNDS (ALL FEES IN THIS GUIDE)",
+      "service": "Fee charged in error",
+      "label": null,
+      "fee": "If you were charged a fee in error, report it within 60 days through the app (Help → Report a problem → Wrong charge) or call 0800 720 685."
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-114",
+   "service": "Fee charged in error",
+   "question": "Where do I report a fee that was charged in error?",
+   "gold": {
+    "rows": [
+     {
+      "section": "FEE REFUNDS (ALL FEES IN THIS GUIDE)",
+      "service": "Fee charged in error",
+      "label": null,
+      "fee": "If you were charged a fee in error, report it within 60 days through the app (Help → Report a problem → Wrong charge) or call 0800 720 685."
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-115",
+   "service": "Refund amounts",
+   "question": "What's the largest fee refund an agent can give on a call?",
+   "gold": {
+    "rows": [
+     {
+      "section": "FEE REFUNDS (ALL FEES IN THIS GUIDE)",
+      "service": "Refund amounts",
+      "label": null,
+      "fee": "Agents can refund fees up to KES 1,000 on the call; larger amounts go to the Billing team and are resolved within 5 business days."
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-116",
+   "service": "Refund amounts",
+   "question": "How long does a large fee refund take?",
+   "gold": {
+    "rows": [
+     {
+      "section": "FEE REFUNDS (ALL FEES IN THIS GUIDE)",
+      "service": "Refund amounts",
+      "label": null,
+      "fee": "Agents can refund fees up to KES 1,000 on the call; larger amounts go to the Billing team and are resolved within 5 business days."
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-117",
+   "service": "Refund amounts",
+   "question": "Who handles a fee refund above what an agent can give?",
+   "gold": {
+    "rows": [
+     {
+      "section": "FEE REFUNDS (ALL FEES IN THIS GUIDE)",
+      "service": "Refund amounts",
+      "label": null,
+      "fee": "Agents can refund fees up to KES 1,000 on the call; larger amounts go to the Billing team and are resolved within 5 business days."
+     }
+    ]
+   }
+  },
+  {
+   "id": "WC-118",
+   "service": "Refund amounts",
+   "question": "How much can be refunded on the call?",
+   "gold": {
+    "rows": [
+     {
+      "section": "FEE REFUNDS (ALL FEES IN THIS GUIDE)",
+      "service": "Refund amounts",
+      "label": null,
+      "fee": "Agents can refund fees up to KES 1,000 on the call; larger amounts go to the Billing team and are resolved within 5 business days."
+     }
+    ]
+   }
+  }
+ ]
+}
