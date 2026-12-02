@@ -2,8 +2,10 @@ COMPOSE := docker compose -f infra/docker-compose.yml
 RAG_PORT := 8001
 RAG_URL := http://127.0.0.1:$(RAG_PORT)
 TOOLS_PORT := 8002
+# The facts service's oracle, in the backend's checkout. Read, never written.
+TOOLS_ORACLE ?= $(HOME)/Block-Exit-Projects/mula-backend/specs/assistant-platform/fee-lookups.json
 
-.PHONY: up down db db-check rag web check seed tools check-tools
+.PHONY: up down db db-check rag web check seed tools check-tools compare-tools
 
 # Everything in infra/ (pgvector + Adminer)
 up:
@@ -62,3 +64,11 @@ tools:
 check-tools:
 	@cd apps/tools && set -a && . ./.env && set +a && \
 	TOOLS_URL=http://127.0.0.1:$(TOOLS_PORT) PYTHONPATH=src .venv/bin/python -m tools_door.check
+
+# Every call in the facts service's oracle, through the door with a caller's token and straight
+# to the plain API with the door's own, compared value for value and number for number. Needs the
+# door (make tools), auth-service and facts-service running. Prints counts and ids, no argument.
+compare-tools:
+	@cd apps/tools && set -a && . ./.env && set +a && \
+	TOOLS_URL=http://127.0.0.1:$(TOOLS_PORT) TOOLS_ORACLE="$(TOOLS_ORACLE)" PYTHONDONTWRITEBYTECODE=1 \
+	PYTHONPATH=src .venv/bin/python -m tools_door.compare

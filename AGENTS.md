@@ -58,6 +58,7 @@ Run from the repository root.
 | `cd apps/rag && .venv/bin/python -m pytest -q` | Runs the knowledge service's tests |
 | `make tools` | Serves the tool door on `127.0.0.1:8002`, from `apps/tools/.env` |
 | `make check-tools` | Checks the door without calling a tool. Expect 200, 401, 401, 200; a step that cannot run says so |
+| `make compare-tools` | Every call in the backend's oracle, through the door and to the plain API, compared. Prints counts and ids |
 | `cd apps/tools && .venv/bin/python -m pytest -q` | Runs the tool door's tests. No network, no model |
 | `curl -s http://127.0.0.1:8001/health` | Says which commit and which settings are being served. The door's is on 8002 |
 
