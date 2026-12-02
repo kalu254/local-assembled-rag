@@ -36,6 +36,19 @@ def _arguments(call: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
+def _row_holds(row: dict[str, Any], want: dict[str, Any]) -> bool:
+    """`conditions_include` is the oracle's way of saying one of the row's conditions holds these
+    words; every other key is a field the row must have with that value."""
+    for key, value in want.items():
+        if key == "conditions_include":
+            conditions = row.get("conditions")
+            if not isinstance(conditions, list) or not any(isinstance(c, str) and value in c for c in conditions):
+                return False
+        elif row.get(key) != value:
+            return False
+    return True
+
+
 def _as_expected(answer: Any, expect: dict[str, Any]) -> bool:
     """Whether an answer holds everything the oracle's entry states. The oracle states part of an
     answer: an outcome, and for some entries a field, a reason code, or what each row must hold."""
@@ -46,7 +59,7 @@ def _as_expected(answer: Any, expect: dict[str, Any]) -> bool:
         if key == "rows":
             if not isinstance(got, list) or len(got) != len(want):
                 return False
-            if any(not isinstance(g, dict) or any(g.get(k) != v for k, v in w.items()) for g, w in zip(got, want)):
+            if any(not isinstance(g, dict) or not _row_holds(g, w) for g, w in zip(got, want)):
                 return False
         elif got != want:
             return False
