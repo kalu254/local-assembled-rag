@@ -132,3 +132,46 @@ def test_the_host_has_no_in_process_shortcut_to_the_facts_or_the_knowledge_servi
 
 def test_mcp_is_pinned_exactly():
     assert '"mcp (==2.3.0)"' in (SRC.parent / "pyproject.toml").read_text()
+
+
+# --- the live commands (R-062) ---------------------------------------------------------------------
+
+
+def test_the_live_commands_read_no_held_out_set():
+    from assistant import live
+
+    for name in live.HELD_OUT:
+        with pytest.raises(AssertionError, match="held-out"):
+            live._read(name)
+    text = (SRC / "assistant" / "live.py").read_text()
+    assert text.count("_read(") == 3                      # its definition, and the two sets it may read
+    assert '_read("words_calibration_v1.json")' in text and '_read("dev_conversations_v1.json")' in text
+
+
+def test_what_the_customer_got_is_told_from_the_services_shown():
+    from assistant import live
+
+    def fee(title):
+        return {"type": "block", "block": {"type": "fee", "title": title, "rows": [{"label": None, "fee": "Free"}]}}
+
+    done = {"type": "completed", "outcome": "answered", "stats": {}}
+    about = ["Card replacement"]
+    assert live.customer_got([fee("Card replacement (lost, stolen or damaged)"), done], about) == live.GOT[0]
+    assert live.customer_got([fee("Card replacement (lost, stolen or damaged)"), fee("Virtual debit card"), done],
+                             about) == live.GOT[1]
+    assert live.customer_got([fee("Virtual debit card"), done], about) == "rows of other services only"
+    assert live.customer_got([{"type": "completed", "outcome": "not_listed"}], about) == "told it is not in the tariff"
+    assert live.customer_got([{"type": "completed", "outcome": "refused"}], about) == "the host's sentence, no lookup"
+    assert live.customer_got([{"type": "failed", "reason": "receipts"}], about) == "the turn failed"
+
+
+def test_exactly_the_gold_rows_knows_a_split_cell():
+    from assistant import live
+
+    def shown(*rows):
+        return [{"type": "block", "block": {"type": "fee", "title": "PesaLink to another bank",
+                                            "rows": [{"label": "x", "fee": fee} for fee in rows]}}]
+
+    gold = [{"service": "PesaLink to another bank", "fee": "KES 50 (free on Mula Plus)"}]
+    assert live.exactly_gold(shown("KES 50", "Free"), gold)
+    assert not live.exactly_gold(shown("KES 50"), gold) and not live.exactly_gold(shown("KES 50", "Free", "KES 300"), gold)

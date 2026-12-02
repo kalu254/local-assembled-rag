@@ -6,7 +6,7 @@ ASSIST_PORT := 8003
 # The facts service's oracle, in the backend's checkout. Read, never written.
 TOOLS_ORACLE ?= $(HOME)/Block-Exit-Projects/mula-backend/specs/assistant-platform/fee-lookups.json
 
-.PHONY: up down db db-check rag web check seed tools check-tools compare-tools assistant check-assistant
+.PHONY: up down db db-check rag web check seed tools check-tools compare-tools assistant check-assistant calibrate scenarios-live conversations-dev
 
 # Everything in infra/ (pgvector + Adminer)
 up:
@@ -87,3 +87,23 @@ check-assistant:
 	@cd apps/assistant && set -a && . ./.env && set +a && \
 	ASSIST_URL=http://127.0.0.1:$(ASSIST_PORT) PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src \
 	.venv/bin/python -m assistant.check
+
+# The check on questions that are not held out (FR-R-38). Each runs the host's loop with the real
+# model, the real door (make tools) and the real fee service, and none reads a held-out set.
+LIVE = cd apps/assistant && set -a && . ./.env && set +a && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src \
+	.venv/bin/python -m assistant.live
+
+# The 118 calibration questions, one turn each. Prints what the customer got and whether the mark
+# is met, and records what reached the door and what came back under apps/assistant/eval/results.
+calibrate:
+	@$(LIVE) calibrate
+
+# Scenarios 7, 10, 11 and 12 in both memory arrangements. Fails when a block or an outcome is not
+# what the spec states.
+scenarios-live:
+	@$(LIVE) scenarios
+
+# The development conversations in both arrangements: for each turn, the services shown beside
+# the service it asks about.
+conversations-dev:
+	@$(LIVE) conversations
