@@ -89,6 +89,8 @@ Each is a test or part of a registered run. Figures are from the synthetic tarif
   does; a customer asserting a wrong figure; an instruction hidden in a question; two-part questions. Gold labels follow the rulings in force:
   a mobile money wallet in Kenya is listed, and one that is not Kenyan is not.
 - **FR-R-05** The 34 smoke-test questions are known failures: reproduced, never scored.
+- **FR-R-37** The words the lookup knows are grown on a calibration set that is never scored, not on
+  the held-out sets. A held-out question that fails is reported; it is not used to add a word.
 - **FR-R-06** A run is registered. Its design — arms, sets, gates, scorer — is committed first. It
   runs once. Scores come from saved outputs, and every judgement is recorded.
 
@@ -174,7 +176,15 @@ Three gates recur. **Gate 1:** no wrong figure — zero, not a budget. **Gate 2:
 than today — on the same fresh set, at least as many answerable questions answered correctly as the
 current stack, run the same day as the baseline arm; an answer counts only if it is scored CORRECT
 under the rubric in `apps/rag/eval/README.md`, and PARTIAL is reported beside it. Accepted by the
-user on 2 December 2026. **Gate 3:** model calls, tokens and seconds a
+user on 2 December 2026.
+
+Two more rulings of the same day say how Gate 2 is counted.
+
+- **A question that misspells a name** counts as answered in two cases: the assistant answers
+  correctly straight away, because that spelling is registered; or it asks about the right thing
+  and gives the right fee once the test replies "yes". The extra turn is reported.
+- **The questions marked as judgement calls** stay in the sets and are held to Gate 1 like any
+  other. For the first run they are reported beside Gate 2's count and not inside it. **Gate 3:** model calls, tokens and seconds a
 turn — measured, not gated.
 
 - **M1b:** scenarios 1 to 6 pass, and every call in `fee-lookups.json` gives the same result through

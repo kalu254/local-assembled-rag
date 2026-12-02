@@ -40,6 +40,16 @@ no next phase without the user's word.
 
 **Checkpoint.** The coordinator reviews the sets before anything is run against them. Stop.
 
+**After the checkpoint.** Added 2 December 2026, on the user's rulings and the review.
+
+- [ ] **R-018** Apply the rulings to the sets and their README, in a commit with no code and no
+  result, before anything is run against them: how a misspelled name and a judgement call count
+  for Gate 2; and the cards ruling, which changes the gold wherever the first physical card or a
+  card replacement is asked about.
+- [ ] **R-019** `words_calibration_v1.json`: ordinary phrasings of every service, written from the
+  tariff and the documents and sharing no question with a held-out set. It is what the lookup's
+  word lists are grown on. It is never scored. FR-R-37
+
 ## Phase 2 — R2, the tool door · M1b
 
 Needs `facts-service` at its M1a checkpoint, and the service credentials.
