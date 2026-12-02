@@ -1,12 +1,14 @@
 """The only place a log line is formatted (FR-R-14, contract §8).
 
-A line may carry: a correlation id, the tool's name, a typed outcome or an error code, row ids,
+A line may carry: a correlation id, the name of one of the door's own tools, a typed outcome or an error code, row ids,
 counts and milliseconds. It never carries the question, a tool argument, a `said` value or a
 token. That is enforced by shape: `tool_call` takes only those fields, and none is free text
 from a caller.
 """
 import logging
 import re
+
+from tools_door.tools import NAMES as _TOOL_NAMES
 
 log = logging.getLogger("tools_door")
 
@@ -46,6 +48,12 @@ def _code(value: object) -> str:
     return value if isinstance(value, str) and _CODE.match(value) else "-"
 
 
+def tool_name(value: object) -> str:
+    """A tool's name is written only when it is one of the door's own (contract §11.19). A name
+    a model made up is text out of a conversation, however harmless its characters."""
+    return value if isinstance(value, str) and value in _TOOL_NAMES else "-"
+
+
 def row_ids(answer: object) -> list[str]:
     """The ids of the rows in a facts answer. Anything that is not shaped like an id is dropped."""
     rows = answer.get("rows") if isinstance(answer, dict) else None
@@ -57,11 +65,11 @@ def tool_call(*, correlation: str, tool: str, outcome: str | None, error: str | 
               rows: list[str], ms: int) -> None:
     log.info(
         "tool call correlation_id=%s tool=%s outcome=%s error=%s rows=%d row_ids=%s ms=%d",
-        correlation_id(correlation), _code(tool), _code(outcome), _code(error), len(rows),
+        correlation_id(correlation), tool_name(tool), _code(outcome), _code(error), len(rows),
         ",".join(rows) or "-", ms,
     )
 
 
 def refused(*, correlation: str, tool: str, reason: str) -> None:
     log.info("tool refused correlation_id=%s tool=%s reason=%s",
-             correlation_id(correlation), _code(tool), _code(reason))
+             correlation_id(correlation), tool_name(tool), _code(reason))

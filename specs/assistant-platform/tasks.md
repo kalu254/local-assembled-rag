@@ -2,7 +2,7 @@
 
 **The steps.** [spec.md](spec.md) says what; [plan.md](plan.md) says how.
 
-**Date:** 2026-12-01 · **Status:** approved by the user, 2026-12-02 · Phases 0 and 1 done and merged; Phase 2 may start
+**Date:** 2026-12-01 · **Status:** approved by the user, 2026-12-02 · Phases 0 and 1 done and merged · Phase 2: R-020 to R-031 done at `28ef9c3` on `platform/m1b-tool-door`, verified by the coordinator on 2026-12-02, not pushed; R-032 not run on the real services, so M1b is not met; R-033 added the same day
 
 `[P]` can run alongside its neighbours. `FR-R-nn` is the requirement a task serves. Tests marked
 **first** are written and seen to fail before the code they test. Every checkpoint ends the same
@@ -52,15 +52,16 @@ no next phase without the user's word.
 
 ## Phase 2 — R2, the tool door · M1b
 
-**What it needs from elsewhere, as of 2 December 2026.** `facts-service` is on the backend's `main`
-(PR #10) and is not running yet. The service credentials are the backend's Phase 2: built and
-verified at `dc33e74`, not merged, so no running service issues them yet. What a service token
-carries, and how it is asked for, is in the contract's §11.11 to §11.13.
-R-020 to R-031 need neither. R-032 needs both running, and is reported as not run until they are.
-It also needs an address at which the door, on this machine, can reach `facts-service`. By the
-user's ruling of 2 December 2026 the backend publishes the service on this machine's loopback,
-`http://127.0.0.1:8084` (contract §11.14; the backend's B-036, not built yet). M1b is met only
-when R-032 has run.
+**What it needs from elsewhere, as of 2 December 2026, 16:30.** Both services are running on this
+machine. `facts-service` and the service credentials are on the backend's `main` (PR #10 and
+PR #11). `auth-service` issues service tokens through the gateway on 8088. `facts-service`
+answers on `http://127.0.0.1:8084`, on this machine's loopback and nowhere else, by the user's
+ruling (contract §11.14; the backend's B-036, built at `4918271` and running, not yet merged).
+What a service token carries, and how it is asked for, is in the contract's §11.11 to §11.13.
+R-020 to R-031 need neither service. R-032 needs both, and three values in `apps/tools/.env`:
+the door's own secret, and a caller's id and secret. The user put them in place on 2 December at
+16:33. Do not read the file: `make check-tools` printing 200, 401, 401, 200 shows they are right.
+M1b is met only when R-032 has run.
 
 - [ ] **R-020** Read the SDK documentation and write `apps/tools/NOTES.md`, with links: restricting
   a server to revision 2026-07-28; a tool list per caller; reading `_meta` in a handler; verifying
@@ -91,10 +92,22 @@ when R-032 has run.
 - [ ] **R-032** When `facts-service` and `auth-service` are running with the service clients: every
   call in `fee-lookups.json` — 41 of them, beside the backend's spec — through MCP, compared with
   the same call to the plain API. Until then, report it as not run and say what is missing.
+  Make it a command, `make compare-tools`, so that it is run the same way each time: the call
+  through the SDK's client with a caller's token, the same call to the plain API with the door's
+  own token, and the two answers compared value for value, with each number as it is written. It
+  prints the count and the ids that differ, and no argument.
 
 **Checkpoint M1b.** Report: scenarios 1 to 6; what R-020 found that differs from the contract, and
 the audience value; a captured call's headers; R-032's count of identical results, or that it was
 not run. **Fails if** the door changes a figure or holds a rule. Stop.
+
+**After the checkpoint.** Added 2 December 2026, on the coordinator's check of `28ef9c3`.
+
+- [ ] **R-033** A tool's name goes into a log line only when it is one of the door's own. Any
+  other name is written as `-` (contract §11.19). Today a refused call to a tool the door does
+  not have writes the name the caller sent, when it is lower-case letters and underscores:
+  measured, `tool=send_money_to_mpesa_fee`. A name a model made up is text out of a
+  conversation. Add the case to the log test first, and see it fail.
 
 ## Phase 3 — R3, the host · M2a
 
@@ -103,7 +116,9 @@ not run. **Fails if** the door changes a figure or holds a rule. Stop.
   See them fail.
 - [ ] **R-042** `model.py`: Ollama chat with tools; temperature, seed and context length from
   settings and reported in `/health`.
-- [ ] **R-043** [P] `door.py`: the MCP client, the host's own token, context in `_meta`. FR-R-17
+- [ ] **R-043** [P] `door.py`: the MCP client, the host's own token, context in `_meta`. The host
+  fetches the token itself, with the secret in the request body, and sends it as a header. It
+  does not use the SDK's client-credentials provider (plan.md, "The door"). FR-R-17
 - [ ] **R-044** [P] `hooks.py`, words-said, with unit tests: re-ordered words, "3k", "KES 3,000",
   an invented account type, an invented amount. FR-R-19
 - [ ] **R-045** [P] `blocks.py` and `render.py`: the four frozen block types and their text; no
@@ -113,7 +128,9 @@ not run. **Fails if** the door changes a figure or holds a rule. Stop.
 - [ ] **R-048** `memory.py`: both arrangements behind a setting. FR-R-22, FR-R-23
 - [ ] **R-049** `api.py`: the NDJSON events, in the contract's order. FR-R-15
 - [ ] **R-050** [P] `profiles/customer-app.md` and `skills/fees/`. FR-R-18, FR-R-24
-- [ ] **R-051** [P] The structural test and the log test. FR-R-25, FR-R-26
+- [ ] **R-051** [P] The structural test and the log test. The log test captures every logger in
+  the process at DEBUG, not only the host's own: the SDK's client logs each message it sends,
+  arguments included, and `httpx2` logs each request's URL (plan.md, "The door"). FR-R-25, FR-R-26
 - [ ] **R-052** Reproduce `known_failures_tools.json`. Not scored; reported.
 - [ ] **R-053** `eval/M2A_DESIGN.md`, committed before the run: the arms — memory A, memory B, and
   today's `/query` as baseline; the four sets; the gates; the scorer.

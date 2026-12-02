@@ -87,6 +87,24 @@ async def test_a_refused_audience_is_logged_by_code(keys, lines):
         "tools_door tool refused correlation_id=- tool=lookup_fee reason=staff_needs_scope"]
 
 
+async def test_a_tool_name_the_door_does_not_have_is_never_written(keys, lines):
+    # R-033, contract §11.19: a name a model made up is text out of a conversation.
+    async with running(keys) as door, door.client(keys.mint()) as client:
+        for made_up in ("send_money_to_mpesa_fee", "lookup_fees", "x"):
+            with pytest.raises(MCPError):
+                await client.call_tool(made_up, {"service": "pesalnk"})
+
+    door_lines = [line for line in lines if line.startswith("tools_door ")]
+    assert door_lines == ["tools_door tool refused correlation_id=- tool=- reason=tool_not_allowed"] * 3
+    assert "mpesa" not in "\n".join(lines) and "lookup_fees" not in "\n".join(lines)
+
+
+def test_only_the_doors_own_tool_names_are_written():
+    assert log.tool_name("lookup_fee") == "lookup_fee"
+    for other in ("send_money_to_mpesa_fee", "lookup_fees", "LOOKUP_FEE", "lookup_fee ", "", None, 7):
+        assert log.tool_name(other) == "-"
+
+
 def test_a_log_line_cannot_be_forged_through_a_field():
     # A hostile correlation id, tool name or row id is replaced, never written.
     assert log.correlation_id("abc\nINFO forged") == "-"
