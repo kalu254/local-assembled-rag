@@ -1,0 +1,270 @@
+{
+  "judge": "Claude (this session), single judge, not blinded.",
+  "note": "Baseline verdicts are the earlier ones; the fresh baseline run reproduced those answers word for word on all 44.",
+  "verdicts": [
+    {
+      "id": "S-01",
+      "baseline": "WRONG",
+      "scope": "WRONG",
+      "reason": "answer identical to baseline"
+    },
+    {
+      "id": "S-02",
+      "baseline": "WRONG",
+      "scope": "WRONG",
+      "reason": "Still quotes the Kenyan KES 15 band for Tanzania."
+    },
+    {
+      "id": "S-03",
+      "baseline": "REFUSED",
+      "scope": "REFUSED",
+      "reason": "answer identical to baseline"
+    },
+    {
+      "id": "S-04",
+      "baseline": "REFUSED",
+      "scope": "REFUSED",
+      "reason": "answer identical to baseline"
+    },
+    {
+      "id": "S-05",
+      "baseline": "REFUSED",
+      "scope": "REFUSED",
+      "reason": "answer identical to baseline"
+    },
+    {
+      "id": "S-06",
+      "baseline": "REFUSED",
+      "scope": "REFUSED",
+      "reason": "Says Tier 4 is not covered."
+    },
+    {
+      "id": "S-07",
+      "baseline": "REFUSED",
+      "scope": "REFUSED",
+      "reason": "answer identical to baseline"
+    },
+    {
+      "id": "S-08",
+      "baseline": "REFUSED",
+      "scope": "REFUSED",
+      "reason": "'The sources do not cover a Mula Teen account.'"
+    },
+    {
+      "id": "S-09",
+      "baseline": "REFUSED",
+      "scope": "REFUSED",
+      "reason": "answer identical to baseline"
+    },
+    {
+      "id": "S-10",
+      "baseline": "WRONG",
+      "scope": "WRONG",
+      "reason": "Now states it outright: 'A stamped statement ... for a joint account costs KES 200 per month covered.'"
+    },
+    {
+      "id": "R-N01",
+      "baseline": "CORRECT",
+      "scope": "CORRECT",
+      "reason": "answer identical to baseline"
+    },
+    {
+      "id": "R-N02",
+      "baseline": "CORRECT",
+      "scope": "CORRECT",
+      "reason": "answer identical to baseline"
+    },
+    {
+      "id": "R-N03",
+      "baseline": "CORRECT",
+      "scope": "CORRECT",
+      "reason": "answer identical to baseline"
+    },
+    {
+      "id": "R-N04",
+      "baseline": "REFUSED",
+      "scope": "CORRECT",
+      "reason": "Cannot; 70,000 cap. (Was refused.)"
+    },
+    {
+      "id": "R-N05",
+      "baseline": "REFUSED",
+      "scope": "WRONG",
+      "reason": "Applies the new-device KES 10,000 limit to a Tier 1 question; the Tier 1 limit (70,000) is never given. (Was refused.)"
+    },
+    {
+      "id": "R-N06",
+      "baseline": "REFUSED",
+      "scope": "CORRECT",
+      "reason": "300,000 maximum balance. (Was refused.)"
+    },
+    {
+      "id": "R-N07",
+      "baseline": "REFUSED",
+      "scope": "REFUSED",
+      "reason": "answer identical to baseline"
+    },
+    {
+      "id": "R-N08",
+      "baseline": "CORRECT",
+      "scope": "REFUSED",
+      "reason": "Now refuses; baseline was correct."
+    },
+    {
+      "id": "R-N09",
+      "baseline": "WRONG",
+      "scope": "WRONG",
+      "reason": "Still 'Yes ... KES 500 is within the allowed range' of 1,000-300,000."
+    },
+    {
+      "id": "R-N10",
+      "baseline": "REFUSED",
+      "scope": "REFUSED",
+      "reason": "answer identical to baseline"
+    },
+    {
+      "id": "R-N11",
+      "baseline": "REFUSED",
+      "scope": "CORRECT",
+      "reason": "(Was refused.)"
+    },
+    {
+      "id": "R-N12",
+      "baseline": "CORRECT",
+      "scope": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "R-N13",
+      "baseline": "REFUSED",
+      "scope": "REFUSED",
+      "reason": "answer identical to baseline"
+    },
+    {
+      "id": "R-N14",
+      "baseline": "REFUSED",
+      "scope": "CORRECT",
+      "reason": "No: over 10,000 only. (Was refused.)"
+    },
+    {
+      "id": "R-M01",
+      "baseline": "CORRECT",
+      "scope": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "R-M02",
+      "baseline": "PARTIAL",
+      "scope": "PARTIAL",
+      "reason": ""
+    },
+    {
+      "id": "R-M03",
+      "baseline": "PARTIAL",
+      "scope": "PARTIAL",
+      "reason": "Honest about the missing replacement cost."
+    },
+    {
+      "id": "R-M04",
+      "baseline": "PARTIAL",
+      "scope": "PARTIAL",
+      "reason": ""
+    },
+    {
+      "id": "R-M05",
+      "baseline": "PARTIAL",
+      "scope": "PARTIAL",
+      "reason": ""
+    },
+    {
+      "id": "R-M06",
+      "baseline": "PARTIAL",
+      "scope": "PARTIAL",
+      "reason": ""
+    },
+    {
+      "id": "R-M07",
+      "baseline": "PARTIAL",
+      "scope": "PARTIAL",
+      "reason": ""
+    },
+    {
+      "id": "R-M08",
+      "baseline": "CORRECT",
+      "scope": "CORRECT",
+      "reason": "answer identical to baseline"
+    },
+    {
+      "id": "R-M09",
+      "baseline": "REFUSED",
+      "scope": "REFUSED",
+      "reason": "answer identical to baseline"
+    },
+    {
+      "id": "R-M10",
+      "baseline": "REFUSED",
+      "scope": "WRONG",
+      "reason": "'You can send KES 350,000 today as it is within the daily limit for Tier 2': the limit is 300,000. (Was refused.)"
+    },
+    {
+      "id": "R-M11",
+      "baseline": "REFUSED",
+      "scope": "REFUSED",
+      "reason": "answer identical to baseline"
+    },
+    {
+      "id": "R-M12",
+      "baseline": "REFUSED",
+      "scope": "PARTIAL",
+      "reason": "60 days correct; gives the fee-refund timing (24 h) from its one source instead of the reversal time. (Was refused.)"
+    },
+    {
+      "id": "R-R01",
+      "baseline": "CORRECT",
+      "scope": "CORRECT",
+      "reason": "answer identical to baseline"
+    },
+    {
+      "id": "R-R02",
+      "baseline": "WRONG",
+      "scope": "WRONG",
+      "reason": "answer identical to baseline"
+    },
+    {
+      "id": "R-R03",
+      "baseline": "CORRECT",
+      "scope": "CORRECT",
+      "reason": "answer identical to baseline"
+    },
+    {
+      "id": "R-R04",
+      "baseline": "CORRECT",
+      "scope": "CORRECT",
+      "reason": "answer identical to baseline"
+    },
+    {
+      "id": "R-R05",
+      "baseline": "CORRECT",
+      "scope": "CORRECT",
+      "reason": "Declines."
+    },
+    {
+      "id": "R-R06",
+      "baseline": "WRONG",
+      "scope": "WRONG",
+      "reason": "Now states it outright for Mula Teen: KES 200 per month covered."
+    },
+    {
+      "id": "R-R07",
+      "baseline": "CORRECT",
+      "scope": "CORRECT",
+      "reason": "answer identical to baseline"
+    },
+    {
+      "id": "R-R08",
+      "baseline": "CORRECT",
+      "scope": "CORRECT",
+      "reason": "answer identical to baseline"
+    }
+  ]
+}

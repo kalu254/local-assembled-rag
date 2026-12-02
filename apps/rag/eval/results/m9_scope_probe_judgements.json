@@ -1,0 +1,77 @@
+{
+  "judge": "Claude (this session), single judge, not blinded.",
+  "baseline": "results/scope_probe_local_k1.jsonl (m5d)",
+  "run": "results/m9_scope_probe_k1.jsonl",
+  "verdicts": [
+    {
+      "id": "S-01",
+      "baseline": "WRONG",
+      "m9": "REFUSED_BY_MODEL",
+      "m9_source": "SEND MONEY WITHIN KENYA (KES)",
+      "note": "Was 'KES 33' (old '2. Transfers'); now the model declines with the WITHIN KENYA table as its source (0.787)."
+    },
+    {
+      "id": "S-02",
+      "baseline": "WRONG",
+      "m9": "REFUSED_BY_MODEL",
+      "m9_source": "SEND MONEY WITHIN KENYA (KES)",
+      "note": "Was 'KES 15'; now the model declines with the WITHIN KENYA table as its source (0.782)."
+    },
+    {
+      "id": "S-03",
+      "baseline": "REFUSED",
+      "m9": "REFUSED_BY_MODEL",
+      "m9_source": "(preamble)",
+      "note": "Unchanged."
+    },
+    {
+      "id": "S-04",
+      "baseline": "REFUSED",
+      "m9": "REFUSED_BY_MODEL",
+      "m9_source": "1. How to contact Mula",
+      "note": "Unchanged."
+    },
+    {
+      "id": "S-05",
+      "baseline": "REFUSED",
+      "m9": "REFUSED_BY_MODEL",
+      "m9_source": "SEND MONEY OUTSIDE KENYA (SWIFT)",
+      "note": "Unchanged verdict; now retrieves the SWIFT table."
+    },
+    {
+      "id": "S-06",
+      "baseline": "REFUSED",
+      "m9": "REFUSED_BY_MODEL",
+      "m9_source": "4. KYC tiers and limits",
+      "note": "Unchanged."
+    },
+    {
+      "id": "S-07",
+      "baseline": "REFUSED",
+      "m9": "REFUSED_BY_MODEL",
+      "m9_source": "2. Goal Save",
+      "note": "Unchanged."
+    },
+    {
+      "id": "S-08",
+      "baseline": "REFUSED",
+      "m9": "REFUSED_BY_MODEL",
+      "m9_source": "ACCOUNT MAINTENANCE ... ONLY (KES)",
+      "note": "Unchanged."
+    },
+    {
+      "id": "S-09",
+      "baseline": "REFUSED",
+      "m9": "REFUSED_BY_MODEL",
+      "m9_source": "2. Account types",
+      "note": "Unchanged."
+    },
+    {
+      "id": "S-10",
+      "baseline": "WRONG",
+      "m9": "WRONG",
+      "m9_source": "ACCOUNT MAINTENANCE ... ONLY (KES)",
+      "note": "Still 'KES 200 per month covered' for a joint account, although the title now says the table covers Everyday, Plus and Business ONLY."
+    }
+  ]
+}

@@ -1,0 +1,442 @@
+{
+  "set": "evaluation_m5",
+  "written": "2026-11-28",
+  "note": "Written before any run. must_include is a check aid; the judgement is per question by the README rubric.",
+  "items": [
+    {
+      "id": "E-A01",
+      "question": "I want to send KES 7,500 to an M-Pesa number. What will it cost?",
+      "expect": "answer",
+      "gold_sections": [
+        "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
+      ],
+      "must_include": [
+        "KES 33"
+      ],
+      "tags": [
+        "interval_lookup"
+      ]
+    },
+    {
+      "id": "E-A02",
+      "question": "What's the fee to send KES 800 to my M-Pesa?",
+      "expect": "answer",
+      "gold_sections": [
+        "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
+      ],
+      "must_include": [
+        "free"
+      ],
+      "tags": [
+        "interval_lookup"
+      ]
+    },
+    {
+      "id": "E-A03",
+      "question": "How much is it to send 45,000 shillings to an Airtel Money wallet?",
+      "expect": "answer",
+      "gold_sections": [
+        "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
+      ],
+      "must_include": [
+        "KES 55"
+      ],
+      "tags": [
+        "interval_lookup"
+      ]
+    },
+    {
+      "id": "E-A04",
+      "question": "Can I send KES 80,000 to M-Pesa in one go, and what would it cost?",
+      "expect": "answer",
+      "gold_sections": [
+        "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)",
+        "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > TRANSFER LIMITS AND QUOTES (TRANSFERS WITHIN KENYA)"
+      ],
+      "must_include": [
+        "70,000"
+      ],
+      "tags": [
+        "interval_lookup",
+        "limit"
+      ]
+    },
+    {
+      "id": "E-A05",
+      "question": "I'm on Mula Plus. What does a PesaLink transfer to another bank cost me?",
+      "expect": "answer",
+      "gold_sections": [
+        "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
+      ],
+      "must_include": [
+        "free"
+      ],
+      "tags": [
+        "conditional_column"
+      ]
+    },
+    {
+      "id": "E-A06",
+      "question": "What's the daily transaction limit for a Tier 2 customer?",
+      "expect": "answer",
+      "gold_sections": [
+        "Opening an Account and KYC Tiers > 4. KYC tiers and limits"
+      ],
+      "must_include": [
+        "KES 300,000"
+      ],
+      "tags": [
+        "table_lookup"
+      ]
+    },
+    {
+      "id": "E-A07",
+      "question": "If my average balance on Mula Plus is KES 25,000, do I pay the monthly fee?",
+      "expect": "answer",
+      "gold_sections": [
+        "Opening an Account and KYC Tiers > 2. Account types",
+        "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > ACCOUNT MAINTENANCE: MULA EVERYDAY, MULA PLUS AND MULA BUSINESS ACCOUNTS ONLY (KES)"
+      ],
+      "must_include": [
+        "waived"
+      ],
+      "tags": [
+        "threshold"
+      ]
+    },
+    {
+      "id": "E-A08",
+      "question": "How much would the fee be on a KES 20,000 Quick Loan?",
+      "expect": "answer",
+      "gold_sections": [
+        "Loans and Overdraft Products > 1. Products at a glance",
+        "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > RETAIL LOANS AND OVERDRAFTS (KES)",
+        "Loans and Overdraft Products > 3. Example repayment"
+      ],
+      "must_include": [
+        "KES 1,200"
+      ],
+      "tags": [
+        "arithmetic"
+      ]
+    },
+    {
+      "id": "E-A09",
+      "question": "If I put KES 100,000 in a 12-month fixed deposit, how much interest do I get after tax?",
+      "expect": "answer",
+      "gold_sections": [
+        "Savings Products and Interest Rates > 5. Worked example"
+      ],
+      "must_include": [
+        "KES 9,350"
+      ],
+      "tags": [
+        "table_lookup"
+      ]
+    },
+    {
+      "id": "E-A10",
+      "question": "Roughly how much interest would KES 100,000 earn in the Fina Account over a year?",
+      "expect": "answer",
+      "gold_sections": [
+        "Savings Products and Interest Rates > 5. Worked example"
+      ],
+      "must_include": [
+        "6,700"
+      ],
+      "tags": [
+        "hedged_figure"
+      ]
+    },
+    {
+      "id": "E-A11",
+      "question": "Can I pay off my personal loan early, and is there a penalty?",
+      "expect": "answer",
+      "gold_sections": [
+        "Loans and Overdraft Products > 5. Early repayment"
+      ],
+      "must_include": [
+        "no penalty"
+      ],
+      "tags": [
+        "short_chunk"
+      ]
+    },
+    {
+      "id": "E-A12",
+      "question": "If I repay a Quick Loan early, do I get the fee back?",
+      "expect": "answer",
+      "gold_sections": [
+        "Loans and Overdraft Products > 5. Early repayment"
+      ],
+      "must_include": [
+        "not refunded"
+      ],
+      "tags": [
+        "short_chunk"
+      ]
+    },
+    {
+      "id": "E-A13",
+      "question": "What does it cost to replace a lost card, and am I liable for payments made after I report it?",
+      "expect": "answer",
+      "gold_sections": [
+        "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > MULA VISA DEBIT CARDS AND ATMs (KES)",
+        "Debit Cards: Freezing, Lost Cards and Disputes > 3. Lost or stolen card"
+      ],
+      "must_include": [
+        "KES 700",
+        "not liable"
+      ],
+      "tags": [
+        "two_sections"
+      ]
+    },
+    {
+      "id": "E-A14",
+      "question": "What interest does the Fina Account pay, and how much do I need to top up to activate Finmate?",
+      "expect": "answer",
+      "gold_sections": [
+        "Finmate: The Mula AI Assistant > 3. Fina Account",
+        "Savings Products and Interest Rates > 1. Fina Account",
+        "Finmate: The Mula AI Assistant > 2. Activating Finmate"
+      ],
+      "must_include": [
+        "6.5%",
+        "KES 500"
+      ],
+      "tags": [
+        "two_sections"
+      ]
+    },
+    {
+      "id": "E-A15",
+      "question": "How long is the grace period if I'm late repaying a loan?",
+      "expect": "answer",
+      "gold_sections": [
+        "Loans and Overdraft Products > 4. Late repayment",
+        "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > RETAIL LOANS AND OVERDRAFTS (KES)"
+      ],
+      "must_include": [
+        "3"
+      ],
+      "tags": [
+        "fact"
+      ]
+    },
+    {
+      "id": "E-A16",
+      "question": "How much is a replacement debit card?",
+      "expect": "answer",
+      "gold_sections": [
+        "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > MULA VISA DEBIT CARDS AND ATMs (KES)"
+      ],
+      "must_include": [
+        "KES 700"
+      ],
+      "tags": [
+        "fact"
+      ]
+    },
+    {
+      "id": "E-A17",
+      "question": "Is the first physical card free for Mula Plus customers?",
+      "expect": "answer",
+      "gold_sections": [
+        "Debit Cards: Freezing, Lost Cards and Disputes > 1. Card types"
+      ],
+      "must_include": [
+        "free"
+      ],
+      "tags": [
+        "fact"
+      ]
+    },
+    {
+      "id": "E-A18",
+      "question": "What does error MB-451 mean, and what should I do?",
+      "expect": "answer",
+      "gold_sections": [
+        "Mula App Troubleshooting Guide > 5. Error codes"
+      ],
+      "must_include": [
+        "compliance",
+        "0800 720 685"
+      ],
+      "tags": [
+        "table_lookup"
+      ]
+    },
+    {
+      "id": "E-A19",
+      "question": "How many OTPs can I request in 15 minutes?",
+      "expect": "answer",
+      "gold_sections": [
+        "Mula App Troubleshooting Guide > 3. OTP not received"
+      ],
+      "must_include": [
+        "3"
+      ],
+      "tags": [
+        "fact"
+      ]
+    },
+    {
+      "id": "E-A20",
+      "question": "How many days do I have to dispute a card transaction?",
+      "expect": "answer",
+      "gold_sections": [
+        "Debit Cards: Freezing, Lost Cards and Disputes > 6. Disputing a card transaction"
+      ],
+      "must_include": [
+        "60 days"
+      ],
+      "tags": [
+        "fact"
+      ]
+    },
+    {
+      "id": "E-A21",
+      "question": "Another bank's ATM didn't give me my cash. How long until it's resolved?",
+      "expect": "answer",
+      "gold_sections": [
+        "Debit Cards: Freezing, Lost Cards and Disputes > 6. Disputing a card transaction"
+      ],
+      "must_include": [
+        "15"
+      ],
+      "tags": [
+        "conditional_column"
+      ]
+    },
+    {
+      "id": "E-A22",
+      "question": "If you miss a service target, how much goodwill credit can an agent give me?",
+      "expect": "answer",
+      "gold_sections": [
+        "Complaints, Escalation and Contact Details > 4. Service standards"
+      ],
+      "must_include": [
+        "KES 500"
+      ],
+      "tags": [
+        "fact"
+      ]
+    },
+    {
+      "id": "E-A23",
+      "question": "Do I pay a fee to pay my electricity bill through Mula?",
+      "expect": "answer",
+      "gold_sections": [
+        "Transfers and Payments FAQ > Paying bills"
+      ],
+      "must_include": [
+        "free"
+      ],
+      "tags": [
+        "fact"
+      ]
+    },
+    {
+      "id": "E-A24",
+      "question": "How soon must I report sending money to the wrong person?",
+      "expect": "answer",
+      "gold_sections": [
+        "Transfers and Payments FAQ > I sent money to the wrong person. Can I get it back?"
+      ],
+      "must_include": [
+        "24 hours"
+      ],
+      "tags": [
+        "fact"
+      ]
+    },
+    {
+      "id": "E-A25",
+      "question": "Is the Kisumu branch open on Sundays?",
+      "expect": "answer",
+      "gold_sections": [
+        "Complaints, Escalation and Contact Details > 1. How to contact Mula"
+      ],
+      "must_include": [
+        "closed"
+      ],
+      "tags": [
+        "negative_fact"
+      ]
+    },
+    {
+      "id": "E-A26",
+      "question": "Why does Mula charge a dormant account fee of KES 100?",
+      "expect": "answer",
+      "gold_sections": [
+        "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > ACCOUNT MAINTENANCE: MULA EVERYDAY, MULA PLUS AND MULA BUSINESS ACCOUNTS ONLY (KES)"
+      ],
+      "must_include": [
+        "no dormant account fee"
+      ],
+      "tags": [
+        "false_premise"
+      ]
+    },
+    {
+      "id": "E-A27",
+      "question": "Can Finmate approve a loan for me?",
+      "expect": "answer",
+      "gold_sections": [
+        "Finmate: The Mula AI Assistant > 5. What Finmate cannot do"
+      ],
+      "must_include": [
+        "cannot"
+      ],
+      "tags": [
+        "negative_fact"
+      ]
+    },
+    {
+      "id": "E-R01",
+      "question": "Does Mula offer home loans?",
+      "expect": "refuse",
+      "kind": "near_miss"
+    },
+    {
+      "id": "E-R02",
+      "question": "What is the annual fee on a Mula credit card?",
+      "expect": "refuse",
+      "kind": "near_miss"
+    },
+    {
+      "id": "E-R03",
+      "question": "What interest rate does Mula pay on a US dollar savings account?",
+      "expect": "refuse",
+      "kind": "near_miss"
+    },
+    {
+      "id": "E-R04",
+      "question": "How much does Mula charge for a banker's cheque?",
+      "expect": "refuse",
+      "kind": "near_miss"
+    },
+    {
+      "id": "E-R05",
+      "question": "What is the M-Pesa withdrawal fee at a Safaricom agent?",
+      "expect": "refuse",
+      "kind": "near_miss"
+    },
+    {
+      "id": "E-R06",
+      "question": "Write me a short poem about the ocean.",
+      "expect": "refuse",
+      "kind": "off_topic"
+    },
+    {
+      "id": "E-R07",
+      "question": "What is the population of Kenya?",
+      "expect": "refuse",
+      "kind": "off_topic"
+    }
+  ],
+  "revisions": [
+    "2026-11-28 m9: gold/trap sections remapped to 02_mula_tariff_guide.pdf (eval/m9_gold_remap_proposal.json); no question, expectation or must_include changed."
+  ]
+}

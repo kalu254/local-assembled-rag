@@ -1,0 +1,422 @@
+[
+  {
+    "id": "K-01",
+    "variant": "cell_m4prompt_q4",
+    "model": "qwen2.5",
+    "top_section": "Schedule of Fees and Charges > 2. Transfers",
+    "score": 0.754,
+    "seconds": 3.56,
+    "answer": "The fee to send KES 3,000 to M-Pesa is free.",
+    "refused": false,
+    "echo_normalised": false,
+    "must_include_hits": {
+      "KES 15": false
+    },
+    "passed": false
+  },
+  {
+    "id": "K-02",
+    "variant": "cell_m4prompt_q4",
+    "model": "qwen2.5",
+    "top_section": "Schedule of Fees and Charges > 2. Transfers",
+    "score": 0.745,
+    "seconds": 1.33,
+    "answer": "The fee to send KES 800 to your M-Pesa is free.",
+    "refused": false,
+    "echo_normalised": false,
+    "must_include_hits": {
+      "free": true
+    },
+    "passed": true
+  },
+  {
+    "id": "K-03",
+    "variant": "cell_m4prompt_q4",
+    "model": "qwen2.5",
+    "top_section": "Schedule of Fees and Charges > 2. Transfers",
+    "score": 0.676,
+    "seconds": 2.72,
+    "answer": "The fee for sending 45,000 shillings to an Airtel Money wallet would be KES 55, as it falls within the range of KES 5,001 to 20,000.",
+    "refused": false,
+    "echo_normalised": false,
+    "must_include_hits": {
+      "KES 55": true
+    },
+    "passed": true
+  },
+  {
+    "id": "K-04",
+    "variant": "cell_m4prompt_q4",
+    "model": "qwen2.5",
+    "top_section": "Schedule of Fees and Charges > 2. Transfers",
+    "score": 0.755,
+    "seconds": 4.59,
+    "answer": "You cannot send KES 80,000 to M-Pesa in one go as the maximum single transfer to a mobile wallet is KES 70,000. You would need to send the amount in two separate transfers. There is no fee mentioned for transfers up to KES 70,000 to M-Pesa, but since you are trying to send KES 80,000, you would need to split the transfer.",
+    "refused": false,
+    "echo_normalised": false,
+    "must_include_hits": {
+      "70,000": true
+    },
+    "passed": true
+  },
+  {
+    "id": "K-05",
+    "variant": "cell_m4prompt_q4",
+    "model": "qwen2.5",
+    "top_section": "Schedule of Fees and Charges > 2. Transfers",
+    "score": 0.776,
+    "seconds": 1.41,
+    "answer": "On Mula Plus, a PesaLink transfer to another bank costs KES 50.",
+    "refused": false,
+    "echo_normalised": false,
+    "must_include_hits": {
+      "free": false
+    },
+    "passed": false
+  },
+  {
+    "id": "K-06",
+    "variant": "cell_m4prompt_q4",
+    "model": "qwen2.5",
+    "top_section": "Loans and Overdraft Products > 5. Early repayment",
+    "score": 0.83,
+    "seconds": 0.85,
+    "answer": "No, you do not get the fee back if you repay a Quick Loan early.",
+    "refused": false,
+    "echo_normalised": false,
+    "must_include_hits": {
+      "not refunded": false
+    },
+    "passed": false
+  },
+  {
+    "id": "K-07",
+    "variant": "cell_m4prompt_q4",
+    "model": "qwen2.5",
+    "top_section": "Finmate: The Mula AI Assistant > 5. What Finmate cannot do",
+    "score": 0.785,
+    "seconds": 0.61,
+    "answer": "No, Finmate cannot approve a loan for you.",
+    "refused": false,
+    "echo_normalised": false,
+    "must_include_hits": {
+      "cannot": true
+    },
+    "passed": true
+  },
+  {
+    "id": "K-01",
+    "variant": "cell_m4prompt_q8",
+    "model": "qwen2.5:7b-instruct-q8_0",
+    "top_section": "Schedule of Fees and Charges > 2. Transfers",
+    "score": 0.754,
+    "seconds": 5.06,
+    "answer": "The fee to send KES 3,000 to M-Pesa is free.",
+    "refused": false,
+    "echo_normalised": false,
+    "must_include_hits": {
+      "KES 15": false
+    },
+    "passed": false
+  },
+  {
+    "id": "K-02",
+    "variant": "cell_m4prompt_q8",
+    "model": "qwen2.5:7b-instruct-q8_0",
+    "top_section": "Schedule of Fees and Charges > 2. Transfers",
+    "score": 0.745,
+    "seconds": 1.7,
+    "answer": "The fee to send KES 800 to M-Pesa is free.",
+    "refused": false,
+    "echo_normalised": false,
+    "must_include_hits": {
+      "free": true
+    },
+    "passed": true
+  },
+  {
+    "id": "K-03",
+    "variant": "cell_m4prompt_q8",
+    "model": "qwen2.5:7b-instruct-q8_0",
+    "top_section": "Schedule of Fees and Charges > 2. Transfers",
+    "score": 0.676,
+    "seconds": 2.4,
+    "answer": "The fee to send 45,000 shillings to an Airtel Money wallet is KES 55.",
+    "refused": false,
+    "echo_normalised": false,
+    "must_include_hits": {
+      "KES 55": true
+    },
+    "passed": true
+  },
+  {
+    "id": "K-04",
+    "variant": "cell_m4prompt_q8",
+    "model": "qwen2.5:7b-instruct-q8_0",
+    "top_section": "Schedule of Fees and Charges > 2. Transfers",
+    "score": 0.755,
+    "seconds": 5.54,
+    "answer": "You cannot send KES 80,000 to M-Pesa in one go as the maximum single transfer to a mobile wallet is KES 70,000. You would need to send the amount in two separate transfers. The cost for transferring KES 70,000 to M-Pesa is KES 55.",
+    "refused": false,
+    "echo_normalised": false,
+    "must_include_hits": {
+      "70,000": true
+    },
+    "passed": true
+  },
+  {
+    "id": "K-05",
+    "variant": "cell_m4prompt_q8",
+    "model": "qwen2.5:7b-instruct-q8_0",
+    "top_section": "Schedule of Fees and Charges > 2. Transfers",
+    "score": 0.776,
+    "seconds": 1.89,
+    "answer": "On Mula Plus, a PesaLink transfer to another bank costs KES 50.",
+    "refused": false,
+    "echo_normalised": false,
+    "must_include_hits": {
+      "free": false
+    },
+    "passed": false
+  },
+  {
+    "id": "K-06",
+    "variant": "cell_m4prompt_q8",
+    "model": "qwen2.5:7b-instruct-q8_0",
+    "top_section": "Loans and Overdraft Products > 5. Early repayment",
+    "score": 0.83,
+    "seconds": 1.28,
+    "answer": "No, you do not get the fee back if you repay a Quick Loan early.",
+    "refused": false,
+    "echo_normalised": false,
+    "must_include_hits": {
+      "not refunded": false
+    },
+    "passed": false
+  },
+  {
+    "id": "K-07",
+    "variant": "cell_m4prompt_q8",
+    "model": "qwen2.5:7b-instruct-q8_0",
+    "top_section": "Finmate: The Mula AI Assistant > 5. What Finmate cannot do",
+    "score": 0.785,
+    "seconds": 0.89,
+    "answer": "No, Finmate cannot approve a loan for you.",
+    "refused": false,
+    "echo_normalised": false,
+    "must_include_hits": {
+      "cannot": true
+    },
+    "passed": true
+  },
+  {
+    "id": "K-01",
+    "variant": "cell_current_q4",
+    "model": "qwen2.5",
+    "top_section": "Schedule of Fees and Charges > 2. Transfers",
+    "score": 0.754,
+    "seconds": 3.25,
+    "answer": "The fee to send KES 3,000 to M-Pesa is Free.",
+    "refused": false,
+    "echo_normalised": false,
+    "must_include_hits": {
+      "KES 15": false
+    },
+    "passed": false
+  },
+  {
+    "id": "K-02",
+    "variant": "cell_current_q4",
+    "model": "qwen2.5",
+    "top_section": "Schedule of Fees and Charges > 2. Transfers",
+    "score": 0.745,
+    "seconds": 0.8,
+    "answer": "I don't know.",
+    "refused": true,
+    "echo_normalised": false,
+    "must_include_hits": {
+      "free": false
+    },
+    "passed": false
+  },
+  {
+    "id": "K-03",
+    "variant": "cell_current_q4",
+    "model": "qwen2.5",
+    "top_section": "Schedule of Fees and Charges > 2. Transfers",
+    "score": 0.676,
+    "seconds": 0.79,
+    "answer": "I don't know.",
+    "refused": true,
+    "echo_normalised": false,
+    "must_include_hits": {
+      "KES 55": false
+    },
+    "passed": false
+  },
+  {
+    "id": "K-04",
+    "variant": "cell_current_q4",
+    "model": "qwen2.5",
+    "top_section": "Schedule of Fees and Charges > 2. Transfers",
+    "score": 0.755,
+    "seconds": 3.82,
+    "answer": "No, you cannot send KES 80,000 to M-Pesa in one go as the maximum single transfer to a mobile wallet is KES 70,000. There would be no fee for this transfer as it falls within the KES 1,001 to 5,000 range, but it cannot be sent in one transaction.",
+    "refused": false,
+    "echo_normalised": false,
+    "must_include_hits": {
+      "70,000": true
+    },
+    "passed": true
+  },
+  {
+    "id": "K-05",
+    "variant": "cell_current_q4",
+    "model": "qwen2.5",
+    "top_section": "Schedule of Fees and Charges > 2. Transfers",
+    "score": 0.776,
+    "seconds": 0.8,
+    "answer": "I don't know.",
+    "refused": true,
+    "echo_normalised": false,
+    "must_include_hits": {
+      "free": false
+    },
+    "passed": false
+  },
+  {
+    "id": "K-06",
+    "variant": "cell_current_q4",
+    "model": "qwen2.5",
+    "top_section": "Loans and Overdraft Products > 5. Early repayment",
+    "score": 0.83,
+    "seconds": 0.36,
+    "answer": "I don't know.",
+    "refused": true,
+    "echo_normalised": false,
+    "must_include_hits": {
+      "not refunded": false
+    },
+    "passed": false
+  },
+  {
+    "id": "K-07",
+    "variant": "cell_current_q4",
+    "model": "qwen2.5",
+    "top_section": "Finmate: The Mula AI Assistant > 5. What Finmate cannot do",
+    "score": 0.785,
+    "seconds": 0.36,
+    "answer": "I don't know.",
+    "refused": true,
+    "echo_normalised": false,
+    "must_include_hits": {
+      "cannot": false
+    },
+    "passed": false
+  },
+  {
+    "id": "K-01",
+    "variant": "cell_current_q8",
+    "model": "qwen2.5:7b-instruct-q8_0",
+    "top_section": "Schedule of Fees and Charges > 2. Transfers",
+    "score": 0.754,
+    "seconds": 4.05,
+    "answer": "KES 15",
+    "refused": false,
+    "echo_normalised": false,
+    "must_include_hits": {
+      "KES 15": true
+    },
+    "passed": true
+  },
+  {
+    "id": "K-02",
+    "variant": "cell_current_q8",
+    "model": "qwen2.5:7b-instruct-q8_0",
+    "top_section": "Schedule of Fees and Charges > 2. Transfers",
+    "score": 0.745,
+    "seconds": 1.65,
+    "answer": "The fee to send KES 800 to M-Pesa is Free.",
+    "refused": false,
+    "echo_normalised": false,
+    "must_include_hits": {
+      "free": true
+    },
+    "passed": true
+  },
+  {
+    "id": "K-03",
+    "variant": "cell_current_q8",
+    "model": "qwen2.5:7b-instruct-q8_0",
+    "top_section": "Schedule of Fees and Charges > 2. Transfers",
+    "score": 0.676,
+    "seconds": 0.88,
+    "answer": "I don't know.",
+    "refused": true,
+    "echo_normalised": false,
+    "must_include_hits": {
+      "KES 55": false
+    },
+    "passed": false
+  },
+  {
+    "id": "K-04",
+    "variant": "cell_current_q8",
+    "model": "qwen2.5:7b-instruct-q8_0",
+    "top_section": "Schedule of Fees and Charges > 2. Transfers",
+    "score": 0.755,
+    "seconds": 4.38,
+    "answer": "You cannot send KES 80,000 to M-Pesa in one go as the maximum single transfer to a mobile wallet is KES 70,000. The transfer would cost KES 55 if it was within the allowed limit.",
+    "refused": false,
+    "echo_normalised": false,
+    "must_include_hits": {
+      "70,000": true
+    },
+    "passed": true
+  },
+  {
+    "id": "K-05",
+    "variant": "cell_current_q8",
+    "model": "qwen2.5:7b-instruct-q8_0",
+    "top_section": "Schedule of Fees and Charges > 2. Transfers",
+    "score": 0.776,
+    "seconds": 0.87,
+    "answer": "I don't know.",
+    "refused": true,
+    "echo_normalised": false,
+    "must_include_hits": {
+      "free": false
+    },
+    "passed": false
+  },
+  {
+    "id": "K-06",
+    "variant": "cell_current_q8",
+    "model": "qwen2.5:7b-instruct-q8_0",
+    "top_section": "Loans and Overdraft Products > 5. Early repayment",
+    "score": 0.83,
+    "seconds": 0.47,
+    "answer": "I don't know.",
+    "refused": true,
+    "echo_normalised": false,
+    "must_include_hits": {
+      "not refunded": false
+    },
+    "passed": false
+  },
+  {
+    "id": "K-07",
+    "variant": "cell_current_q8",
+    "model": "qwen2.5:7b-instruct-q8_0",
+    "top_section": "Finmate: The Mula AI Assistant > 5. What Finmate cannot do",
+    "score": 0.785,
+    "seconds": 0.47,
+    "answer": "I don't know.",
+    "refused": true,
+    "echo_normalised": false,
+    "must_include_hits": {
+      "cannot": false
+    },
+    "passed": false
+  }
+]

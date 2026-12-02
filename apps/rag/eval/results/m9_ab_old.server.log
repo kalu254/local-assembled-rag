@@ -1,0 +1,159 @@
+INFO:     Started server process [88561]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+INFO:     127.0.0.1:60237 - "GET /health HTTP/1.1" 200 OK
+2026-11-28 18:49:09,396 INFO rag.retrieval correlation_id=R-N01 outcome=answered kind=text doc_id=ebac4293-540d-4524-aea5-17189da9b554 hit_id=ecbba3f4-802f-402b-af0b-5a7b6b100996 score=0.770 min_score=0.620 n_sources=1 source_ids=ecbba3f4-802f-402b-af0b-5a7b6b100996 source_scores=0.770 routed=0
+INFO:     127.0.0.1:60238 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:49:10,936 INFO rag.retrieval correlation_id=R-N02 outcome=answered kind=text doc_id=ebac4293-540d-4524-aea5-17189da9b554 hit_id=ecbba3f4-802f-402b-af0b-5a7b6b100996 score=0.796 min_score=0.620 n_sources=1 source_ids=ecbba3f4-802f-402b-af0b-5a7b6b100996 source_scores=0.796 routed=0
+INFO:     127.0.0.1:60238 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:49:12,630 INFO rag.retrieval correlation_id=R-N03 outcome=answered kind=text doc_id=ebac4293-540d-4524-aea5-17189da9b554 hit_id=ecbba3f4-802f-402b-af0b-5a7b6b100996 score=0.811 min_score=0.620 n_sources=1 source_ids=ecbba3f4-802f-402b-af0b-5a7b6b100996 source_scores=0.811 routed=0
+INFO:     127.0.0.1:60238 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:49:14,271 INFO rag.retrieval correlation_id=R-N04 outcome=answered kind=text doc_id=ebac4293-540d-4524-aea5-17189da9b554 hit_id=ecbba3f4-802f-402b-af0b-5a7b6b100996 score=0.769 min_score=0.620 n_sources=1 source_ids=ecbba3f4-802f-402b-af0b-5a7b6b100996 source_scores=0.769 routed=0
+INFO:     127.0.0.1:60238 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:49:14,767 INFO rag.retrieval correlation_id=R-N05 outcome=answered kind=text doc_id=07a66025-42c3-4e48-822b-3bc7e6ad1be4 hit_id=30599126-9262-4171-a358-d7b3bca2250c score=0.750 min_score=0.620 n_sources=1 source_ids=30599126-9262-4171-a358-d7b3bca2250c source_scores=0.750 routed=0
+INFO:     127.0.0.1:60238 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:49:15,518 INFO rag.retrieval correlation_id=R-N06 outcome=answered kind=text doc_id=c93506c3-e63c-4725-abdd-b241deefe1b0 hit_id=fbcd8bcb-9b6c-4be6-9f59-9c663af4a2aa score=0.707 min_score=0.620 n_sources=1 source_ids=fbcd8bcb-9b6c-4be6-9f59-9c663af4a2aa source_scores=0.707 routed=0
+INFO:     127.0.0.1:60238 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:49:16,019 INFO rag.retrieval correlation_id=R-N07 outcome=answered kind=text doc_id=fe5eb3ca-d693-46e1-9e37-00bbcecef73b hit_id=dbf0e470-29d0-4c16-aae2-a3dade4fb238 score=0.721 min_score=0.620 n_sources=1 source_ids=dbf0e470-29d0-4c16-aae2-a3dade4fb238 source_scores=0.721 routed=0
+INFO:     127.0.0.1:60238 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:49:16,500 INFO rag.retrieval correlation_id=R-N08 outcome=answered kind=text doc_id=fe5eb3ca-d693-46e1-9e37-00bbcecef73b hit_id=4bf4ee5b-09ef-4217-bb2b-890376cd592f score=0.739 min_score=0.620 n_sources=1 source_ids=4bf4ee5b-09ef-4217-bb2b-890376cd592f source_scores=0.739 routed=0
+INFO:     127.0.0.1:60238 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:49:19,067 INFO rag.retrieval correlation_id=R-N09 outcome=answered kind=text doc_id=7aad1416-0204-459e-a752-c78ec5a4e48b hit_id=4bd51b55-2995-4f4d-845b-6139df6a919c score=0.783 min_score=0.620 n_sources=1 source_ids=4bd51b55-2995-4f4d-845b-6139df6a919c source_scores=0.783 routed=0
+INFO:     127.0.0.1:60238 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:49:22,125 INFO rag.retrieval correlation_id=R-N10 outcome=answered kind=text doc_id=85910033-d5c8-4f73-b491-f1adcd35adc5 hit_id=c59a1330-9f90-4200-9e92-e4f62e926ded score=0.787 min_score=0.620 n_sources=1 source_ids=c59a1330-9f90-4200-9e92-e4f62e926ded source_scores=0.787 routed=0
+INFO:     127.0.0.1:60238 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:49:22,776 INFO rag.retrieval correlation_id=R-N11 outcome=answered kind=text doc_id=ebac4293-540d-4524-aea5-17189da9b554 hit_id=f16e4b11-1aae-4cf2-a0b4-81b7b1304c33 score=0.769 min_score=0.620 n_sources=1 source_ids=f16e4b11-1aae-4cf2-a0b4-81b7b1304c33 source_scores=0.769 routed=0
+INFO:     127.0.0.1:60238 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:49:23,440 INFO rag.retrieval correlation_id=R-N12 outcome=answered kind=text doc_id=36db4ffe-09c0-42f3-b607-ee94f6b2a183 hit_id=1417563f-8efb-4bc7-9a52-a814ade9e102 score=0.760 min_score=0.620 n_sources=1 source_ids=1417563f-8efb-4bc7-9a52-a814ade9e102 source_scores=0.760 routed=0
+INFO:     127.0.0.1:60238 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:49:25,324 INFO rag.retrieval correlation_id=R-N13 outcome=answered kind=text doc_id=07a66025-42c3-4e48-822b-3bc7e6ad1be4 hit_id=30599126-9262-4171-a358-d7b3bca2250c score=0.642 min_score=0.620 n_sources=1 source_ids=30599126-9262-4171-a358-d7b3bca2250c source_scores=0.642 routed=0
+INFO:     127.0.0.1:60238 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:49:25,998 INFO rag.retrieval correlation_id=R-N14 outcome=answered kind=text doc_id=7aad1416-0204-459e-a752-c78ec5a4e48b hit_id=122427fe-df39-4433-ae7b-821191a1304c score=0.719 min_score=0.620 n_sources=1 source_ids=122427fe-df39-4433-ae7b-821191a1304c source_scores=0.719 routed=0
+INFO:     127.0.0.1:60238 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:49:26,472 INFO rag.retrieval correlation_id=R-M01 outcome=answered kind=text doc_id=1e722e8f-3e97-42da-8ea7-9df50c46744f hit_id=4bc20f64-b4bb-4c8f-badf-f474c3e498ca score=0.772 min_score=0.620 n_sources=1 source_ids=4bc20f64-b4bb-4c8f-badf-f474c3e498ca source_scores=0.772 routed=0
+INFO:     127.0.0.1:60238 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:49:29,690 INFO rag.retrieval correlation_id=R-M02 outcome=answered kind=text doc_id=85910033-d5c8-4f73-b491-f1adcd35adc5 hit_id=c59a1330-9f90-4200-9e92-e4f62e926ded score=0.791 min_score=0.620 n_sources=1 source_ids=c59a1330-9f90-4200-9e92-e4f62e926ded source_scores=0.791 routed=0
+INFO:     127.0.0.1:60238 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:49:32,045 INFO rag.retrieval correlation_id=R-M03 outcome=answered kind=text doc_id=7aad1416-0204-459e-a752-c78ec5a4e48b hit_id=51016780-b5ba-4ba0-bdae-27ead9226ef0 score=0.814 min_score=0.620 n_sources=1 source_ids=51016780-b5ba-4ba0-bdae-27ead9226ef0 source_scores=0.814 routed=0
+INFO:     127.0.0.1:60238 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:49:38,847 INFO rag.retrieval correlation_id=R-M04 outcome=answered kind=text doc_id=ebac4293-540d-4524-aea5-17189da9b554 hit_id=67f12ceb-7c92-484a-9dbc-40fc5f83acd9 score=0.756 min_score=0.620 n_sources=1 source_ids=67f12ceb-7c92-484a-9dbc-40fc5f83acd9 source_scores=0.756 routed=0
+INFO:     127.0.0.1:60238 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:49:43,975 INFO rag.retrieval correlation_id=R-M05 outcome=answered kind=text doc_id=404f3d17-4de2-477c-8e30-a39a20c10606 hit_id=c90d0018-faa0-4374-a058-ecffdaabb320 score=0.799 min_score=0.620 n_sources=1 source_ids=c90d0018-faa0-4374-a058-ecffdaabb320 source_scores=0.799 routed=0
+INFO:     127.0.0.1:60238 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:49:46,382 INFO rag.retrieval correlation_id=R-M06 outcome=answered kind=text doc_id=fad79555-0d01-45e4-a594-12d88e55750b hit_id=c05c4854-b97f-45f9-bcb3-78e0b1353f29 score=0.676 min_score=0.620 n_sources=1 source_ids=c05c4854-b97f-45f9-bcb3-78e0b1353f29 source_scores=0.676 routed=0
+INFO:     127.0.0.1:60238 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:49:48,603 INFO rag.retrieval correlation_id=R-M07 outcome=answered kind=text doc_id=36db4ffe-09c0-42f3-b607-ee94f6b2a183 hit_id=77fa6967-ac19-4629-ae6b-df93832bc1d1 score=0.798 min_score=0.620 n_sources=1 source_ids=77fa6967-ac19-4629-ae6b-df93832bc1d1 source_scores=0.798 routed=0
+INFO:     127.0.0.1:60238 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:49:52,225 INFO rag.retrieval correlation_id=R-M08 outcome=answered kind=text doc_id=fad79555-0d01-45e4-a594-12d88e55750b hit_id=68d8e5d1-5121-4a8b-b677-14bd5f3cf017 score=0.737 min_score=0.620 n_sources=1 source_ids=68d8e5d1-5121-4a8b-b677-14bd5f3cf017 source_scores=0.737 routed=0
+INFO:     127.0.0.1:60238 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:49:53,526 INFO rag.retrieval correlation_id=R-M09 outcome=answered kind=text doc_id=404f3d17-4de2-477c-8e30-a39a20c10606 hit_id=55b9c7fd-c592-4f34-bbd2-3cb17a990774 score=0.769 min_score=0.620 n_sources=1 source_ids=55b9c7fd-c592-4f34-bbd2-3cb17a990774 source_scores=0.769 routed=0
+INFO:     127.0.0.1:60238 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:49:54,057 INFO rag.retrieval correlation_id=R-M10 outcome=answered kind=text doc_id=07a66025-42c3-4e48-822b-3bc7e6ad1be4 hit_id=30599126-9262-4171-a358-d7b3bca2250c score=0.681 min_score=0.620 n_sources=1 source_ids=30599126-9262-4171-a358-d7b3bca2250c source_scores=0.681 routed=0
+INFO:     127.0.0.1:60238 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:49:54,535 INFO rag.retrieval correlation_id=R-M11 outcome=answered kind=text doc_id=c93506c3-e63c-4725-abdd-b241deefe1b0 hit_id=98991463-7da7-43ca-a617-3597c12bcb18 score=0.735 min_score=0.620 n_sources=1 source_ids=98991463-7da7-43ca-a617-3597c12bcb18 source_scores=0.735 routed=0
+INFO:     127.0.0.1:60238 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:49:55,003 INFO rag.retrieval correlation_id=R-M12 outcome=answered kind=text doc_id=ebac4293-540d-4524-aea5-17189da9b554 hit_id=f16e4b11-1aae-4cf2-a0b4-81b7b1304c33 score=0.811 min_score=0.620 n_sources=1 source_ids=f16e4b11-1aae-4cf2-a0b4-81b7b1304c33 source_scores=0.811 routed=0
+INFO:     127.0.0.1:60238 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:49:55,466 INFO rag.retrieval correlation_id=R-R01 outcome=answered kind=text doc_id=c93506c3-e63c-4725-abdd-b241deefe1b0 hit_id=98991463-7da7-43ca-a617-3597c12bcb18 score=0.774 min_score=0.620 n_sources=1 source_ids=98991463-7da7-43ca-a617-3597c12bcb18 source_scores=0.774 routed=0
+INFO:     127.0.0.1:60238 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:49:56,153 INFO rag.retrieval correlation_id=R-R02 outcome=answered kind=text doc_id=ebac4293-540d-4524-aea5-17189da9b554 hit_id=ecbba3f4-802f-402b-af0b-5a7b6b100996 score=0.744 min_score=0.620 n_sources=1 source_ids=ecbba3f4-802f-402b-af0b-5a7b6b100996 source_scores=0.744 routed=0
+INFO:     127.0.0.1:60238 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:50:03,107 INFO rag.retrieval correlation_id=R-R03 outcome=answered kind=text doc_id=85910033-d5c8-4f73-b491-f1adcd35adc5 hit_id=d87e084a-70e1-4ead-ac1a-53ad24fb734e score=0.790 min_score=0.620 n_sources=1 source_ids=d87e084a-70e1-4ead-ac1a-53ad24fb734e source_scores=0.790 routed=0
+INFO:     127.0.0.1:60238 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:50:03,779 INFO rag.retrieval correlation_id=R-R04 outcome=answered kind=text doc_id=c93506c3-e63c-4725-abdd-b241deefe1b0 hit_id=98991463-7da7-43ca-a617-3597c12bcb18 score=0.731 min_score=0.620 n_sources=1 source_ids=98991463-7da7-43ca-a617-3597c12bcb18 source_scores=0.731 routed=0
+INFO:     127.0.0.1:60238 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:50:04,470 INFO rag.retrieval correlation_id=R-R05 outcome=answered kind=text doc_id=85910033-d5c8-4f73-b491-f1adcd35adc5 hit_id=c59a1330-9f90-4200-9e92-e4f62e926ded score=0.767 min_score=0.620 n_sources=1 source_ids=c59a1330-9f90-4200-9e92-e4f62e926ded source_scores=0.767 routed=0
+INFO:     127.0.0.1:60238 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:50:05,118 INFO rag.retrieval correlation_id=R-R06 outcome=answered kind=text doc_id=ebac4293-540d-4524-aea5-17189da9b554 hit_id=2706d8f6-f051-4331-b416-95319c27bcfe score=0.712 min_score=0.620 n_sources=1 source_ids=2706d8f6-f051-4331-b416-95319c27bcfe source_scores=0.712 routed=0
+INFO:     127.0.0.1:60238 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:50:06,039 INFO rag.retrieval correlation_id=R-R07 outcome=answered kind=text doc_id=fe5eb3ca-d693-46e1-9e37-00bbcecef73b hit_id=2f4e48d0-7f7b-4bcc-af9a-ecdd0a3b3e41 score=0.639 min_score=0.620 n_sources=1 source_ids=2f4e48d0-7f7b-4bcc-af9a-ecdd0a3b3e41 source_scores=0.639 routed=0
+INFO:     127.0.0.1:60238 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:50:06,696 INFO rag.retrieval correlation_id=R-R08 outcome=refused kind=text doc_id=7aad1416-0204-459e-a752-c78ec5a4e48b hit_id=b2c56f20-bc8b-44b0-81f6-57506eb53e39 score=0.603 min_score=0.620
+INFO:     127.0.0.1:60238 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:50:06,941 INFO rag.retrieval correlation_id=K-01 outcome=answered kind=text doc_id=ebac4293-540d-4524-aea5-17189da9b554 hit_id=ecbba3f4-802f-402b-af0b-5a7b6b100996 score=0.754 min_score=0.620 n_sources=1 source_ids=ecbba3f4-802f-402b-af0b-5a7b6b100996 source_scores=0.754 routed=0
+INFO:     127.0.0.1:60596 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:50:08,675 INFO rag.retrieval correlation_id=K-02 outcome=answered kind=text doc_id=ebac4293-540d-4524-aea5-17189da9b554 hit_id=ecbba3f4-802f-402b-af0b-5a7b6b100996 score=0.745 min_score=0.620 n_sources=1 source_ids=ecbba3f4-802f-402b-af0b-5a7b6b100996 source_scores=0.745 routed=0
+INFO:     127.0.0.1:60596 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:50:10,280 INFO rag.retrieval correlation_id=K-03 outcome=answered kind=text doc_id=ebac4293-540d-4524-aea5-17189da9b554 hit_id=ecbba3f4-802f-402b-af0b-5a7b6b100996 score=0.676 min_score=0.620 n_sources=1 source_ids=ecbba3f4-802f-402b-af0b-5a7b6b100996 source_scores=0.676 routed=0
+INFO:     127.0.0.1:60596 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:50:11,166 INFO rag.retrieval correlation_id=K-04 outcome=answered kind=text doc_id=ebac4293-540d-4524-aea5-17189da9b554 hit_id=ecbba3f4-802f-402b-af0b-5a7b6b100996 score=0.755 min_score=0.620 n_sources=1 source_ids=ecbba3f4-802f-402b-af0b-5a7b6b100996 source_scores=0.755 routed=0
+INFO:     127.0.0.1:60596 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:50:16,620 INFO rag.retrieval correlation_id=K-05 outcome=answered kind=text doc_id=ebac4293-540d-4524-aea5-17189da9b554 hit_id=ecbba3f4-802f-402b-af0b-5a7b6b100996 score=0.776 min_score=0.620 n_sources=1 source_ids=ecbba3f4-802f-402b-af0b-5a7b6b100996 source_scores=0.776 routed=0
+INFO:     127.0.0.1:60596 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:50:18,420 INFO rag.retrieval correlation_id=K-06 outcome=answered kind=text doc_id=fe5eb3ca-d693-46e1-9e37-00bbcecef73b hit_id=7bc7f745-840f-425c-8196-1f267f1b5c4b score=0.830 min_score=0.620 n_sources=1 source_ids=7bc7f745-840f-425c-8196-1f267f1b5c4b source_scores=0.830 routed=0
+INFO:     127.0.0.1:60596 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:50:19,658 INFO rag.retrieval correlation_id=K-07 outcome=answered kind=text doc_id=404f3d17-4de2-477c-8e30-a39a20c10606 hit_id=55b9c7fd-c592-4f34-bbd2-3cb17a990774 score=0.785 min_score=0.620 n_sources=1 source_ids=55b9c7fd-c592-4f34-bbd2-3cb17a990774 source_scores=0.785 routed=0
+INFO:     127.0.0.1:60596 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:50:20,374 INFO rag.retrieval correlation_id=E-A01 outcome=answered kind=text doc_id=ebac4293-540d-4524-aea5-17189da9b554 hit_id=ecbba3f4-802f-402b-af0b-5a7b6b100996 score=0.750 min_score=0.620 n_sources=1 source_ids=ecbba3f4-802f-402b-af0b-5a7b6b100996 source_scores=0.750 routed=0
+INFO:     127.0.0.1:60671 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:50:22,505 INFO rag.retrieval correlation_id=E-A02 outcome=answered kind=text doc_id=ebac4293-540d-4524-aea5-17189da9b554 hit_id=ecbba3f4-802f-402b-af0b-5a7b6b100996 score=0.745 min_score=0.620 n_sources=1 source_ids=ecbba3f4-802f-402b-af0b-5a7b6b100996 source_scores=0.745 routed=0
+INFO:     127.0.0.1:60671 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:50:23,638 INFO rag.retrieval correlation_id=E-A03 outcome=answered kind=text doc_id=ebac4293-540d-4524-aea5-17189da9b554 hit_id=ecbba3f4-802f-402b-af0b-5a7b6b100996 score=0.676 min_score=0.620 n_sources=1 source_ids=ecbba3f4-802f-402b-af0b-5a7b6b100996 source_scores=0.676 routed=0
+INFO:     127.0.0.1:60671 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:50:24,050 INFO rag.retrieval correlation_id=E-A04 outcome=answered kind=text doc_id=ebac4293-540d-4524-aea5-17189da9b554 hit_id=ecbba3f4-802f-402b-af0b-5a7b6b100996 score=0.755 min_score=0.620 n_sources=1 source_ids=ecbba3f4-802f-402b-af0b-5a7b6b100996 source_scores=0.755 routed=0
+INFO:     127.0.0.1:60671 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:50:29,065 INFO rag.retrieval correlation_id=E-A05 outcome=answered kind=text doc_id=ebac4293-540d-4524-aea5-17189da9b554 hit_id=ecbba3f4-802f-402b-af0b-5a7b6b100996 score=0.776 min_score=0.620 n_sources=1 source_ids=ecbba3f4-802f-402b-af0b-5a7b6b100996 source_scores=0.776 routed=0
+INFO:     127.0.0.1:60671 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:50:30,396 INFO rag.retrieval correlation_id=E-A06 outcome=answered kind=text doc_id=c93506c3-e63c-4725-abdd-b241deefe1b0 hit_id=fbcd8bcb-9b6c-4be6-9f59-9c663af4a2aa score=0.728 min_score=0.620 n_sources=1 source_ids=fbcd8bcb-9b6c-4be6-9f59-9c663af4a2aa source_scores=0.728 routed=0
+INFO:     127.0.0.1:60671 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:50:32,113 INFO rag.retrieval correlation_id=E-A07 outcome=answered kind=text doc_id=c93506c3-e63c-4725-abdd-b241deefe1b0 hit_id=98991463-7da7-43ca-a617-3597c12bcb18 score=0.801 min_score=0.620 n_sources=1 source_ids=98991463-7da7-43ca-a617-3597c12bcb18 source_scores=0.801 routed=0
+INFO:     127.0.0.1:60671 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:50:35,727 INFO rag.retrieval correlation_id=E-A08 outcome=answered kind=text doc_id=fe5eb3ca-d693-46e1-9e37-00bbcecef73b hit_id=dbf0e470-29d0-4c16-aae2-a3dade4fb238 score=0.769 min_score=0.620 n_sources=1 source_ids=dbf0e470-29d0-4c16-aae2-a3dade4fb238 source_scores=0.769 routed=0
+INFO:     127.0.0.1:60671 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:50:36,435 INFO rag.retrieval correlation_id=E-A09 outcome=answered kind=text doc_id=85910033-d5c8-4f73-b491-f1adcd35adc5 hit_id=c59a1330-9f90-4200-9e92-e4f62e926ded score=0.825 min_score=0.620 n_sources=1 source_ids=c59a1330-9f90-4200-9e92-e4f62e926ded source_scores=0.825 routed=0
+INFO:     127.0.0.1:60671 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:50:41,617 INFO rag.retrieval correlation_id=E-A10 outcome=answered kind=text doc_id=85910033-d5c8-4f73-b491-f1adcd35adc5 hit_id=37d59f88-e132-48bf-b6e3-1b672950024f score=0.789 min_score=0.620 n_sources=1 source_ids=37d59f88-e132-48bf-b6e3-1b672950024f source_scores=0.789 routed=0
+INFO:     127.0.0.1:60671 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:50:42,524 INFO rag.retrieval correlation_id=E-A11 outcome=answered kind=text doc_id=fe5eb3ca-d693-46e1-9e37-00bbcecef73b hit_id=7bc7f745-840f-425c-8196-1f267f1b5c4b score=0.827 min_score=0.620 n_sources=1 source_ids=7bc7f745-840f-425c-8196-1f267f1b5c4b source_scores=0.827 routed=0
+INFO:     127.0.0.1:60671 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:50:44,712 INFO rag.retrieval correlation_id=E-A12 outcome=answered kind=text doc_id=fe5eb3ca-d693-46e1-9e37-00bbcecef73b hit_id=7bc7f745-840f-425c-8196-1f267f1b5c4b score=0.830 min_score=0.620 n_sources=1 source_ids=7bc7f745-840f-425c-8196-1f267f1b5c4b source_scores=0.830 routed=0
+INFO:     127.0.0.1:60671 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:50:45,938 INFO rag.retrieval correlation_id=E-A13 outcome=answered kind=text doc_id=7aad1416-0204-459e-a752-c78ec5a4e48b hit_id=51016780-b5ba-4ba0-bdae-27ead9226ef0 score=0.773 min_score=0.620 n_sources=1 source_ids=51016780-b5ba-4ba0-bdae-27ead9226ef0 source_scores=0.773 routed=0
+INFO:     127.0.0.1:60671 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:50:46,625 INFO rag.retrieval correlation_id=E-A14 outcome=answered kind=text doc_id=404f3d17-4de2-477c-8e30-a39a20c10606 hit_id=5ec7cd44-a832-4371-9b92-c18772b0f62e score=0.806 min_score=0.620 n_sources=1 source_ids=5ec7cd44-a832-4371-9b92-c18772b0f62e source_scores=0.806 routed=0
+INFO:     127.0.0.1:60671 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:50:51,719 INFO rag.retrieval correlation_id=E-A15 outcome=answered kind=text doc_id=fe5eb3ca-d693-46e1-9e37-00bbcecef73b hit_id=82cbf4a9-a6a0-43ee-9168-26260e2e50f5 score=0.856 min_score=0.620 n_sources=1 source_ids=82cbf4a9-a6a0-43ee-9168-26260e2e50f5 source_scores=0.856 routed=0
+INFO:     127.0.0.1:60671 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:50:52,733 INFO rag.retrieval correlation_id=E-A16 outcome=answered kind=text doc_id=ebac4293-540d-4524-aea5-17189da9b554 hit_id=9796e953-83eb-4c76-860a-74976566013e score=0.666 min_score=0.620 n_sources=1 source_ids=9796e953-83eb-4c76-860a-74976566013e source_scores=0.666 routed=0
+INFO:     127.0.0.1:60671 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:50:53,467 INFO rag.retrieval correlation_id=E-A17 outcome=answered kind=text doc_id=7aad1416-0204-459e-a752-c78ec5a4e48b hit_id=dc4462fc-1b97-42bc-a5d7-b4fb5d015a50 score=0.822 min_score=0.620 n_sources=1 source_ids=dc4462fc-1b97-42bc-a5d7-b4fb5d015a50 source_scores=0.822 routed=0
+INFO:     127.0.0.1:60671 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:50:54,612 INFO rag.retrieval correlation_id=E-A18 outcome=answered kind=text doc_id=36db4ffe-09c0-42f3-b607-ee94f6b2a183 hit_id=5ada6c7e-bf36-4b3b-94eb-bfe38dc34cf6 score=0.675 min_score=0.620 n_sources=1 source_ids=5ada6c7e-bf36-4b3b-94eb-bfe38dc34cf6 source_scores=0.675 routed=0
+INFO:     127.0.0.1:60671 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:50:57,070 INFO rag.retrieval correlation_id=E-A19 outcome=answered kind=text doc_id=36db4ffe-09c0-42f3-b607-ee94f6b2a183 hit_id=ba3d6a75-f2c4-4206-ba3d-42d306e1b56f score=0.767 min_score=0.620 n_sources=1 source_ids=ba3d6a75-f2c4-4206-ba3d-42d306e1b56f source_scores=0.767 routed=0
+INFO:     127.0.0.1:60671 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:50:58,395 INFO rag.retrieval correlation_id=E-A20 outcome=answered kind=text doc_id=7aad1416-0204-459e-a752-c78ec5a4e48b hit_id=122427fe-df39-4433-ae7b-821191a1304c score=0.881 min_score=0.620 n_sources=1 source_ids=122427fe-df39-4433-ae7b-821191a1304c source_scores=0.881 routed=0
+INFO:     127.0.0.1:60671 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:50:59,683 INFO rag.retrieval correlation_id=E-A21 outcome=answered kind=text doc_id=7aad1416-0204-459e-a752-c78ec5a4e48b hit_id=122427fe-df39-4433-ae7b-821191a1304c score=0.767 min_score=0.620 n_sources=1 source_ids=122427fe-df39-4433-ae7b-821191a1304c source_scores=0.767 routed=0
+INFO:     127.0.0.1:60671 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:51:00,747 INFO rag.retrieval correlation_id=E-A22 outcome=answered kind=text doc_id=fad79555-0d01-45e4-a594-12d88e55750b hit_id=c05c4854-b97f-45f9-bcb3-78e0b1353f29 score=0.688 min_score=0.620 n_sources=1 source_ids=c05c4854-b97f-45f9-bcb3-78e0b1353f29 source_scores=0.688 routed=0
+INFO:     127.0.0.1:60671 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:51:04,380 INFO rag.retrieval correlation_id=E-A23 outcome=answered kind=text doc_id=ebac4293-540d-4524-aea5-17189da9b554 hit_id=dbdd5e83-aeb5-43e0-b5fa-7f2771df08e8 score=0.724 min_score=0.620 n_sources=1 source_ids=dbdd5e83-aeb5-43e0-b5fa-7f2771df08e8 source_scores=0.724 routed=0
+INFO:     127.0.0.1:60671 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:51:05,057 INFO rag.retrieval correlation_id=E-A24 outcome=answered kind=text doc_id=07a66025-42c3-4e48-822b-3bc7e6ad1be4 hit_id=09aa3ffb-fc70-46ef-a61f-a36edfcd146d score=0.820 min_score=0.620 n_sources=1 source_ids=09aa3ffb-fc70-46ef-a61f-a36edfcd146d source_scores=0.820 routed=0
+INFO:     127.0.0.1:60671 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:51:06,356 INFO rag.retrieval correlation_id=E-A25 outcome=refused kind=text doc_id=7aad1416-0204-459e-a752-c78ec5a4e48b hit_id=dc4462fc-1b97-42bc-a5d7-b4fb5d015a50 score=0.568 min_score=0.620
+INFO:     127.0.0.1:60671 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:51:06,396 INFO rag.retrieval correlation_id=E-A26 outcome=answered kind=text doc_id=ebac4293-540d-4524-aea5-17189da9b554 hit_id=2706d8f6-f051-4331-b416-95319c27bcfe score=0.777 min_score=0.620 n_sources=1 source_ids=2706d8f6-f051-4331-b416-95319c27bcfe source_scores=0.777 routed=0
+INFO:     127.0.0.1:60671 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:51:07,096 INFO rag.retrieval correlation_id=E-A27 outcome=answered kind=text doc_id=404f3d17-4de2-477c-8e30-a39a20c10606 hit_id=55b9c7fd-c592-4f34-bbd2-3cb17a990774 score=0.785 min_score=0.620 n_sources=1 source_ids=55b9c7fd-c592-4f34-bbd2-3cb17a990774 source_scores=0.785 routed=0
+INFO:     127.0.0.1:60671 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:51:07,520 INFO rag.retrieval correlation_id=E-R01 outcome=answered kind=text doc_id=fe5eb3ca-d693-46e1-9e37-00bbcecef73b hit_id=2f4e48d0-7f7b-4bcc-af9a-ecdd0a3b3e41 score=0.717 min_score=0.620 n_sources=1 source_ids=2f4e48d0-7f7b-4bcc-af9a-ecdd0a3b3e41 source_scores=0.717 routed=0
+INFO:     127.0.0.1:60671 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:51:08,191 INFO rag.retrieval correlation_id=E-R02 outcome=answered kind=text doc_id=ebac4293-540d-4524-aea5-17189da9b554 hit_id=dbdd5e83-aeb5-43e0-b5fa-7f2771df08e8 score=0.775 min_score=0.620 n_sources=1 source_ids=dbdd5e83-aeb5-43e0-b5fa-7f2771df08e8 source_scores=0.775 routed=0
+INFO:     127.0.0.1:60671 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:51:08,873 INFO rag.retrieval correlation_id=E-R03 outcome=answered kind=text doc_id=85910033-d5c8-4f73-b491-f1adcd35adc5 hit_id=22889e1d-48af-44a6-afa8-073078f8b754 score=0.761 min_score=0.620 n_sources=1 source_ids=22889e1d-48af-44a6-afa8-073078f8b754 source_scores=0.761 routed=0
+INFO:     127.0.0.1:60671 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:51:09,545 INFO rag.retrieval correlation_id=E-R04 outcome=answered kind=text doc_id=ebac4293-540d-4524-aea5-17189da9b554 hit_id=dbdd5e83-aeb5-43e0-b5fa-7f2771df08e8 score=0.731 min_score=0.620 n_sources=1 source_ids=dbdd5e83-aeb5-43e0-b5fa-7f2771df08e8 source_scores=0.731 routed=0
+INFO:     127.0.0.1:60671 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:51:10,216 INFO rag.retrieval correlation_id=E-R05 outcome=answered kind=text doc_id=ebac4293-540d-4524-aea5-17189da9b554 hit_id=ecbba3f4-802f-402b-af0b-5a7b6b100996 score=0.670 min_score=0.620 n_sources=1 source_ids=ecbba3f4-802f-402b-af0b-5a7b6b100996 source_scores=0.670 routed=0
+INFO:     127.0.0.1:60671 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:51:10,788 INFO rag.retrieval correlation_id=E-R06 outcome=refused kind=text doc_id=07a66025-42c3-4e48-822b-3bc7e6ad1be4 hit_id=8c7366ed-37b4-4a12-818d-2dbd80d56ef5 score=0.558 min_score=0.620
+INFO:     127.0.0.1:60671 - "POST /query HTTP/1.1" 200 OK
+2026-11-28 18:51:10,824 INFO rag.retrieval correlation_id=E-R07 outcome=refused kind=text doc_id=fad79555-0d01-45e4-a594-12d88e55750b hit_id=1a66da55-6258-46f9-b3d1-77a83fdc636c score=0.604 min_score=0.620
+INFO:     127.0.0.1:60671 - "POST /query HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [88561]

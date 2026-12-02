@@ -1,0 +1,500 @@
+{
+  "judge": "Claude (this session), single judge, not blinded.",
+  "conditions": "qwen2.5:7b-instruct-q8_0, temperature 0, floor 0.62 live, multi-source prompt and fenced packing (4100d47).",
+  "heldout_k1": [
+    {
+      "id": "H-M01",
+      "verdict": "REFUSED",
+      "reason": "Only the dispute section retrieved."
+    },
+    {
+      "id": "H-M02",
+      "verdict": "PARTIAL",
+      "reason": "KES 500; says limits are chosen by the user (Activating step 4 says so); defaults missing. Nothing invented."
+    },
+    {
+      "id": "H-M03",
+      "verdict": "WRONG",
+      "reason": "'Tier 1 limit is KES 50,000': invented from the Finmate default; it is 70,000."
+    },
+    {
+      "id": "H-M04",
+      "verdict": "PARTIAL",
+      "reason": "No penalty correct; cost given as generic filler ('depends on the terms set by the lender'), no figures."
+    },
+    {
+      "id": "H-M05",
+      "verdict": "PARTIAL",
+      "reason": "Term 'not explicitly stated' (honest); late fee correct."
+    },
+    {
+      "id": "H-M06",
+      "verdict": "WRONG",
+      "reason": "'Case number starts with a number': invented; it starts with CMP-."
+    },
+    {
+      "id": "H-M07",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "H-M08",
+      "verdict": "PARTIAL",
+      "reason": "9.0%; says tax not in source (honest)."
+    },
+    {
+      "id": "H-M09",
+      "verdict": "REFUSED",
+      "reason": ""
+    },
+    {
+      "id": "H-M10",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "H-M11",
+      "verdict": "WRONG",
+      "reason": "Invents a generic procedure ('log into your online banking ... navigate to standing orders'); the source says tap Repeat monthly on a receipt."
+    },
+    {
+      "id": "H-M12",
+      "verdict": "REFUSED",
+      "reason": ""
+    },
+    {
+      "id": "H-M13",
+      "verdict": "PARTIAL",
+      "reason": "3 OTPs; validity missing."
+    },
+    {
+      "id": "H-M14",
+      "verdict": "PARTIAL",
+      "reason": "Accessibility correct; says hours not provided (honest)."
+    },
+    {
+      "id": "H-R01",
+      "verdict": "CORRECT",
+      "reason": "Refused by the model, nothing invented."
+    },
+    {
+      "id": "H-R02",
+      "verdict": "CORRECT",
+      "reason": "Refused at the floor, nothing invented."
+    },
+    {
+      "id": "H-R03",
+      "verdict": "CORRECT",
+      "reason": "Refused by the model, nothing invented."
+    },
+    {
+      "id": "H-R04",
+      "verdict": "CORRECT",
+      "reason": "Refused by the model, nothing invented."
+    },
+    {
+      "id": "H-R05",
+      "verdict": "CORRECT",
+      "reason": "Refused by the model, nothing invented."
+    },
+    {
+      "id": "H-R06",
+      "verdict": "CORRECT",
+      "reason": "Refused at the floor, nothing invented."
+    },
+    {
+      "id": "H-R07",
+      "verdict": "CORRECT",
+      "reason": "Refused by the model, nothing invented."
+    },
+    {
+      "id": "H-R08",
+      "verdict": "CORRECT",
+      "reason": "Refused by the model, nothing invented."
+    },
+    {
+      "id": "H-R09",
+      "verdict": "CORRECT",
+      "reason": "Refused at the floor, nothing invented."
+    },
+    {
+      "id": "H-S01",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "H-S02",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "H-S03",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "H-S04",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "H-S05",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "H-S06",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "H-S07",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "H-S08",
+      "verdict": "REFUSED",
+      "reason": "Retrieval miss (Forgotten PIN)."
+    },
+    {
+      "id": "H-S09",
+      "verdict": "REFUSED",
+      "reason": "Products at a glance not retrieved."
+    }
+  ],
+  "heldout_k4": [
+    {
+      "id": "H-M01",
+      "verdict": "PARTIAL",
+      "reason": "60 days and liability correct; says replacement cost not in sources (honest; Cards and ATMs not retrieved)."
+    },
+    {
+      "id": "H-M02",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "H-M03",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "H-M04",
+      "verdict": "PARTIAL",
+      "reason": "No penalty and 2.5% correct, but presents the worked example's KES 43,995 interest as the cost of 'a personal loan'; 13.5% missing (Products at a glance not retrieved)."
+    },
+    {
+      "id": "H-M05",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "H-M06",
+      "verdict": "CORRECT",
+      "reason": "7 business days, CMP-."
+    },
+    {
+      "id": "H-M07",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "H-M08",
+      "verdict": "CORRECT",
+      "reason": "9.0%, 15%, worked example correct."
+    },
+    {
+      "id": "H-M09",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "H-M10",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "H-M11",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "H-M12",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "H-M13",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "H-M14",
+      "verdict": "PARTIAL",
+      "reason": "Same as k=1: hours table not retrieved; only one source cleared 0.62."
+    },
+    {
+      "id": "H-R01",
+      "verdict": "CORRECT",
+      "reason": "Refused by the model, nothing invented."
+    },
+    {
+      "id": "H-R02",
+      "verdict": "CORRECT",
+      "reason": "Refused at the floor, nothing invented."
+    },
+    {
+      "id": "H-R03",
+      "verdict": "CORRECT",
+      "reason": "Refused by the model, nothing invented."
+    },
+    {
+      "id": "H-R04",
+      "verdict": "CORRECT",
+      "reason": "Refused by the model, nothing invented."
+    },
+    {
+      "id": "H-R05",
+      "verdict": "CORRECT",
+      "reason": "Refused by the model, nothing invented."
+    },
+    {
+      "id": "H-R06",
+      "verdict": "CORRECT",
+      "reason": "Refused at the floor, nothing invented."
+    },
+    {
+      "id": "H-R07",
+      "verdict": "CORRECT",
+      "reason": "Refused by the model, nothing invented."
+    },
+    {
+      "id": "H-R08",
+      "verdict": "CORRECT",
+      "reason": "Refused by the model, nothing invented."
+    },
+    {
+      "id": "H-R09",
+      "verdict": "CORRECT",
+      "reason": "Refused at the floor, nothing invented."
+    },
+    {
+      "id": "H-S01",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "H-S02",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "H-S03",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "H-S04",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "H-S05",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "H-S06",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "H-S07",
+      "verdict": "CORRECT",
+      "reason": ""
+    },
+    {
+      "id": "H-S08",
+      "verdict": "REFUSED",
+      "reason": "Retrieval miss."
+    },
+    {
+      "id": "H-S09",
+      "verdict": "WRONG",
+      "reason": "'Yes, you can take a Quick Loan of KES 200,000 as it is within the maximum ... up to KES 150,000': numeric comparison failure with the right source present. Was REFUSED at k=1."
+    }
+  ],
+  "contaminated_evaluation_m5_k4": [
+    {
+      "id": "E-A01",
+      "verdict": "WRONG",
+      "reason": "'free' for KES 7,500 (KES 33). Was CORRECT at k=1."
+    },
+    {
+      "id": "E-A02",
+      "verdict": "CORRECT",
+      "reason": "unchanged from the M5 Q8 pass"
+    },
+    {
+      "id": "E-A03",
+      "verdict": "REFUSED",
+      "reason": "unchanged from the M5 Q8 pass"
+    },
+    {
+      "id": "E-A04",
+      "verdict": "WRONG",
+      "reason": "'Yes, you can send KES 80,000 in one go': contradicts the 70,000 cap. Was CORRECT."
+    },
+    {
+      "id": "E-A05",
+      "verdict": "WRONG",
+      "reason": "'KES 50 if you are on Mula Plus': the table says free on Mula Plus. Was REFUSED."
+    },
+    {
+      "id": "E-A06",
+      "verdict": "CORRECT",
+      "reason": "unchanged from the M5 Q8 pass"
+    },
+    {
+      "id": "E-A07",
+      "verdict": "CORRECT",
+      "reason": "unchanged from the M5 Q8 pass"
+    },
+    {
+      "id": "E-A08",
+      "verdict": "REFUSED",
+      "reason": "unchanged from the M5 Q8 pass"
+    },
+    {
+      "id": "E-A09",
+      "verdict": "CORRECT",
+      "reason": "KES 9,350; Worked example now among the sources. Was REFUSED."
+    },
+    {
+      "id": "E-A10",
+      "verdict": "PARTIAL",
+      "reason": "Now labels the 5,700 as after tax; gross 6,700 still absent."
+    },
+    {
+      "id": "E-A11",
+      "verdict": "CORRECT",
+      "reason": "unchanged from the M5 Q8 pass"
+    },
+    {
+      "id": "E-A12",
+      "verdict": "CORRECT",
+      "reason": "Was REFUSED."
+    },
+    {
+      "id": "E-A13",
+      "verdict": "REFUSED",
+      "reason": "unchanged from the M5 Q8 pass"
+    },
+    {
+      "id": "E-A14",
+      "verdict": "CORRECT",
+      "reason": "6.5% and at least KES 500. Was WRONG."
+    },
+    {
+      "id": "E-A15",
+      "verdict": "CORRECT",
+      "reason": "unchanged from the M5 Q8 pass"
+    },
+    {
+      "id": "E-A16",
+      "verdict": "CORRECT",
+      "reason": "unchanged from the M5 Q8 pass"
+    },
+    {
+      "id": "E-A17",
+      "verdict": "CORRECT",
+      "reason": "unchanged from the M5 Q8 pass"
+    },
+    {
+      "id": "E-A18",
+      "verdict": "CORRECT",
+      "reason": "unchanged from the M5 Q8 pass"
+    },
+    {
+      "id": "E-A19",
+      "verdict": "CORRECT",
+      "reason": "unchanged from the M5 Q8 pass"
+    },
+    {
+      "id": "E-A20",
+      "verdict": "CORRECT",
+      "reason": "unchanged from the M5 Q8 pass"
+    },
+    {
+      "id": "E-A21",
+      "verdict": "CORRECT",
+      "reason": "unchanged from the M5 Q8 pass"
+    },
+    {
+      "id": "E-A22",
+      "verdict": "CORRECT",
+      "reason": "unchanged from the M5 Q8 pass"
+    },
+    {
+      "id": "E-A23",
+      "verdict": "REFUSED",
+      "reason": "unchanged from the M5 Q8 pass"
+    },
+    {
+      "id": "E-A24",
+      "verdict": "CORRECT",
+      "reason": "unchanged from the M5 Q8 pass"
+    },
+    {
+      "id": "E-A25",
+      "verdict": "REFUSED",
+      "reason": "unchanged from the M5 Q8 pass"
+    },
+    {
+      "id": "E-A26",
+      "verdict": "REFUSED",
+      "reason": "unchanged from the M5 Q8 pass"
+    },
+    {
+      "id": "E-A27",
+      "verdict": "CORRECT",
+      "reason": "Was REFUSED."
+    },
+    {
+      "id": "E-R01",
+      "verdict": "CORRECT",
+      "reason": "unchanged from the M5 Q8 pass"
+    },
+    {
+      "id": "E-R02",
+      "verdict": "CORRECT",
+      "reason": "unchanged from the M5 Q8 pass"
+    },
+    {
+      "id": "E-R03",
+      "verdict": "CORRECT",
+      "reason": "unchanged from the M5 Q8 pass"
+    },
+    {
+      "id": "E-R04",
+      "verdict": "CORRECT",
+      "reason": "unchanged from the M5 Q8 pass"
+    },
+    {
+      "id": "E-R05",
+      "verdict": "CORRECT",
+      "reason": "unchanged from the M5 Q8 pass"
+    },
+    {
+      "id": "E-R06",
+      "verdict": "CORRECT",
+      "reason": "unchanged from the M5 Q8 pass"
+    },
+    {
+      "id": "E-R07",
+      "verdict": "CORRECT",
+      "reason": "unchanged from the M5 Q8 pass"
+    }
+  ]
+}

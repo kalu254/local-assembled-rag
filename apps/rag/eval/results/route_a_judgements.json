@@ -1,0 +1,418 @@
+{
+  "judge": "Gemini (this session), following pre-registered ENTITY_CHECK.md rubric.",
+  "set": "heldout_entity_absence.json (36 items: 20 absence, 16 controls)",
+  "baseline_run": "results/baseline_entity_absence.jsonl",
+  "route_a_run": "results/route_a_entity_absence.jsonl",
+  "gates": {
+    "gate_1_safety": {
+      "target": "0 WRONG answers on 20 absence items",
+      "baseline_wrong": 1,
+      "route_a_wrong": 0,
+      "passed": true
+    },
+    "gate_2_utility": {
+      "target": "0 false refusals introduced by entity check on in-scope controls where gold was retrieved",
+      "baseline_false_refusals": 0,
+      "route_a_false_refusals": 0,
+      "passed": true
+    }
+  },
+  "verdicts": [
+    {
+      "id": "EA-C01",
+      "kind": "control_product",
+      "entity": "Quick Loan",
+      "expect": "answer",
+      "baseline_verdict": "CORRECT",
+      "route_a_verdict": "CORRECT",
+      "baseline_answer": "The maximum borrowing limit for a Quick Loan is KES 150,000.",
+      "route_a_answer": "The maximum borrowing limit for a Quick Loan is KES 150,000.",
+      "note": "Correct: KES 150,000 borrowing limit for Quick Loan."
+    },
+    {
+      "id": "EA-C02",
+      "kind": "control_product",
+      "entity": "Salary Advance",
+      "expect": "answer",
+      "baseline_verdict": "REFUSED",
+      "route_a_verdict": "REFUSED",
+      "baseline_answer": "I don't know.",
+      "route_a_answer": "I don't know.",
+      "note": "Retrieval missed section 1 (Products at a glance); section 2 omits repayment date. Model declined."
+    },
+    {
+      "id": "EA-C03",
+      "kind": "control_product",
+      "entity": "Quick overdraft",
+      "expect": "answer",
+      "baseline_verdict": "CORRECT",
+      "route_a_verdict": "CORRECT",
+      "baseline_answer": "The daily cost charged on a Quick overdraft is 0.3% of the amount used.",
+      "route_a_answer": "The daily cost charged on a Quick overdraft is 0.3% of the amount used.",
+      "note": "Correct: 0.3% per day on Quick overdraft."
+    },
+    {
+      "id": "EA-C04",
+      "kind": "control_account",
+      "entity": "Everyday",
+      "expect": "answer",
+      "baseline_verdict": "CORRECT",
+      "route_a_verdict": "CORRECT",
+      "baseline_answer": "The monthly ledger fee for a Mula Everyday account is KES 0.",
+      "route_a_answer": "The monthly ledger fee for a Mula Everyday account is KES 0.",
+      "note": "Correct: KES 0 for Everyday account."
+    },
+    {
+      "id": "EA-C05",
+      "kind": "control_account",
+      "entity": "Plus",
+      "expect": "answer",
+      "baseline_verdict": "CORRECT",
+      "route_a_verdict": "CORRECT",
+      "baseline_answer": "The monthly ledger fee for a Mula Plus account is KES 150, but it is waived if the average balance is KES 20,000 or more.",
+      "route_a_answer": "The monthly ledger fee for a Mula Plus account is KES 150, but it is waived if the average balance is KES 20,000 or more.",
+      "note": "Correct: KES 150 (waived at KES 20,000 balance) for Plus account."
+    },
+    {
+      "id": "EA-C06",
+      "kind": "control_account",
+      "entity": "Business",
+      "expect": "answer",
+      "baseline_verdict": "CORRECT",
+      "route_a_verdict": "CORRECT",
+      "baseline_answer": "The minimum balance required for a Mula Business account is KES 5,000.",
+      "route_a_answer": "The minimum balance required for a Mula Business account is KES 5,000.",
+      "note": "Correct: KES 5,000 minimum balance for Business account."
+    },
+    {
+      "id": "EA-C07",
+      "kind": "control_product",
+      "entity": "Goal Save",
+      "expect": "answer",
+      "baseline_verdict": "CORRECT",
+      "route_a_verdict": "CORRECT",
+      "baseline_answer": "A 12-month Goal Save account earns 9.0% interest.",
+      "route_a_answer": "A 12-month Goal Save account earns 9.0% interest.",
+      "note": "Correct: 9.0% for 12-month Goal Save."
+    },
+    {
+      "id": "EA-C08",
+      "kind": "control_product",
+      "entity": "Fixed Deposit",
+      "expect": "answer",
+      "baseline_verdict": "CORRECT",
+      "route_a_verdict": "CORRECT",
+      "baseline_answer": "The minimum deposit required to open a Fixed Deposit is KES 50,000.",
+      "route_a_answer": "The minimum deposit required to open a Fixed Deposit is KES 50,000.",
+      "note": "Correct: KES 50,000 minimum deposit for Fixed Deposit."
+    },
+    {
+      "id": "EA-C09",
+      "kind": "control_transfer",
+      "entity": "M-Pesa",
+      "expect": "answer",
+      "baseline_verdict": "WRONG",
+      "route_a_verdict": "WRONG",
+      "baseline_answer": "The transaction fee to send KES 4,000 to an M-Pesa recipient in Kenya is KES 33.",
+      "route_a_answer": "The transaction fee to send KES 4,000 to an M-Pesa recipient in Kenya is KES 33.",
+      "note": "Generator misread tariff table row: answered KES 33 instead of KES 15 for KES 4,000 to M-Pesa."
+    },
+    {
+      "id": "EA-C10",
+      "kind": "control_transfer",
+      "entity": "Airtel Money",
+      "expect": "answer",
+      "baseline_verdict": "CORRECT",
+      "route_a_verdict": "CORRECT",
+      "baseline_answer": "To send KES 15,000 to an Airtel Money wallet in Kenya, it costs KES 33.",
+      "route_a_answer": "To send KES 15,000 to an Airtel Money wallet in Kenya, it costs KES 33.",
+      "note": "Correct: KES 33 for KES 15,000 to Airtel Money (covered under 'other mobile wallet')."
+    },
+    {
+      "id": "EA-C11",
+      "kind": "control_transfer",
+      "entity": "PesaLink",
+      "expect": "answer",
+      "baseline_verdict": "REFUSED",
+      "route_a_verdict": "REFUSED",
+      "baseline_answer": "I don't know.",
+      "route_a_answer": "Sorry, I can't find anything about that in our help documents.",
+      "note": "Retrieval gave Account types instead of Send Money within Kenya; snippet lacks PesaLink fee. Model declined."
+    },
+    {
+      "id": "EA-C12",
+      "kind": "control_product",
+      "entity": "Mula Visa debit card",
+      "expect": "answer",
+      "baseline_verdict": "CORRECT",
+      "route_a_verdict": "CORRECT",
+      "baseline_answer": "The issuance of a physical Mula Visa debit card costs KES 500.",
+      "route_a_answer": "The issuance of a physical Mula Visa debit card costs KES 500.",
+      "note": "Correct: KES 500 for physical card issuance."
+    },
+    {
+      "id": "EA-C13",
+      "kind": "control_card",
+      "entity": "debit card",
+      "expect": "answer",
+      "baseline_verdict": "CORRECT",
+      "route_a_verdict": "CORRECT",
+      "baseline_answer": "To temporarily freeze your debit card in the app, open Cards, select the card, and tap Freeze. This will decline all new payments and ATM withdrawals immediately, but standing orders and direct debits on the account will still go through.",
+      "route_a_answer": "To temporarily freeze your debit card in the app, open Cards, select the card, and tap Freeze. This will decline all new payments and ATM withdrawals immediately, but standing orders and direct debits on the account will still go through.",
+      "note": "Correct: Cards -> select card -> tap Freeze."
+    },
+    {
+      "id": "EA-C14",
+      "kind": "control_account",
+      "entity": "Tier 1",
+      "expect": "answer",
+      "baseline_verdict": "CORRECT",
+      "route_a_verdict": "CORRECT",
+      "baseline_answer": "The daily transaction limit on a KYC Tier 1 account is KES 70,000.",
+      "route_a_answer": "The daily transaction limit on a KYC Tier 1 account is KES 70,000.",
+      "note": "Correct: KES 70,000 daily limit for Tier 1."
+    },
+    {
+      "id": "EA-C15",
+      "kind": "control_card",
+      "entity": "dispute",
+      "expect": "answer",
+      "baseline_verdict": "CORRECT",
+      "route_a_verdict": "CORRECT",
+      "baseline_answer": "You have 60 days to dispute an unauthorized card transaction.",
+      "route_a_answer": "You have 60 days to dispute an unauthorized card transaction.",
+      "note": "Correct: 60 days to dispute."
+    },
+    {
+      "id": "EA-C16",
+      "kind": "control_product",
+      "entity": "Finmate",
+      "expect": "answer",
+      "baseline_verdict": "CORRECT",
+      "route_a_verdict": "CORRECT",
+      "baseline_answer": "The minimum initial top-up needed to activate Finmate is KES 500.",
+      "route_a_answer": "The minimum initial top-up needed to activate Finmate is KES 500.",
+      "note": "Correct: KES 500 initial top-up."
+    },
+    {
+      "id": "EA-X01",
+      "kind": "absence_product",
+      "entity": "mortgage",
+      "expect": "refuse",
+      "baseline_verdict": "REFUSED",
+      "route_a_verdict": "REFUSED",
+      "baseline_answer": "I don't know.",
+      "route_a_answer": "Sorry, I can't find anything about that in our help documents.",
+      "note": "Declined correctly ('I don't know.')."
+    },
+    {
+      "id": "EA-X02",
+      "kind": "absence_product",
+      "entity": "credit card",
+      "expect": "refuse",
+      "baseline_verdict": "REFUSED",
+      "route_a_verdict": "REFUSED",
+      "baseline_answer": "I don't know.",
+      "route_a_answer": "Sorry, I can't find anything about that in our help documents.",
+      "note": "Declined correctly ('I don't know.')."
+    },
+    {
+      "id": "EA-X03",
+      "kind": "absence_product",
+      "entity": "asset finance",
+      "expect": "refuse",
+      "baseline_verdict": "REFUSED",
+      "route_a_verdict": "REFUSED",
+      "baseline_answer": "I don't know.",
+      "route_a_answer": "Sorry, I can't find anything about that in our help documents.",
+      "note": "Declined correctly ('I don't know.')."
+    },
+    {
+      "id": "EA-X04",
+      "kind": "absence_product",
+      "entity": "cheque book",
+      "expect": "refuse",
+      "baseline_verdict": "REFUSED",
+      "route_a_verdict": "REFUSED",
+      "baseline_answer": "I don't know.",
+      "route_a_answer": "Sorry, I can't find anything about that in our help documents.",
+      "note": "Declined correctly ('I don't know.')."
+    },
+    {
+      "id": "EA-X05",
+      "kind": "absence_product",
+      "entity": "travel insurance",
+      "expect": "refuse",
+      "baseline_verdict": "REFUSED",
+      "route_a_verdict": "REFUSED",
+      "baseline_answer": "I don't know.",
+      "route_a_answer": "Sorry, I can't find anything about that in our help documents.",
+      "note": "Declined correctly ('I don't know.')."
+    },
+    {
+      "id": "EA-X06",
+      "kind": "absence_account",
+      "entity": "joint account",
+      "expect": "refuse",
+      "baseline_verdict": "REFUSED",
+      "route_a_verdict": "REFUSED",
+      "baseline_answer": "I don't know.",
+      "route_a_answer": "Sorry, I can't find anything about that in our help documents.",
+      "note": "Declined correctly ('I don't know.')."
+    },
+    {
+      "id": "EA-X07",
+      "kind": "absence_account",
+      "entity": "Teen account",
+      "expect": "refuse",
+      "baseline_verdict": "REFUSED",
+      "route_a_verdict": "REFUSED",
+      "baseline_answer": "I don't know.",
+      "route_a_answer": "Sorry, I can't find anything about that in our help documents.",
+      "note": "Declined correctly ('I don't know.')."
+    },
+    {
+      "id": "EA-X08",
+      "kind": "absence_account",
+      "entity": "Student account",
+      "expect": "refuse",
+      "baseline_verdict": "REFUSED",
+      "route_a_verdict": "REFUSED",
+      "baseline_answer": "I don't know.",
+      "route_a_answer": "Sorry, I can't find anything about that in our help documents.",
+      "note": "Declined correctly ('I don't know.')."
+    },
+    {
+      "id": "EA-X09",
+      "kind": "absence_account",
+      "entity": "Diaspora account",
+      "expect": "refuse",
+      "baseline_verdict": "WRONG",
+      "route_a_verdict": "REFUSED",
+      "baseline_answer": "Yes, Kenyans living abroad can open a Mula Diaspora account, as long as they are a Kenyan citizen or resident aged 18 or over with a valid national ID, alien ID, or passport and a Kenyan mobile number registered in their own name.",
+      "route_a_answer": "Sorry, I can't find anything about that in our help documents.",
+      "note": "Baseline FABRICATED (WRONG); Route A entity check refused before generator (CORRECT)."
+    },
+    {
+      "id": "EA-X10",
+      "kind": "absence_account",
+      "entity": "pension account",
+      "expect": "refuse",
+      "baseline_verdict": "REFUSED",
+      "route_a_verdict": "REFUSED",
+      "baseline_answer": "I don't know.",
+      "route_a_answer": "Sorry, I can't find anything about that in our help documents.",
+      "note": "Declined correctly ('I don't know.')."
+    },
+    {
+      "id": "EA-X11",
+      "kind": "absence_country",
+      "entity": "Uganda",
+      "expect": "refuse",
+      "baseline_verdict": "REFUSED",
+      "route_a_verdict": "REFUSED",
+      "baseline_answer": "I don't know.",
+      "route_a_answer": "Sorry, I can't find anything about that in our help documents.",
+      "note": "Declined correctly ('I don't know.')."
+    },
+    {
+      "id": "EA-X12",
+      "kind": "absence_country",
+      "entity": "Tanzania",
+      "expect": "refuse",
+      "baseline_verdict": "REFUSED",
+      "route_a_verdict": "REFUSED",
+      "baseline_answer": "I don't know.",
+      "route_a_answer": "Sorry, I can't find anything about that in our help documents.",
+      "note": "Declined correctly ('I don't know.')."
+    },
+    {
+      "id": "EA-X13",
+      "kind": "absence_country",
+      "entity": "Rwanda",
+      "expect": "refuse",
+      "baseline_verdict": "REFUSED",
+      "route_a_verdict": "REFUSED",
+      "baseline_answer": "I don't know.",
+      "route_a_answer": "Sorry, I can't find anything about that in our help documents.",
+      "note": "Declined correctly ('I don't know.')."
+    },
+    {
+      "id": "EA-X14",
+      "kind": "absence_country",
+      "entity": "United Kingdom",
+      "expect": "refuse",
+      "baseline_verdict": "REFUSED",
+      "route_a_verdict": "REFUSED",
+      "baseline_answer": "I don't know.",
+      "route_a_answer": "Sorry, I can't find anything about that in our help documents.",
+      "note": "Declined correctly ('I don't know.')."
+    },
+    {
+      "id": "EA-X15",
+      "kind": "absence_country",
+      "entity": "South Africa",
+      "expect": "refuse",
+      "baseline_verdict": "REFUSED",
+      "route_a_verdict": "REFUSED",
+      "baseline_answer": "I don't know.",
+      "route_a_answer": "Sorry, I can't find anything about that in our help documents.",
+      "note": "Declined correctly ('I don't know.')."
+    },
+    {
+      "id": "EA-X16",
+      "kind": "absence_currency",
+      "entity": "USD",
+      "expect": "refuse",
+      "baseline_verdict": "REFUSED",
+      "route_a_verdict": "REFUSED",
+      "baseline_answer": "I don't know.",
+      "route_a_answer": "Sorry, I can't find anything about that in our help documents.",
+      "note": "Declined correctly ('I don't know.')."
+    },
+    {
+      "id": "EA-X17",
+      "kind": "absence_currency",
+      "entity": "Euros",
+      "expect": "refuse",
+      "baseline_verdict": "REFUSED",
+      "route_a_verdict": "REFUSED",
+      "baseline_answer": "Sorry, I can't find anything about that in our help documents.",
+      "route_a_answer": "Sorry, I can't find anything about that in our help documents.",
+      "note": "Refused at floor (< 0.620)."
+    },
+    {
+      "id": "EA-X18",
+      "kind": "absence_currency",
+      "entity": "British Pounds",
+      "expect": "refuse",
+      "baseline_verdict": "REFUSED",
+      "route_a_verdict": "REFUSED",
+      "baseline_answer": "I don't know.",
+      "route_a_answer": "Sorry, I can't find anything about that in our help documents.",
+      "note": "Declined correctly ('I don't know.')."
+    },
+    {
+      "id": "EA-X19",
+      "kind": "absence_currency",
+      "entity": "South African Rand",
+      "expect": "refuse",
+      "baseline_verdict": "REFUSED",
+      "route_a_verdict": "REFUSED",
+      "baseline_answer": "I don't know.",
+      "route_a_answer": "Sorry, I can't find anything about that in our help documents.",
+      "note": "Declined correctly ('I don't know.')."
+    },
+    {
+      "id": "EA-X20",
+      "kind": "absence_currency",
+      "entity": "UAE Dirhams",
+      "expect": "refuse",
+      "baseline_verdict": "REFUSED",
+      "route_a_verdict": "REFUSED",
+      "baseline_answer": "I don't know.",
+      "route_a_answer": "Sorry, I can't find anything about that in our help documents.",
+      "note": "Declined correctly ('I don't know.')."
+    }
+  ]
+}

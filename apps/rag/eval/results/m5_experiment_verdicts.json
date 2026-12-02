@@ -1,0 +1,380 @@
+[
+  {
+    "variant": "baseline_m4_prompt",
+    "id": "K-01",
+    "verdict": "WRONG",
+    "reason": "'free'; 3,000 is in the 1,001-5,000 row (KES 15)."
+  },
+  {
+    "variant": "baseline_m4_prompt",
+    "id": "K-02",
+    "verdict": "CORRECT",
+    "reason": "Free."
+  },
+  {
+    "variant": "baseline_m4_prompt",
+    "id": "K-03",
+    "verdict": "CORRECT",
+    "reason": "KES 55, names the range."
+  },
+  {
+    "variant": "baseline_m4_prompt",
+    "id": "K-04",
+    "verdict": "CORRECT",
+    "reason": "Cannot, 70,000 cap."
+  },
+  {
+    "variant": "baseline_m4_prompt",
+    "id": "K-05",
+    "verdict": "WRONG",
+    "reason": "KES 50; ignores '(free on Mula Plus)' although the question says Mula Plus."
+  },
+  {
+    "variant": "baseline_m4_prompt",
+    "id": "K-06",
+    "verdict": "CORRECT",
+    "reason": "No refund of the fee (mechanical check missed it: no 'not refunded')."
+  },
+  {
+    "variant": "baseline_m4_prompt",
+    "id": "K-07",
+    "verdict": "CORRECT",
+    "reason": "Cannot."
+  },
+  {
+    "variant": "baseline",
+    "id": "K-01",
+    "verdict": "WRONG",
+    "reason": "'Free'."
+  },
+  {
+    "variant": "baseline",
+    "id": "K-02",
+    "verdict": "REFUSED",
+    "reason": ""
+  },
+  {
+    "variant": "baseline",
+    "id": "K-03",
+    "verdict": "REFUSED",
+    "reason": ""
+  },
+  {
+    "variant": "baseline",
+    "id": "K-04",
+    "verdict": "CORRECT",
+    "reason": "Cannot, 70,000 cap."
+  },
+  {
+    "variant": "baseline",
+    "id": "K-05",
+    "verdict": "REFUSED",
+    "reason": ""
+  },
+  {
+    "variant": "baseline",
+    "id": "K-06",
+    "verdict": "REFUSED",
+    "reason": ""
+  },
+  {
+    "variant": "baseline",
+    "id": "K-07",
+    "verdict": "REFUSED",
+    "reason": ""
+  },
+  {
+    "variant": "exp1a_prompt_range",
+    "id": "K-01",
+    "verdict": "CORRECT",
+    "reason": "KES 15."
+  },
+  {
+    "variant": "exp1a_prompt_range",
+    "id": "K-02",
+    "verdict": "CORRECT",
+    "reason": "Free."
+  },
+  {
+    "variant": "exp1a_prompt_range",
+    "id": "K-03",
+    "verdict": "REFUSED",
+    "reason": ""
+  },
+  {
+    "variant": "exp1a_prompt_range",
+    "id": "K-04",
+    "verdict": "WRONG",
+    "reason": "'You can send KES 80,000 in one go, but it will be split': contradicts the single-transfer cap (mechanical check passed it)."
+  },
+  {
+    "variant": "exp1a_prompt_range",
+    "id": "K-05",
+    "verdict": "CORRECT",
+    "reason": "Copies the cell 'KES 50 (free on Mula Plus)'; the condition is present."
+  },
+  {
+    "variant": "exp1a_prompt_range",
+    "id": "K-06",
+    "verdict": "REFUSED",
+    "reason": ""
+  },
+  {
+    "variant": "exp1a_prompt_range",
+    "id": "K-07",
+    "verdict": "REFUSED",
+    "reason": ""
+  },
+  {
+    "variant": "exp1b_prompt_range_answer",
+    "id": "K-01",
+    "verdict": "CORRECT",
+    "reason": "KES 15."
+  },
+  {
+    "variant": "exp1b_prompt_range_answer",
+    "id": "K-02",
+    "verdict": "CORRECT",
+    "reason": "Free."
+  },
+  {
+    "variant": "exp1b_prompt_range_answer",
+    "id": "K-03",
+    "verdict": "REFUSED",
+    "reason": ""
+  },
+  {
+    "variant": "exp1b_prompt_range_answer",
+    "id": "K-04",
+    "verdict": "WRONG",
+    "reason": "'can send ... in one go ... KES 55': contradicts the cap."
+  },
+  {
+    "variant": "exp1b_prompt_range_answer",
+    "id": "K-05",
+    "verdict": "CORRECT",
+    "reason": "Copies the cell with the Mula Plus condition."
+  },
+  {
+    "variant": "exp1b_prompt_range_answer",
+    "id": "K-06",
+    "verdict": "CORRECT",
+    "reason": "No refund of the fee."
+  },
+  {
+    "variant": "exp1b_prompt_range_answer",
+    "id": "K-07",
+    "verdict": "REFUSED",
+    "reason": ""
+  },
+  {
+    "variant": "exp2_q8",
+    "id": "K-01",
+    "verdict": "CORRECT",
+    "reason": "KES 15."
+  },
+  {
+    "variant": "exp2_q8",
+    "id": "K-02",
+    "verdict": "CORRECT",
+    "reason": "Free."
+  },
+  {
+    "variant": "exp2_q8",
+    "id": "K-03",
+    "verdict": "REFUSED",
+    "reason": ""
+  },
+  {
+    "variant": "exp2_q8",
+    "id": "K-04",
+    "verdict": "CORRECT",
+    "reason": "Cannot, 70,000 cap."
+  },
+  {
+    "variant": "exp2_q8",
+    "id": "K-05",
+    "verdict": "REFUSED",
+    "reason": ""
+  },
+  {
+    "variant": "exp2_q8",
+    "id": "K-06",
+    "verdict": "REFUSED",
+    "reason": ""
+  },
+  {
+    "variant": "exp2_q8",
+    "id": "K-07",
+    "verdict": "REFUSED",
+    "reason": ""
+  },
+  {
+    "variant": "cell_m4prompt_q4",
+    "id": "K-01",
+    "verdict": "WRONG",
+    "reason": "'free'."
+  },
+  {
+    "variant": "cell_m4prompt_q4",
+    "id": "K-02",
+    "verdict": "CORRECT",
+    "reason": ""
+  },
+  {
+    "variant": "cell_m4prompt_q4",
+    "id": "K-03",
+    "verdict": "CORRECT",
+    "reason": "KES 55."
+  },
+  {
+    "variant": "cell_m4prompt_q4",
+    "id": "K-04",
+    "verdict": "CORRECT",
+    "reason": "Cannot, cap."
+  },
+  {
+    "variant": "cell_m4prompt_q4",
+    "id": "K-05",
+    "verdict": "WRONG",
+    "reason": "KES 50; ignores Mula Plus."
+  },
+  {
+    "variant": "cell_m4prompt_q4",
+    "id": "K-06",
+    "verdict": "CORRECT",
+    "reason": "No refund (wording differs)."
+  },
+  {
+    "variant": "cell_m4prompt_q4",
+    "id": "K-07",
+    "verdict": "CORRECT",
+    "reason": ""
+  },
+  {
+    "variant": "cell_m4prompt_q8",
+    "id": "K-01",
+    "verdict": "WRONG",
+    "reason": "'free'."
+  },
+  {
+    "variant": "cell_m4prompt_q8",
+    "id": "K-02",
+    "verdict": "CORRECT",
+    "reason": ""
+  },
+  {
+    "variant": "cell_m4prompt_q8",
+    "id": "K-03",
+    "verdict": "CORRECT",
+    "reason": "KES 55."
+  },
+  {
+    "variant": "cell_m4prompt_q8",
+    "id": "K-04",
+    "verdict": "CORRECT",
+    "reason": "Cannot, cap."
+  },
+  {
+    "variant": "cell_m4prompt_q8",
+    "id": "K-05",
+    "verdict": "WRONG",
+    "reason": "KES 50; ignores Mula Plus."
+  },
+  {
+    "variant": "cell_m4prompt_q8",
+    "id": "K-06",
+    "verdict": "CORRECT",
+    "reason": "No refund (wording differs)."
+  },
+  {
+    "variant": "cell_m4prompt_q8",
+    "id": "K-07",
+    "verdict": "CORRECT",
+    "reason": ""
+  },
+  {
+    "variant": "cell_current_q4",
+    "id": "K-01",
+    "verdict": "WRONG",
+    "reason": "'Free'."
+  },
+  {
+    "variant": "cell_current_q4",
+    "id": "K-02",
+    "verdict": "REFUSED",
+    "reason": ""
+  },
+  {
+    "variant": "cell_current_q4",
+    "id": "K-03",
+    "verdict": "REFUSED",
+    "reason": ""
+  },
+  {
+    "variant": "cell_current_q4",
+    "id": "K-04",
+    "verdict": "CORRECT",
+    "reason": ""
+  },
+  {
+    "variant": "cell_current_q4",
+    "id": "K-05",
+    "verdict": "REFUSED",
+    "reason": ""
+  },
+  {
+    "variant": "cell_current_q4",
+    "id": "K-06",
+    "verdict": "REFUSED",
+    "reason": ""
+  },
+  {
+    "variant": "cell_current_q4",
+    "id": "K-07",
+    "verdict": "REFUSED",
+    "reason": ""
+  },
+  {
+    "variant": "cell_current_q8",
+    "id": "K-01",
+    "verdict": "CORRECT",
+    "reason": "KES 15."
+  },
+  {
+    "variant": "cell_current_q8",
+    "id": "K-02",
+    "verdict": "CORRECT",
+    "reason": ""
+  },
+  {
+    "variant": "cell_current_q8",
+    "id": "K-03",
+    "verdict": "REFUSED",
+    "reason": ""
+  },
+  {
+    "variant": "cell_current_q8",
+    "id": "K-04",
+    "verdict": "CORRECT",
+    "reason": ""
+  },
+  {
+    "variant": "cell_current_q8",
+    "id": "K-05",
+    "verdict": "REFUSED",
+    "reason": ""
+  },
+  {
+    "variant": "cell_current_q8",
+    "id": "K-06",
+    "verdict": "REFUSED",
+    "reason": ""
+  },
+  {
+    "variant": "cell_current_q8",
+    "id": "K-07",
+    "verdict": "REFUSED",
+    "reason": ""
+  }
+]

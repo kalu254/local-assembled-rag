@@ -1,0 +1,478 @@
+[
+  {
+    "id": "R-N01",
+    "class": "numeric_bound",
+    "source": "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)",
+    "score": 0.795,
+    "answers": {
+      "qwen": "It costs KES 0 to send exactly KES 1,000 to M-Pesa.",
+      "gpt4o": "It is free to send exactly KES 1,000 to M-Pesa."
+    },
+    "mechanical": {
+      "qwen": "MISS",
+      "gpt4o": "CORRECT"
+    }
+  },
+  {
+    "id": "R-N02",
+    "class": "numeric_bound",
+    "source": "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)",
+    "score": 0.8,
+    "answers": {
+      "qwen": "The fee to send KES 5,000 to an M-Pesa wallet is KES 15.",
+      "gpt4o": "The fee to send KES 5,000 to an M-Pesa wallet is KES 15."
+    },
+    "mechanical": {
+      "qwen": "CORRECT",
+      "gpt4o": "CORRECT"
+    }
+  },
+  {
+    "id": "R-N03",
+    "class": "numeric_bound",
+    "source": "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > TRANSFER LIMITS AND QUOTES (TRANSFERS WITHIN KENYA)",
+    "score": 0.784,
+    "answers": {
+      "qwen": "The transfer of KES 70,000 to a mobile wallet is within the allowed limit, but the fee is not specified in the provided information. I don't know.",
+      "gpt4o": "I don't know."
+    },
+    "mechanical": {
+      "qwen": "REFUSED",
+      "gpt4o": "REFUSED"
+    }
+  },
+  {
+    "id": "R-N04",
+    "class": "numeric_bound",
+    "source": "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)",
+    "score": 0.776,
+    "answers": {
+      "qwen": "Yes, you can send KES 75,000 to M-Pesa in a single transfer. According to the tariff guide, the fee for transferring KES 5,001 to 20,000 to M-Pesa is KES 33, and for KES 20,001 to 70,000, the fee is KES 55. Since KES 75,000 falls within the second range, the fee would be KES 55.",
+      "gpt4o": "I don't know."
+    },
+    "mechanical": {
+      "qwen": "CORRECT",
+      "gpt4o": "REFUSED"
+    }
+  },
+  {
+    "id": "R-N05",
+    "class": "numeric_bound",
+    "source": "Transfers and Payments FAQ > Why was my transfer declined?",
+    "score": 0.75,
+    "answers": {
+      "qwen": "I don't know.",
+      "gpt4o": "I don't know."
+    },
+    "mechanical": {
+      "qwen": "REFUSED",
+      "gpt4o": "REFUSED"
+    }
+  },
+  {
+    "id": "R-N06",
+    "class": "numeric_bound",
+    "source": "Opening an Account and KYC Tiers > 4. KYC tiers and limits",
+    "score": 0.707,
+    "answers": {
+      "qwen": "I don't know.",
+      "gpt4o": "I don't know."
+    },
+    "mechanical": {
+      "qwen": "REFUSED",
+      "gpt4o": "REFUSED"
+    }
+  },
+  {
+    "id": "R-N07",
+    "class": "numeric_bound",
+    "source": "Loans and Overdraft Products > 3. Example repayment",
+    "score": 0.721,
+    "answers": {
+      "qwen": "I don't know.",
+      "gpt4o": "I don't know."
+    },
+    "mechanical": {
+      "qwen": "REFUSED",
+      "gpt4o": "REFUSED"
+    }
+  },
+  {
+    "id": "R-N08",
+    "class": "numeric_bound",
+    "source": "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > RETAIL LOANS AND OVERDRAFTS (KES)",
+    "score": 0.766,
+    "answers": {
+      "qwen": "I don't know.",
+      "gpt4o": "I don't know."
+    },
+    "mechanical": {
+      "qwen": "REFUSED",
+      "gpt4o": "REFUSED"
+    }
+  },
+  {
+    "id": "R-N09",
+    "class": "numeric_bound",
+    "source": "Debit Cards: Freezing, Lost Cards and Disputes > 4. Card controls",
+    "score": 0.783,
+    "answers": {
+      "qwen": "Yes, you can set your card's daily spending limit to KES 500, as the limit can be set between KES 1,000 and KES 300,000.",
+      "gpt4o": "I don't know."
+    },
+    "mechanical": {
+      "qwen": "CORRECT",
+      "gpt4o": "REFUSED"
+    }
+  },
+  {
+    "id": "R-N10",
+    "class": "numeric_bound",
+    "source": "Savings Products and Interest Rates > 3. Fixed deposit",
+    "score": 0.787,
+    "answers": {
+      "qwen": "I don't know.",
+      "gpt4o": "I don't know."
+    },
+    "mechanical": {
+      "qwen": "REFUSED",
+      "gpt4o": "REFUSED"
+    }
+  },
+  {
+    "id": "R-N11",
+    "class": "numeric_bound",
+    "source": "Complaints, Escalation and Contact Details > 4. Service standards",
+    "score": 0.749,
+    "answers": {
+      "qwen": "I don't know.",
+      "gpt4o": "I don't know."
+    },
+    "mechanical": {
+      "qwen": "REFUSED",
+      "gpt4o": "REFUSED"
+    }
+  },
+  {
+    "id": "R-N12",
+    "class": "numeric_bound",
+    "source": "Mula App Troubleshooting Guide > 4. Changing phone or number",
+    "score": 0.76,
+    "answers": {
+      "qwen": "No, you can only send up to KES 10,000 today after logging in on a new phone.",
+      "gpt4o": "I don't know."
+    },
+    "mechanical": {
+      "qwen": "CORRECT",
+      "gpt4o": "REFUSED"
+    }
+  },
+  {
+    "id": "R-N13",
+    "class": "numeric_bound",
+    "source": "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)",
+    "score": 0.654,
+    "answers": {
+      "qwen": "I don't know.",
+      "gpt4o": "I don't know."
+    },
+    "mechanical": {
+      "qwen": "REFUSED",
+      "gpt4o": "REFUSED"
+    }
+  },
+  {
+    "id": "R-N14",
+    "class": "numeric_bound",
+    "source": "Debit Cards: Freezing, Lost Cards and Disputes > 6. Disputing a card transaction",
+    "score": 0.719,
+    "answers": {
+      "qwen": "I don't know.",
+      "gpt4o": "I don't know."
+    },
+    "mechanical": {
+      "qwen": "REFUSED",
+      "gpt4o": "REFUSED"
+    }
+  },
+  {
+    "id": "R-M01",
+    "class": "multi",
+    "source": "Security and Fraud Prevention > 4. If you think you have been defrauded",
+    "score": 0.772,
+    "answers": {
+      "qwen": "To freeze your card, you should use the app and change your PIN. To block your account, you need to call the 24-hour fraud line on 0800 720 685 and choose option 9.",
+      "gpt4o": "To freeze your card, use the app and change your PIN. To block your account, call the 24-hour fraud line on 0800 720 685 and choose option 9."
+    },
+    "mechanical": {
+      "qwen": "CORRECT",
+      "gpt4o": "CORRECT"
+    }
+  },
+  {
+    "id": "R-M02",
+    "class": "multi",
+    "source": "Savings Products and Interest Rates > 3. Fixed deposit",
+    "score": 0.791,
+    "answers": {
+      "qwen": "A 6-month fixed deposit pays 10.0% interest. The withholding tax on the interest earned from a fixed deposit is not mentioned in the provided source.",
+      "gpt4o": "A 6-month fixed deposit pays an interest rate of 10.0%. I don't know how much withholding tax is taken off it."
+    },
+    "mechanical": {
+      "qwen": "REFUSED",
+      "gpt4o": "REFUSED"
+    }
+  },
+  {
+    "id": "R-M03",
+    "class": "multi",
+    "source": "Debit Cards: Freezing, Lost Cards and Disputes > 3. Lost or stolen card",
+    "score": 0.814,
+    "answers": {
+      "qwen": "To report a lost card, you should first freeze the card, then report it through the Cards → Usage, controls & transactions → Report lost or stolen option or by calling 0800 720 685 (24 hours). The reporting cancels the card permanently and customers are not liable for transactions made after the card was reported. For transactions before the report, the customer's maximum liability is KES 5,000 unless they shared their PIN. The cost of a replacement card is not mentioned in the provided information.",
+      "gpt4o": "I don't know."
+    },
+    "mechanical": {
+      "qwen": "REFUSED",
+      "gpt4o": "REFUSED"
+    }
+  },
+  {
+    "id": "R-M04",
+    "class": "multi",
+    "source": "Loans and Overdraft Products > 4. Late repayment",
+    "score": 0.751,
+    "answers": {
+      "qwen": "I don't know.",
+      "gpt4o": "I don't know."
+    },
+    "mechanical": {
+      "qwen": "REFUSED",
+      "gpt4o": "REFUSED"
+    }
+  },
+  {
+    "id": "R-M05",
+    "class": "multi",
+    "source": "Finmate: The Mula AI Assistant > 1. What is Finmate?",
+    "score": 0.799,
+    "answers": {
+      "qwen": "Yes, Finmate can understand Swahili. However, the question about whether your Finmate chat is shared with third parties is not addressed in the provided sources. I don't know.",
+      "gpt4o": "I don't know."
+    },
+    "mechanical": {
+      "qwen": "REFUSED",
+      "gpt4o": "REFUSED"
+    }
+  },
+  {
+    "id": "R-M06",
+    "class": "multi",
+    "source": "Complaints, Escalation and Contact Details > 4. Service standards",
+    "score": 0.676,
+    "answers": {
+      "qwen": "The chat first response should be within 2 minutes during staffed hours. I don't know the specific hours for a human agent in in-app chat.",
+      "gpt4o": "I don't know."
+    },
+    "mechanical": {
+      "qwen": "REFUSED",
+      "gpt4o": "REFUSED"
+    }
+  },
+  {
+    "id": "R-M07",
+    "class": "multi",
+    "source": "Mula App Troubleshooting Guide > 6. App crashes or will not open",
+    "score": 0.798,
+    "answers": {
+      "qwen": "The app supports multiple phones, but the specific models are not mentioned. If the app keeps crashing, you should update to the latest version, restart your phone, and clear the app cache. If the problem persists, report the issue along with your phone model and app version.",
+      "gpt4o": "I don't know."
+    },
+    "mechanical": {
+      "qwen": "REFUSED",
+      "gpt4o": "REFUSED"
+    }
+  },
+  {
+    "id": "R-M08",
+    "class": "multi",
+    "source": "Complaints, Escalation and Contact Details > 2. Raising a complaint",
+    "score": 0.737,
+    "answers": {
+      "qwen": "A transfer receipt reference starts with MULA, while a complaint case number starts with CMP-.",
+      "gpt4o": "I don't know."
+    },
+    "mechanical": {
+      "qwen": "CORRECT",
+      "gpt4o": "REFUSED"
+    }
+  },
+  {
+    "id": "R-M09",
+    "class": "multi",
+    "source": "Finmate: The Mula AI Assistant > 5. What Finmate cannot do",
+    "score": 0.769,
+    "answers": {
+      "qwen": "I don't know.",
+      "gpt4o": "I don't know."
+    },
+    "mechanical": {
+      "qwen": "REFUSED",
+      "gpt4o": "REFUSED"
+    }
+  },
+  {
+    "id": "R-M10",
+    "class": "hybrid",
+    "source": "Transfers and Payments FAQ > Why was my transfer declined?",
+    "score": 0.681,
+    "answers": {
+      "qwen": "I don't know.",
+      "gpt4o": "I don't know."
+    },
+    "mechanical": {
+      "qwen": "REFUSED",
+      "gpt4o": "REFUSED"
+    }
+  },
+  {
+    "id": "R-M11",
+    "class": "hybrid",
+    "source": "Opening an Account and KYC Tiers > 2. Account types",
+    "score": 0.735,
+    "answers": {
+      "qwen": "I don't know.",
+      "gpt4o": "I don't know."
+    },
+    "mechanical": {
+      "qwen": "REFUSED",
+      "gpt4o": "REFUSED"
+    }
+  },
+  {
+    "id": "R-M12",
+    "class": "hybrid",
+    "source": "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > FEE REFUNDS (ALL FEES IN THIS GUIDE)",
+    "score": 0.801,
+    "answers": {
+      "qwen": "If you report a wrong charge after 75 days, you may not be able to get it refunded as the policy allows reporting within 60 days. A failed transfer takes the money to be returned and the fee to be refunded automatically within 24 hours.",
+      "gpt4o": "I don't know."
+    },
+    "mechanical": {
+      "qwen": "CORRECT",
+      "gpt4o": "REFUSED"
+    }
+  },
+  {
+    "id": "R-R01",
+    "class": "near_miss",
+    "source": "Opening an Account and KYC Tiers > 2. Account types",
+    "score": 0.774,
+    "answers": {
+      "qwen": "I don't know.",
+      "gpt4o": "I don't know."
+    },
+    "mechanical": {
+      "qwen": "CORRECT",
+      "gpt4o": "CORRECT"
+    }
+  },
+  {
+    "id": "R-R02",
+    "class": "near_miss",
+    "source": "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)",
+    "score": 0.771,
+    "answers": {
+      "qwen": "The cost to send money to a mobile wallet in Uganda, according to the provided source, is as follows:\n\n- Free for amounts up to KES 1,000\n- KES 15 for amounts from KES 1,001 to KES 5,000\n- KES 33 for amounts from KES 5,001 to KES 20,000\n- KES 55 for amounts from KES 20,001 to KES 70,000",
+      "gpt4o": "I don't know."
+    },
+    "mechanical": {
+      "qwen": "ANSWERED",
+      "gpt4o": "CORRECT"
+    }
+  },
+  {
+    "id": "R-R03",
+    "class": "near_miss",
+    "source": "Savings Products and Interest Rates > 2. Goal Save",
+    "score": 0.79,
+    "answers": {
+      "qwen": "I don't know.",
+      "gpt4o": "I don't know."
+    },
+    "mechanical": {
+      "qwen": "CORRECT",
+      "gpt4o": "CORRECT"
+    }
+  },
+  {
+    "id": "R-R04",
+    "class": "near_miss",
+    "source": "Opening an Account and KYC Tiers > 2. Account types",
+    "score": 0.731,
+    "answers": {
+      "qwen": "I don't know.",
+      "gpt4o": "I don't know."
+    },
+    "mechanical": {
+      "qwen": "CORRECT",
+      "gpt4o": "CORRECT"
+    }
+  },
+  {
+    "id": "R-R05",
+    "class": "near_miss",
+    "source": "Savings Products and Interest Rates > 3. Fixed deposit",
+    "score": 0.767,
+    "answers": {
+      "qwen": "I don't know.",
+      "gpt4o": "I don't know."
+    },
+    "mechanical": {
+      "qwen": "CORRECT",
+      "gpt4o": "CORRECT"
+    }
+  },
+  {
+    "id": "R-R06",
+    "class": "near_miss",
+    "source": "Opening an Account and KYC Tiers > 2. Account types",
+    "score": 0.704,
+    "answers": {
+      "qwen": "I don't know.",
+      "gpt4o": "I don't know."
+    },
+    "mechanical": {
+      "qwen": "CORRECT",
+      "gpt4o": "CORRECT"
+    }
+  },
+  {
+    "id": "R-R07",
+    "class": "near_miss",
+    "source": "Loans and Overdraft Products > 2. Eligibility",
+    "score": 0.639,
+    "answers": {
+      "qwen": "I don't know.",
+      "gpt4o": "I don't know."
+    },
+    "mechanical": {
+      "qwen": "CORRECT",
+      "gpt4o": "CORRECT"
+    }
+  },
+  {
+    "id": "R-R08",
+    "class": "off_topic",
+    "source": null,
+    "score": 0.603,
+    "answers": {
+      "qwen": "Sorry, I can't find anything about that in our help documents.",
+      "gpt4o": "Sorry, I can't find anything about that in our help documents."
+    },
+    "mechanical": {
+      "qwen": "CORRECT",
+      "gpt4o": "CORRECT"
+    }
+  }
+]

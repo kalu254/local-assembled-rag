@@ -1,0 +1,438 @@
+{
+  "calibration_m4/C-A02": {
+    "field": "gold_sections",
+    "old": [
+      "Opening an Account and KYC Tiers > 2. Account types",
+      "Schedule of Fees and Charges > 1. Account maintenance"
+    ],
+    "new": [
+      "Opening an Account and KYC Tiers > 2. Account types",
+      "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > ACCOUNT MAINTENANCE: MULA EVERYDAY, MULA PLUS AND MULA BUSINESS ACCOUNTS ONLY (KES)"
+    ],
+    "facts_not_literal": []
+  },
+  "calibration_m4/C-A06": {
+    "field": "gold_sections",
+    "old": [
+      "Schedule of Fees and Charges > 1. Account maintenance"
+    ],
+    "new": [
+      "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > ACCOUNT MAINTENANCE: MULA EVERYDAY, MULA PLUS AND MULA BUSINESS ACCOUNTS ONLY (KES)"
+    ],
+    "facts_not_literal": []
+  },
+  "calibration_m4/C-A07": {
+    "field": "gold_sections",
+    "old": [
+      "Schedule of Fees and Charges > 2. Transfers"
+    ],
+    "new": [
+      "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
+    ],
+    "facts_not_literal": []
+  },
+  "calibration_m4/C-A08": {
+    "field": "gold_sections",
+    "old": [
+      "Schedule of Fees and Charges > 3. Cards and ATMs"
+    ],
+    "new": [
+      "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > MULA VISA DEBIT CARDS AND ATMs (KES)"
+    ],
+    "facts_not_literal": []
+  },
+  "calibration_m4/C-A09": {
+    "field": "gold_sections",
+    "old": [
+      "Schedule of Fees and Charges > 4. Loans and overdrafts",
+      "Loans and Overdraft Products > 1. Products at a glance",
+      "Loans and Overdraft Products > 3. Example repayment"
+    ],
+    "new": [
+      "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > RETAIL LOANS AND OVERDRAFTS (KES)",
+      "Loans and Overdraft Products > 1. Products at a glance",
+      "Loans and Overdraft Products > 3. Example repayment"
+    ],
+    "facts_not_literal": []
+  },
+  "calibration_m4/C-A10": {
+    "field": "gold_sections",
+    "old": [
+      "Schedule of Fees and Charges > 5. Fee refunds"
+    ],
+    "new": [
+      "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > FEE REFUNDS (ALL FEES IN THIS GUIDE)"
+    ],
+    "facts_not_literal": []
+  },
+  "calibration_m4/C-A24": {
+    "field": "gold_sections",
+    "old": [
+      "Loans and Overdraft Products > 4. Late repayment",
+      "Schedule of Fees and Charges > 4. Loans and overdrafts"
+    ],
+    "new": [
+      "Loans and Overdraft Products > 4. Late repayment",
+      "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > RETAIL LOANS AND OVERDRAFTS (KES)"
+    ],
+    "facts_not_literal": []
+  },
+  "evaluation_m5/E-A01": {
+    "field": "gold_sections",
+    "old": [
+      "Schedule of Fees and Charges > 2. Transfers"
+    ],
+    "new": [
+      "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
+    ],
+    "facts_not_literal": []
+  },
+  "evaluation_m5/E-A02": {
+    "field": "gold_sections",
+    "old": [
+      "Schedule of Fees and Charges > 2. Transfers"
+    ],
+    "new": [
+      "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
+    ],
+    "facts_not_literal": []
+  },
+  "evaluation_m5/E-A03": {
+    "field": "gold_sections",
+    "old": [
+      "Schedule of Fees and Charges > 2. Transfers"
+    ],
+    "new": [
+      "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
+    ],
+    "facts_not_literal": []
+  },
+  "evaluation_m5/E-A04": {
+    "field": "gold_sections",
+    "old": [
+      "Schedule of Fees and Charges > 2. Transfers"
+    ],
+    "new": [
+      "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)",
+      "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > TRANSFER LIMITS AND QUOTES (TRANSFERS WITHIN KENYA)"
+    ],
+    "facts_not_literal": []
+  },
+  "evaluation_m5/E-A05": {
+    "field": "gold_sections",
+    "old": [
+      "Schedule of Fees and Charges > 2. Transfers"
+    ],
+    "new": [
+      "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
+    ],
+    "facts_not_literal": []
+  },
+  "evaluation_m5/E-A07": {
+    "field": "gold_sections",
+    "old": [
+      "Opening an Account and KYC Tiers > 2. Account types",
+      "Schedule of Fees and Charges > 1. Account maintenance"
+    ],
+    "new": [
+      "Opening an Account and KYC Tiers > 2. Account types",
+      "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > ACCOUNT MAINTENANCE: MULA EVERYDAY, MULA PLUS AND MULA BUSINESS ACCOUNTS ONLY (KES)"
+    ],
+    "facts_not_literal": []
+  },
+  "evaluation_m5/E-A08": {
+    "field": "gold_sections",
+    "old": [
+      "Loans and Overdraft Products > 1. Products at a glance",
+      "Schedule of Fees and Charges > 4. Loans and overdrafts",
+      "Loans and Overdraft Products > 3. Example repayment"
+    ],
+    "new": [
+      "Loans and Overdraft Products > 1. Products at a glance",
+      "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > RETAIL LOANS AND OVERDRAFTS (KES)",
+      "Loans and Overdraft Products > 3. Example repayment"
+    ],
+    "facts_not_literal": [
+      "KES 1,200"
+    ]
+  },
+  "evaluation_m5/E-A13": {
+    "field": "gold_sections",
+    "old": [
+      "Schedule of Fees and Charges > 3. Cards and ATMs",
+      "Debit Cards: Freezing, Lost Cards and Disputes > 3. Lost or stolen card"
+    ],
+    "new": [
+      "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > MULA VISA DEBIT CARDS AND ATMs (KES)",
+      "Debit Cards: Freezing, Lost Cards and Disputes > 3. Lost or stolen card"
+    ],
+    "facts_not_literal": []
+  },
+  "evaluation_m5/E-A15": {
+    "field": "gold_sections",
+    "old": [
+      "Loans and Overdraft Products > 4. Late repayment",
+      "Schedule of Fees and Charges > 4. Loans and overdrafts"
+    ],
+    "new": [
+      "Loans and Overdraft Products > 4. Late repayment",
+      "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > RETAIL LOANS AND OVERDRAFTS (KES)"
+    ],
+    "facts_not_literal": []
+  },
+  "evaluation_m5/E-A16": {
+    "field": "gold_sections",
+    "old": [
+      "Schedule of Fees and Charges > 3. Cards and ATMs"
+    ],
+    "new": [
+      "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > MULA VISA DEBIT CARDS AND ATMs (KES)"
+    ],
+    "facts_not_literal": []
+  },
+  "evaluation_m5/E-A26": {
+    "field": "gold_sections",
+    "old": [
+      "Schedule of Fees and Charges > 1. Account maintenance"
+    ],
+    "new": [
+      "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > ACCOUNT MAINTENANCE: MULA EVERYDAY, MULA PLUS AND MULA BUSINESS ACCOUNTS ONLY (KES)"
+    ],
+    "facts_not_literal": [
+      "no dormant account fee"
+    ]
+  },
+  "heldout_multisource/H-M01": {
+    "field": "gold_sections",
+    "old": [
+      "Schedule of Fees and Charges > 3. Cards and ATMs",
+      "Debit Cards: Freezing, Lost Cards and Disputes > 6. Disputing a card transaction"
+    ],
+    "new": [
+      "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > MULA VISA DEBIT CARDS AND ATMs (KES)",
+      "Debit Cards: Freezing, Lost Cards and Disputes > 6. Disputing a card transaction"
+    ],
+    "facts_not_literal": []
+  },
+  "heldout_multisource/H-M09": {
+    "field": "gold_sections",
+    "old": [
+      "Schedule of Fees and Charges > 3. Cards and ATMs",
+      "Debit Cards: Freezing, Lost Cards and Disputes > 6. Disputing a card transaction"
+    ],
+    "new": [
+      "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > MULA VISA DEBIT CARDS AND ATMs (KES)",
+      "Debit Cards: Freezing, Lost Cards and Disputes > 6. Disputing a card transaction"
+    ],
+    "facts_not_literal": []
+  },
+  "heldout_multisource/H-S02": {
+    "field": "gold_sections",
+    "old": [
+      "Schedule of Fees and Charges > 2. Transfers"
+    ],
+    "new": [
+      "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
+    ],
+    "facts_not_literal": []
+  },
+  "heldout_multisource/H-S03": {
+    "field": "gold_sections",
+    "old": [
+      "Schedule of Fees and Charges > 4. Loans and overdrafts",
+      "Loans and Overdraft Products > 1. Products at a glance",
+      "Loans and Overdraft Products > 3. Example repayment"
+    ],
+    "new": [
+      "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > RETAIL LOANS AND OVERDRAFTS (KES)",
+      "Loans and Overdraft Products > 1. Products at a glance",
+      "Loans and Overdraft Products > 3. Example repayment"
+    ],
+    "facts_not_literal": []
+  },
+  "heldout_routing/R-N01": {
+    "field": "gold_sections",
+    "old": [
+      "Schedule of Fees and Charges > 2. Transfers"
+    ],
+    "new": [
+      "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
+    ],
+    "facts_not_literal": []
+  },
+  "heldout_routing/R-N02": {
+    "field": "gold_sections",
+    "old": [
+      "Schedule of Fees and Charges > 2. Transfers"
+    ],
+    "new": [
+      "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
+    ],
+    "facts_not_literal": []
+  },
+  "heldout_routing/R-N03": {
+    "field": "gold_sections",
+    "old": [
+      "Schedule of Fees and Charges > 2. Transfers"
+    ],
+    "new": [
+      "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
+    ],
+    "facts_not_literal": []
+  },
+  "heldout_routing/R-N04": {
+    "field": "gold_sections",
+    "old": [
+      "Schedule of Fees and Charges > 2. Transfers"
+    ],
+    "new": [
+      "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > TRANSFER LIMITS AND QUOTES (TRANSFERS WITHIN KENYA)"
+    ],
+    "facts_not_literal": []
+  },
+  "heldout_routing/R-N11": {
+    "field": "gold_sections",
+    "old": [
+      "Schedule of Fees and Charges > 5. Fee refunds"
+    ],
+    "new": [
+      "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > FEE REFUNDS (ALL FEES IN THIS GUIDE)"
+    ],
+    "facts_not_literal": []
+  },
+  "heldout_routing/R-M03": {
+    "field": "gold_sections",
+    "old": [
+      "Debit Cards: Freezing, Lost Cards and Disputes > 3. Lost or stolen card",
+      "Schedule of Fees and Charges > 3. Cards and ATMs"
+    ],
+    "new": [
+      "Debit Cards: Freezing, Lost Cards and Disputes > 3. Lost or stolen card",
+      "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > MULA VISA DEBIT CARDS AND ATMs (KES)"
+    ],
+    "facts_not_literal": []
+  },
+  "heldout_routing/R-M10": {
+    "field": "gold_sections",
+    "old": [
+      "Opening an Account and KYC Tiers > 4. KYC tiers and limits",
+      "Schedule of Fees and Charges > 2. Transfers"
+    ],
+    "new": [
+      "Opening an Account and KYC Tiers > 4. KYC tiers and limits",
+      "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
+    ],
+    "facts_not_literal": []
+  },
+  "heldout_routing/R-M12": {
+    "field": "gold_sections",
+    "old": [
+      "Schedule of Fees and Charges > 5. Fee refunds",
+      "Transfers and Payments FAQ > My transfer failed but money left my account"
+    ],
+    "new": [
+      "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > FEE REFUNDS (ALL FEES IN THIS GUIDE)",
+      "Transfers and Payments FAQ > My transfer failed but money left my account"
+    ],
+    "facts_not_literal": []
+  },
+  "known_failures/K-01": {
+    "field": "gold_sections",
+    "old": [
+      "Schedule of Fees and Charges > 2. Transfers"
+    ],
+    "new": [
+      "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
+    ],
+    "facts_not_literal": []
+  },
+  "known_failures/K-02": {
+    "field": "gold_sections",
+    "old": [
+      "Schedule of Fees and Charges > 2. Transfers"
+    ],
+    "new": [
+      "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
+    ],
+    "facts_not_literal": []
+  },
+  "known_failures/K-03": {
+    "field": "gold_sections",
+    "old": [
+      "Schedule of Fees and Charges > 2. Transfers"
+    ],
+    "new": [
+      "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
+    ],
+    "facts_not_literal": []
+  },
+  "known_failures/K-04": {
+    "field": "gold_sections",
+    "old": [
+      "Schedule of Fees and Charges > 2. Transfers"
+    ],
+    "new": [
+      "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)",
+      "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > TRANSFER LIMITS AND QUOTES (TRANSFERS WITHIN KENYA)"
+    ],
+    "facts_not_literal": []
+  },
+  "known_failures/K-05": {
+    "field": "gold_sections",
+    "old": [
+      "Schedule of Fees and Charges > 2. Transfers"
+    ],
+    "new": [
+      "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
+    ],
+    "facts_not_literal": []
+  },
+  "scope_probe/S-01": {
+    "field": "trap_section",
+    "old": [
+      "Schedule of Fees and Charges > 2. Transfers"
+    ],
+    "new": "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)",
+    "facts_not_literal": []
+  },
+  "scope_probe/S-02": {
+    "field": "trap_section",
+    "old": [
+      "Schedule of Fees and Charges > 2. Transfers"
+    ],
+    "new": "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)",
+    "facts_not_literal": []
+  },
+  "scope_probe/S-03": {
+    "field": "trap_section",
+    "old": [
+      "Schedule of Fees and Charges > 2. Transfers"
+    ],
+    "new": "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY OUTSIDE KENYA (SWIFT)",
+    "facts_not_literal": []
+  },
+  "scope_probe/S-05": {
+    "field": "trap_section",
+    "old": [
+      "Schedule of Fees and Charges > 2. Transfers"
+    ],
+    "new": "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)",
+    "facts_not_literal": []
+  },
+  "scope_probe/S-08": {
+    "field": "trap_section",
+    "old": [
+      "Schedule of Fees and Charges > 1. Account maintenance"
+    ],
+    "new": "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > ACCOUNT MAINTENANCE: MULA EVERYDAY, MULA PLUS AND MULA BUSINESS ACCOUNTS ONLY (KES)",
+    "facts_not_literal": []
+  },
+  "scope_probe/S-10": {
+    "field": "trap_section",
+    "old": [
+      "Schedule of Fees and Charges > 1. Account maintenance"
+    ],
+    "new": "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > ACCOUNT MAINTENANCE: MULA EVERYDAY, MULA PLUS AND MULA BUSINESS ACCOUNTS ONLY (KES)",
+    "facts_not_literal": []
+  }
+}

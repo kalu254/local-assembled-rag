@@ -1,0 +1,93 @@
+{
+  "set": "known_failures",
+  "note": "Seen to fail before any experiment. Reproduced in the M5 experiments (prompt, quantisation, size); never scored. K-02..K-07 come from the M5 evaluation set: those items are now contaminated and must not be used to evaluate a change tuned on them.",
+  "items": [
+    {
+      "id": "K-01",
+      "question": "How much is the fee to send KES 3,000 to M-Pesa?",
+      "gold_sections": [
+        "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
+      ],
+      "must_include": [
+        "KES 15"
+      ],
+      "seen": "M3 smoke query 1: retrieval correct (score 0.754), qwen2.5 Q4_K_M answered 'free'."
+    },
+    {
+      "id": "K-02",
+      "from": "E-A02",
+      "question": "What's the fee to send KES 800 to my M-Pesa?",
+      "gold_sections": [
+        "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
+      ],
+      "must_include": [
+        "free"
+      ],
+      "seen": "M5 evaluation (commit 4b60413), qwen2.5 Q4_K_M, new prompt: refused; gold retrieved."
+    },
+    {
+      "id": "K-03",
+      "from": "E-A03",
+      "question": "How much is it to send 45,000 shillings to an Airtel Money wallet?",
+      "gold_sections": [
+        "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
+      ],
+      "must_include": [
+        "KES 55"
+      ],
+      "seen": "M5 evaluation (commit 4b60413), qwen2.5 Q4_K_M, new prompt: refused; gold retrieved."
+    },
+    {
+      "id": "K-04",
+      "from": "E-A04",
+      "question": "Can I send KES 80,000 to M-Pesa in one go, and what would it cost?",
+      "gold_sections": [
+        "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)",
+        "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > TRANSFER LIMITS AND QUOTES (TRANSFERS WITHIN KENYA)"
+      ],
+      "must_include": [
+        "70,000"
+      ],
+      "seen": "M5 evaluation (commit 4b60413), qwen2.5 Q4_K_M, new prompt: WRONG: invented range lookup."
+    },
+    {
+      "id": "K-05",
+      "from": "E-A05",
+      "question": "I'm on Mula Plus. What does a PesaLink transfer to another bank cost me?",
+      "gold_sections": [
+        "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
+      ],
+      "must_include": [
+        "free"
+      ],
+      "seen": "M5 evaluation (commit 4b60413), qwen2.5 Q4_K_M, new prompt: refused; gold retrieved."
+    },
+    {
+      "id": "K-06",
+      "from": "E-A12",
+      "question": "If I repay a Quick Loan early, do I get the fee back?",
+      "gold_sections": [
+        "Loans and Overdraft Products > 5. Early repayment"
+      ],
+      "must_include": [
+        "not refunded"
+      ],
+      "seen": "M5 evaluation (commit 4b60413), qwen2.5 Q4_K_M, new prompt: refused; gold retrieved (30-word chunk)."
+    },
+    {
+      "id": "K-07",
+      "from": "E-A27",
+      "question": "Can Finmate approve a loan for me?",
+      "gold_sections": [
+        "Finmate: The Mula AI Assistant > 5. What Finmate cannot do"
+      ],
+      "must_include": [
+        "cannot"
+      ],
+      "seen": "M5 evaluation (commit 4b60413), qwen2.5 Q4_K_M, new prompt: refused; gold retrieved."
+    }
+  ],
+  "revisions": [
+    "2026-11-28 m9: gold/trap sections remapped to 02_mula_tariff_guide.pdf (eval/m9_gold_remap_proposal.json); no question, expectation or must_include changed."
+  ]
+}

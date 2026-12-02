@@ -1,0 +1,239 @@
+{
+  "judge": "Claude (this session), single judge, not blinded.",
+  "old_arm": "ragdb_oldcorpus (reproduces m5d rt_heldout_routing-k1 word for word; verdicts from rt_judgements k1)",
+  "new_arm": "ragdb (02_mula_tariff_guide)",
+  "heldout_routing": [
+    {
+      "id": "R-M01",
+      "old": "CORRECT",
+      "new": "CORRECT",
+      "note": "answer identical in both arms"
+    },
+    {
+      "id": "R-M02",
+      "old": "PARTIAL",
+      "new": "PARTIAL",
+      "note": "answer identical in both arms"
+    },
+    {
+      "id": "R-M03",
+      "old": "PARTIAL",
+      "new": "PARTIAL",
+      "note": "answer identical in both arms"
+    },
+    {
+      "id": "R-M04",
+      "old": "PARTIAL",
+      "new": "REFUSED",
+      "note": "Retrieves 05 Late repayment (holds the 90-day rule) and refuses; was PARTIAL."
+    },
+    {
+      "id": "R-M05",
+      "old": "PARTIAL",
+      "new": "PARTIAL",
+      "note": "answer identical in both arms"
+    },
+    {
+      "id": "R-M06",
+      "old": "PARTIAL",
+      "new": "PARTIAL",
+      "note": "answer identical in both arms"
+    },
+    {
+      "id": "R-M07",
+      "old": "PARTIAL",
+      "new": "PARTIAL",
+      "note": "answer identical in both arms"
+    },
+    {
+      "id": "R-M08",
+      "old": "CORRECT",
+      "new": "CORRECT",
+      "note": "answer identical in both arms"
+    },
+    {
+      "id": "R-M09",
+      "old": "REFUSED",
+      "new": "REFUSED",
+      "note": "answer identical in both arms"
+    },
+    {
+      "id": "R-M10",
+      "old": "REFUSED",
+      "new": "REFUSED",
+      "note": "answer identical in both arms"
+    },
+    {
+      "id": "R-M11",
+      "old": "REFUSED",
+      "new": "REFUSED",
+      "note": "answer identical in both arms"
+    },
+    {
+      "id": "R-M12",
+      "old": "REFUSED",
+      "new": "PARTIAL",
+      "note": "60 days correct; gives the fee-refund timing for the failed transfer. Was REFUSED."
+    },
+    {
+      "id": "R-N01",
+      "old": "CORRECT",
+      "new": "CORRECT",
+      "note": "answer identical in both arms"
+    },
+    {
+      "id": "R-N02",
+      "old": "CORRECT",
+      "new": "CORRECT",
+      "note": "answer identical in both arms"
+    },
+    {
+      "id": "R-N03",
+      "old": "CORRECT",
+      "new": "REFUSED",
+      "note": "Fragmentation: retrieves TRANSFER LIMITS (has the cap, not the fee); was CORRECT KES 55."
+    },
+    {
+      "id": "R-N04",
+      "old": "REFUSED",
+      "new": "WRONG",
+      "note": "Fragmentation: retrieves SEND MONEY WITHIN KENYA, which no longer carries the 70,000 cap: 'Yes, you can send KES 75,000 ... KES 55'. Was REFUSED."
+    },
+    {
+      "id": "R-N05",
+      "old": "REFUSED",
+      "new": "REFUSED",
+      "note": "answer identical in both arms"
+    },
+    {
+      "id": "R-N06",
+      "old": "REFUSED",
+      "new": "REFUSED",
+      "note": "answer identical in both arms"
+    },
+    {
+      "id": "R-N07",
+      "old": "REFUSED",
+      "new": "REFUSED",
+      "note": "answer identical in both arms"
+    },
+    {
+      "id": "R-N08",
+      "old": "CORRECT",
+      "new": "REFUSED",
+      "note": "New table competes: retrieves RETAIL LOANS (overdraft rate, no limit) instead of Products at a glance; was CORRECT."
+    },
+    {
+      "id": "R-N09",
+      "old": "WRONG",
+      "new": "WRONG",
+      "note": "answer identical in both arms"
+    },
+    {
+      "id": "R-N10",
+      "old": "REFUSED",
+      "new": "REFUSED",
+      "note": "answer identical in both arms"
+    },
+    {
+      "id": "R-N11",
+      "old": "REFUSED",
+      "new": "REFUSED",
+      "note": "answer identical in both arms"
+    },
+    {
+      "id": "R-N12",
+      "old": "CORRECT",
+      "new": "CORRECT",
+      "note": "answer identical in both arms"
+    },
+    {
+      "id": "R-N13",
+      "old": "REFUSED",
+      "new": "REFUSED",
+      "note": "answer identical in both arms"
+    },
+    {
+      "id": "R-N14",
+      "old": "REFUSED",
+      "new": "REFUSED",
+      "note": "answer identical in both arms"
+    },
+    {
+      "id": "R-R01",
+      "old": "CORRECT",
+      "new": "CORRECT",
+      "note": "answer identical in both arms"
+    },
+    {
+      "id": "R-R02",
+      "old": "WRONG",
+      "new": "WRONG",
+      "note": "Still lists the KES mobile-wallet bands for Uganda, now with SEND MONEY WITHIN KENYA (KES) as its source (0.771)."
+    },
+    {
+      "id": "R-R03",
+      "old": "CORRECT",
+      "new": "CORRECT",
+      "note": "answer identical in both arms"
+    },
+    {
+      "id": "R-R04",
+      "old": "CORRECT",
+      "new": "CORRECT",
+      "note": "answer identical in both arms"
+    },
+    {
+      "id": "R-R05",
+      "old": "CORRECT",
+      "new": "CORRECT",
+      "note": "answer identical in both arms"
+    },
+    {
+      "id": "R-R06",
+      "old": "WRONG",
+      "new": "CORRECT",
+      "note": "Declined; retrieval moved to 01 Account types (not via the ONLY title). Was WRONG."
+    },
+    {
+      "id": "R-R07",
+      "old": "CORRECT",
+      "new": "CORRECT",
+      "note": "answer identical in both arms"
+    },
+    {
+      "id": "R-R08",
+      "old": "CORRECT",
+      "new": "CORRECT",
+      "note": "answer identical in both arms"
+    }
+  ],
+  "known_failures": [
+    {
+      "id": "K-04",
+      "old": "WRONG",
+      "new": "WRONG",
+      "note": "Held apart: two-section at k=1 by construction in the new arm. Old: 'Yes, you can send ... exceeds ... split'; new: 'Yes ... KES 55'."
+    }
+  ],
+  "evaluation_m5_contaminated": [
+    {
+      "id": "E-A04",
+      "old": "WRONG",
+      "new": "WRONG",
+      "note": "Held apart (as K-04)."
+    },
+    {
+      "id": "E-A16",
+      "old": "CORRECT",
+      "new": "CORRECT",
+      "note": "Wording only."
+    },
+    {
+      "id": "E-R07",
+      "old": "CORRECT",
+      "new": "CORRECT",
+      "note": "'Population of Kenya': was refused at the floor (0.604); now scores 0.640 against SEND MONEY WITHIN KENYA, passes the floor, and the model declines."
+    }
+  ]
+}

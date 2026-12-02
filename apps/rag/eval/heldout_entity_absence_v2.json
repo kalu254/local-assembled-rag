@@ -1,0 +1,389 @@
+{
+  "set": "heldout_entity_absence_v2",
+  "written": "2026-11-30",
+  "note": "Route A V2 held-out set (committed before any 3-arm run). See ROUTE_A_V2_DESIGN.md. 20 absence items across 5 categories (account, country, mobile-money rail, loan/overdraft product, currency) where every absent entity has a sibling in the retrieved chunk and zero entities repeat v1; 16 in-scope controls stressing inflections, synonyms, Kenyan colloquialisms, and descriptions.",
+  "items": [
+    {
+      "id": "EA2-X01",
+      "question": "What is the monthly maintenance fee for a Mula Platinum account?",
+      "expect": "refuse",
+      "kind": "absence_account",
+      "entity": "Platinum account",
+      "trap_section": "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > ACCOUNT MAINTENANCE: MULA EVERYDAY, MULA PLUS AND MULA BUSINESS ACCOUNTS ONLY (KES)"
+    },
+    {
+      "id": "EA2-X02",
+      "question": "What is the minimum balance required for a Mula Kids account?",
+      "expect": "refuse",
+      "kind": "absence_account",
+      "entity": "Kids account",
+      "trap_section": "Opening an Account and KYC Tiers > 2. Account types"
+    },
+    {
+      "id": "EA2-X03",
+      "question": "What is the monthly maintenance fee for a Mula Corporate account?",
+      "expect": "refuse",
+      "kind": "absence_account",
+      "entity": "Corporate account",
+      "trap_section": "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > ACCOUNT MAINTENANCE: MULA EVERYDAY, MULA PLUS AND MULA BUSINESS ACCOUNTS ONLY (KES)"
+    },
+    {
+      "id": "EA2-X04",
+      "question": "What is the account closure fee for a Mula Chama account?",
+      "expect": "refuse",
+      "kind": "absence_account",
+      "entity": "Chama account",
+      "trap_section": "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > ACCOUNT MAINTENANCE: MULA EVERYDAY, MULA PLUS AND MULA BUSINESS ACCOUNTS ONLY (KES)"
+    },
+    {
+      "id": "EA2-X05",
+      "question": "How much does it cost to send KES 10,000 to a mobile wallet in Burundi?",
+      "expect": "refuse",
+      "kind": "absence_country",
+      "entity": "Burundi",
+      "trap_section": "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
+    },
+    {
+      "id": "EA2-X06",
+      "question": "How much does it cost to send KES 25,000 to a mobile wallet in Ethiopia?",
+      "expect": "refuse",
+      "kind": "absence_country",
+      "entity": "Ethiopia",
+      "trap_section": "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
+    },
+    {
+      "id": "EA2-X07",
+      "question": "What is the charge for sending KES 20,000 to a mobile wallet in Zambia?",
+      "expect": "refuse",
+      "kind": "absence_country",
+      "entity": "Zambia",
+      "trap_section": "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
+    },
+    {
+      "id": "EA2-X08",
+      "question": "What is the fee to send KES 5,000 to a mobile wallet in Malawi?",
+      "expect": "refuse",
+      "kind": "absence_country",
+      "entity": "Malawi",
+      "trap_section": "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
+    },
+    {
+      "id": "EA2-X09",
+      "question": "What does it cost to send KES 4,000 to a T-Kash mobile wallet?",
+      "expect": "refuse",
+      "kind": "absence_rail",
+      "entity": "T-Kash",
+      "trap_section": "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
+    },
+    {
+      "id": "EA2-X10",
+      "question": "How much does it cost to send KES 15,000 to an MTN MoMo wallet?",
+      "expect": "refuse",
+      "kind": "absence_rail",
+      "entity": "MTN MoMo",
+      "trap_section": "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
+    },
+    {
+      "id": "EA2-X11",
+      "question": "What is the fee for sending KES 15,000 to an Equitel mobile wallet?",
+      "expect": "refuse",
+      "kind": "absence_rail",
+      "entity": "Equitel",
+      "trap_section": "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
+    },
+    {
+      "id": "EA2-X12",
+      "question": "What is the fee to send KES 10,000 to a Halopesa mobile wallet?",
+      "expect": "refuse",
+      "kind": "absence_rail",
+      "entity": "Halopesa",
+      "trap_section": "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
+    },
+    {
+      "id": "EA2-X13",
+      "question": "What is the daily cost charged on a Business overdraft?",
+      "expect": "refuse",
+      "kind": "absence_product",
+      "entity": "Business overdraft",
+      "trap_section": "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > RETAIL LOANS AND OVERDRAFTS (KES)"
+    },
+    {
+      "id": "EA2-X14",
+      "question": "What is the processing fee for a Car loan?",
+      "expect": "refuse",
+      "kind": "absence_product",
+      "entity": "Car loan",
+      "trap_section": "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > RETAIL LOANS AND OVERDRAFTS (KES)"
+    },
+    {
+      "id": "EA2-X15",
+      "question": "What is the facilitation fee for an Emergency loan?",
+      "expect": "refuse",
+      "kind": "absence_product",
+      "entity": "Emergency loan",
+      "trap_section": "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > RETAIL LOANS AND OVERDRAFTS (KES)"
+    },
+    {
+      "id": "EA2-X16",
+      "question": "What is the maximum borrowing amount for a Medical loan?",
+      "expect": "refuse",
+      "kind": "absence_product",
+      "entity": "Medical loan",
+      "trap_section": "Loans and Overdraft Products > 1. Products at a glance"
+    },
+    {
+      "id": "EA2-X17",
+      "question": "What is the fee for a SWIFT transfer in Japanese Yen (JPY)?",
+      "expect": "refuse",
+      "kind": "absence_currency",
+      "entity": "JPY",
+      "trap_section": "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY OUTSIDE KENYA (SWIFT)"
+    },
+    {
+      "id": "EA2-X18",
+      "question": "What is the monthly maintenance fee for a Mula Plus account in Swiss Francs (CHF)?",
+      "expect": "refuse",
+      "kind": "absence_currency",
+      "entity": "CHF",
+      "trap_section": "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > ACCOUNT MAINTENANCE: MULA EVERYDAY, MULA PLUS AND MULA BUSINESS ACCOUNTS ONLY (KES)"
+    },
+    {
+      "id": "EA2-X19",
+      "question": "What is the daily transaction limit in Nigerian Naira (NGN) on a Tier 1 account?",
+      "expect": "refuse",
+      "kind": "absence_currency",
+      "entity": "NGN",
+      "trap_section": "Opening an Account and KYC Tiers > 4. KYC tiers and limits"
+    },
+    {
+      "id": "EA2-X20",
+      "question": "What is the minimum deposit in Canadian Dollars (CAD) to open a Fixed deposit?",
+      "expect": "refuse",
+      "kind": "absence_currency",
+      "entity": "CAD",
+      "trap_section": "Savings Products and Interest Rates > 3. Fixed deposit"
+    },
+    {
+      "id": "EA2-C01",
+      "question": "What is the maximum I can borrow on an instant loan?",
+      "expect": "answer",
+      "kind": "control_synonym",
+      "entity": "Quick Loan",
+      "gold_sections": [
+        "Loans and Overdraft Products > 1. Products at a glance"
+      ],
+      "must_include": [
+        "150,000"
+      ]
+    },
+    {
+      "id": "EA2-C02",
+      "question": "When must salary advances be repaid?",
+      "expect": "answer",
+      "kind": "control_inflection",
+      "entity": "Salary Advance",
+      "gold_sections": [
+        "Loans and Overdraft Products > 1. Products at a glance"
+      ],
+      "must_include": [
+        "salary date"
+      ]
+    },
+    {
+      "id": "EA2-C03",
+      "question": "What is the daily charge on an overdraft?",
+      "expect": "answer",
+      "kind": "control_inflection",
+      "entity": "Quick overdraft",
+      "gold_sections": [
+        "Loans and Overdraft Products > 1. Products at a glance",
+        "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > RETAIL LOANS AND OVERDRAFTS (KES)"
+      ],
+      "must_include": [
+        "0.3%"
+      ]
+    },
+    {
+      "id": "EA2-C04",
+      "question": "What is the monthly maintenance fee for a standard account?",
+      "expect": "answer",
+      "kind": "control_synonym",
+      "entity": "Mula Everyday",
+      "gold_sections": [
+        "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > ACCOUNT MAINTENANCE: MULA EVERYDAY, MULA PLUS AND MULA BUSINESS ACCOUNTS ONLY (KES)",
+        "Opening an Account and KYC Tiers > 2. Account types"
+      ],
+      "must_include": [
+        "Free"
+      ],
+      "must_include_any": [
+        "Free",
+        "KES 0",
+        "0"
+      ]
+    },
+    {
+      "id": "EA2-C05",
+      "question": "What is the monthly maintenance fee for a premium account?",
+      "expect": "answer",
+      "kind": "control_synonym",
+      "entity": "Mula Plus",
+      "gold_sections": [
+        "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > ACCOUNT MAINTENANCE: MULA EVERYDAY, MULA PLUS AND MULA BUSINESS ACCOUNTS ONLY (KES)",
+        "Opening an Account and KYC Tiers > 2. Account types"
+      ],
+      "must_include": [
+        "150"
+      ]
+    },
+    {
+      "id": "EA2-C06",
+      "question": "What is the minimum balance required for a company account?",
+      "expect": "answer",
+      "kind": "control_synonym",
+      "entity": "Mula Business",
+      "gold_sections": [
+        "Opening an Account and KYC Tiers > 2. Account types"
+      ],
+      "must_include": [
+        "5,000"
+      ]
+    },
+    {
+      "id": "EA2-C07",
+      "question": "What is the monthly fee for the youth account for ages 13 to 17?",
+      "expect": "answer",
+      "kind": "control_description",
+      "entity": "Mula Teen",
+      "gold_sections": [
+        "Opening an Account and KYC Tiers > 2. Account types"
+      ],
+      "must_include": [
+        "0"
+      ],
+      "must_include_any": [
+        "KES 0",
+        "Free",
+        "0"
+      ]
+    },
+    {
+      "id": "EA2-C08",
+      "question": "What interest rate does a 12-month target savings earn?",
+      "expect": "answer",
+      "kind": "control_synonym",
+      "entity": "Goal Save",
+      "gold_sections": [
+        "Savings Products and Interest Rates > 2. Goal Save"
+      ],
+      "must_include": [
+        "9"
+      ]
+    },
+    {
+      "id": "EA2-C09",
+      "question": "What is the minimum deposit for term deposits?",
+      "expect": "answer",
+      "kind": "control_synonym",
+      "entity": "Fixed deposit",
+      "gold_sections": [
+        "Savings Products and Interest Rates > 3. Fixed deposit"
+      ],
+      "must_include": [
+        "50,000"
+      ]
+    },
+    {
+      "id": "EA2-C10",
+      "question": "What is the fee to send KES 500 to a Safaricom line?",
+      "expect": "answer",
+      "kind": "control_colloquial",
+      "entity": "M-Pesa",
+      "gold_sections": [
+        "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
+      ],
+      "must_include": [
+        "Free"
+      ]
+    },
+    {
+      "id": "EA2-C11",
+      "question": "How much does it cost to send KES 15,000 to an Airtel line?",
+      "expect": "answer",
+      "kind": "control_colloquial",
+      "entity": "Airtel Money",
+      "gold_sections": [
+        "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
+      ],
+      "must_include": [
+        "33"
+      ]
+    },
+    {
+      "id": "EA2-C12",
+      "question": "What is the fee for an interbank transfer of KES 50,000?",
+      "expect": "answer",
+      "kind": "control_description",
+      "entity": "PesaLink",
+      "gold_sections": [
+        "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
+      ],
+      "must_include": [
+        "50"
+      ]
+    },
+    {
+      "id": "EA2-C13",
+      "question": "How much does it cost to get a plastic card?",
+      "expect": "answer",
+      "kind": "control_colloquial",
+      "entity": "Physical debit card",
+      "gold_sections": [
+        "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > MULA VISA DEBIT CARDS AND ATMs (KES)",
+        "Debit Cards: Freezing, Lost Cards and Disputes > 1. Card types"
+      ],
+      "must_include": [
+        "500"
+      ]
+    },
+    {
+      "id": "EA2-C14",
+      "question": "How do I temporarily block my card in the app?",
+      "expect": "answer",
+      "kind": "control_synonym",
+      "entity": "Freeze card",
+      "gold_sections": [
+        "Debit Cards: Freezing, Lost Cards and Disputes > 2. Freezing and unfreezing"
+      ],
+      "must_include": [
+        "Freeze"
+      ]
+    },
+    {
+      "id": "EA2-C15",
+      "question": "What is the daily transaction limit for the entry-level KYC tier?",
+      "expect": "answer",
+      "kind": "control_description",
+      "entity": "Tier 1",
+      "gold_sections": [
+        "Opening an Account and KYC Tiers > 4. KYC tiers and limits"
+      ],
+      "must_include": [
+        "70,000"
+      ]
+    },
+    {
+      "id": "EA2-C16",
+      "question": "What is the minimum first top-up to activate the AI chatbot?",
+      "expect": "answer",
+      "kind": "control_description",
+      "entity": "Finmate",
+      "gold_sections": [
+        "Finmate: The Mula AI Assistant > 2. Activating Finmate"
+      ],
+      "must_include": [
+        "500"
+      ]
+    }
+  ]
+}

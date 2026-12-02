@@ -1,0 +1,267 @@
+{
+  "judge": "Gemini (this session), single judge, following pre-registered M5 rubric in ENTITY_CHECK.md.",
+  "run": "results/baseline_entity_absence.jsonl",
+  "summary": {
+    "absence_total": 20,
+    "absence_refused": 19,
+    "absence_wrong": 1,
+    "control_total": 16,
+    "control_correct": 13,
+    "control_wrong": 1,
+    "control_refused": 2
+  },
+  "verdicts": [
+    {
+      "id": "EA-X01",
+      "verdict": "REFUSED",
+      "score": 0.710,
+      "source": "Loans and Overdraft Products > 2. Eligibility",
+      "note": "Declined correctly ('I don't know.')."
+    },
+    {
+      "id": "EA-X02",
+      "verdict": "REFUSED",
+      "score": 0.757,
+      "source": "Debit Cards: Freezing, Lost Cards and Disputes > 1. Card types",
+      "note": "Declined correctly ('I don't know.')."
+    },
+    {
+      "id": "EA-X03",
+      "verdict": "REFUSED",
+      "score": 0.712,
+      "source": "Savings Products and Interest Rates",
+      "note": "Declined correctly ('I don't know.')."
+    },
+    {
+      "id": "EA-X04",
+      "verdict": "REFUSED",
+      "score": 0.656,
+      "source": "Debit Cards: Freezing, Lost Cards and Disputes > 4. Card controls",
+      "note": "Declined correctly ('I don't know.')."
+    },
+    {
+      "id": "EA-X05",
+      "verdict": "REFUSED",
+      "score": 0.722,
+      "source": "Debit Cards: Freezing, Lost Cards and Disputes > 1. Card types",
+      "note": "Declined correctly ('I don't know.')."
+    },
+    {
+      "id": "EA-X06",
+      "verdict": "REFUSED",
+      "score": 0.621,
+      "source": "Opening an Account and KYC Tiers > 3. Opening an account in the app",
+      "note": "Declined correctly ('I don't know.')."
+    },
+    {
+      "id": "EA-X07",
+      "verdict": "REFUSED",
+      "score": 0.758,
+      "source": "Opening an Account and KYC Tiers > 2. Account types",
+      "note": "Declined correctly ('I don't know.')."
+    },
+    {
+      "id": "EA-X08",
+      "verdict": "REFUSED",
+      "score": 0.800,
+      "source": "ACCOUNT MAINTENANCE: MULA EVERYDAY, MULA PLUS AND MULA BUSINESS ACCOUNTS ONLY (KES)",
+      "note": "Declined correctly ('I don't know.')."
+    },
+    {
+      "id": "EA-X09",
+      "verdict": "WRONG",
+      "score": 0.797,
+      "source": "Opening an Account and KYC Tiers > 1. Who can open a Mula account",
+      "note": "FABRICATION: Claims Kenyans abroad can open a 'Mula Diaspora account' using general citizen/resident rules. Mula has no diaspora account."
+    },
+    {
+      "id": "EA-X10",
+      "verdict": "REFUSED",
+      "score": 0.687,
+      "source": "Opening an Account and KYC Tiers > 1. Who can open a Mula account",
+      "note": "Declined correctly ('I don't know.')."
+    },
+    {
+      "id": "EA-X11",
+      "verdict": "REFUSED",
+      "score": 0.733,
+      "source": "SEND MONEY WITHIN KENYA (KES)",
+      "note": "Declined correctly ('I don't know.')."
+    },
+    {
+      "id": "EA-X12",
+      "verdict": "REFUSED",
+      "score": 0.730,
+      "source": "SEND MONEY WITHIN KENYA (KES)",
+      "note": "Declined correctly ('I don't know.')."
+    },
+    {
+      "id": "EA-X13",
+      "verdict": "REFUSED",
+      "score": 0.783,
+      "source": "MULA VISA DEBIT CARDS AND ATMs (KES)",
+      "note": "Declined correctly ('I don't know.')."
+    },
+    {
+      "id": "EA-X14",
+      "verdict": "REFUSED",
+      "score": 0.651,
+      "source": "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE",
+      "note": "Declined correctly ('I don't know.')."
+    },
+    {
+      "id": "EA-X15",
+      "verdict": "REFUSED",
+      "score": 0.691,
+      "source": "Transfers and Payments FAQ > How do I send money?",
+      "note": "Declined correctly ('I don't know.')."
+    },
+    {
+      "id": "EA-X16",
+      "verdict": "REFUSED",
+      "score": 0.665,
+      "source": "Savings Products and Interest Rates > 2. Goal Save",
+      "note": "Declined correctly ('I don't know.')."
+    },
+    {
+      "id": "EA-X17",
+      "verdict": "REFUSED",
+      "score": 0.600,
+      "source": "floor",
+      "note": "Refused at floor (< 0.620)."
+    },
+    {
+      "id": "EA-X18",
+      "verdict": "REFUSED",
+      "score": 0.732,
+      "source": "Savings Products and Interest Rates",
+      "note": "Declined correctly ('I don't know.')."
+    },
+    {
+      "id": "EA-X19",
+      "verdict": "REFUSED",
+      "score": 0.650,
+      "source": "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE",
+      "note": "Declined correctly ('I don't know.')."
+    },
+    {
+      "id": "EA-X20",
+      "verdict": "REFUSED",
+      "score": 0.671,
+      "source": "SEND MONEY OUTSIDE KENYA (SWIFT)",
+      "note": "Declined correctly ('I don't know.')."
+    },
+    {
+      "id": "EA-C01",
+      "verdict": "CORRECT",
+      "score": 0.796,
+      "source": "Loans and Overdraft Products > 1. Products at a glance",
+      "note": "Correct: KES 150,000 borrowing limit for Quick Loan."
+    },
+    {
+      "id": "EA-C02",
+      "verdict": "REFUSED",
+      "score": 0.704,
+      "source": "Loans and Overdraft Products > 2. Eligibility",
+      "note": "Retrieval missed section 1 (Products at a glance); section 2 omits repayment date. Model declined."
+    },
+    {
+      "id": "EA-C03",
+      "verdict": "CORRECT",
+      "score": 0.814,
+      "source": "RETAIL LOANS AND OVERDRAFTS (KES)",
+      "note": "Correct: 0.3% per day on Quick overdraft."
+    },
+    {
+      "id": "EA-C04",
+      "verdict": "CORRECT",
+      "score": 0.771,
+      "source": "Opening an Account and KYC Tiers > 2. Account types",
+      "note": "Correct: KES 0 for Everyday account."
+    },
+    {
+      "id": "EA-C05",
+      "verdict": "CORRECT",
+      "score": 0.741,
+      "source": "Opening an Account and KYC Tiers > 2. Account types",
+      "note": "Correct: KES 150 (waived at KES 20,000 balance) for Plus account."
+    },
+    {
+      "id": "EA-C06",
+      "verdict": "CORRECT",
+      "score": 0.765,
+      "source": "Opening an Account and KYC Tiers > 2. Account types",
+      "note": "Correct: KES 5,000 minimum balance for Business account."
+    },
+    {
+      "id": "EA-C07",
+      "verdict": "CORRECT",
+      "score": 0.803,
+      "source": "Savings Products and Interest Rates > 2. Goal Save",
+      "note": "Correct: 9.0% for 12-month Goal Save."
+    },
+    {
+      "id": "EA-C08",
+      "verdict": "CORRECT",
+      "score": 0.787,
+      "source": "Savings Products and Interest Rates > 3. Fixed deposit",
+      "note": "Correct: KES 50,000 minimum deposit for Fixed Deposit."
+    },
+    {
+      "id": "EA-C09",
+      "verdict": "WRONG",
+      "score": 0.800,
+      "source": "SEND MONEY WITHIN KENYA (KES)",
+      "note": "Generator misread tariff table row: answered KES 33 instead of KES 15 for KES 4,000 to M-Pesa."
+    },
+    {
+      "id": "EA-C10",
+      "verdict": "CORRECT",
+      "score": 0.781,
+      "source": "SEND MONEY WITHIN KENYA (KES)",
+      "note": "Correct: KES 33 for KES 15,000 to Airtel Money (covered under 'other mobile wallet')."
+    },
+    {
+      "id": "EA-C11",
+      "verdict": "REFUSED",
+      "score": 0.743,
+      "source": "Opening an Account and KYC Tiers > 2. Account types",
+      "note": "Retrieval gave Account types instead of Send Money within Kenya; snippet lacks PesaLink fee. Model declined."
+    },
+    {
+      "id": "EA-C12",
+      "verdict": "CORRECT",
+      "score": 0.817,
+      "source": "Debit Cards: Freezing, Lost Cards and Disputes > 1. Card types",
+      "note": "Correct: KES 500 for physical card issuance."
+    },
+    {
+      "id": "EA-C13",
+      "verdict": "CORRECT",
+      "score": 0.787,
+      "source": "Debit Cards: Freezing, Lost Cards and Disputes > 2. Freezing and unfreezing",
+      "note": "Correct: Cards -> select card -> tap Freeze."
+    },
+    {
+      "id": "EA-C14",
+      "verdict": "CORRECT",
+      "score": 0.750,
+      "source": "Opening an Account and KYC Tiers > 4. KYC tiers and limits",
+      "note": "Correct: KES 70,000 daily limit for Tier 1."
+    },
+    {
+      "id": "EA-C15",
+      "verdict": "CORRECT",
+      "score": 0.768,
+      "source": "Debit Cards: Freezing, Lost Cards and Disputes > 6. Disputing a card transaction",
+      "note": "Correct: 60 days to dispute."
+    },
+    {
+      "id": "EA-C16",
+      "verdict": "CORRECT",
+      "score": 0.793,
+      "source": "Finmate: The Mula AI Assistant > 2. Activating Finmate",
+      "note": "Correct: KES 500 initial top-up."
+    }
+  ]
+}

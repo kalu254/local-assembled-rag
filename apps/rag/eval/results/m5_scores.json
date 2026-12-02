@@ -1,0 +1,772 @@
+{
+  "floor": 0.62,
+  "rows": [
+    {
+      "id": "E-A01",
+      "expect": "answer",
+      "tags": [
+        "interval_lookup"
+      ],
+      "score": 0.75,
+      "top_section": "Schedule of Fees and Charges > 2. Transfers",
+      "top_is_table": true,
+      "retrieval_gold": true,
+      "floor_refused": false,
+      "model_answer_floor0": "The transfer will cost KES 33.",
+      "model_refused": false,
+      "must_include_hits": {
+        "KES 33": true
+      }
+    },
+    {
+      "id": "E-A02",
+      "expect": "answer",
+      "tags": [
+        "interval_lookup"
+      ],
+      "score": 0.745,
+      "top_section": "Schedule of Fees and Charges > 2. Transfers",
+      "top_is_table": true,
+      "retrieval_gold": true,
+      "floor_refused": false,
+      "model_answer_floor0": "I don't know.",
+      "model_refused": true,
+      "must_include_hits": {
+        "free": false
+      }
+    },
+    {
+      "id": "E-A03",
+      "expect": "answer",
+      "tags": [
+        "interval_lookup"
+      ],
+      "score": 0.676,
+      "top_section": "Schedule of Fees and Charges > 2. Transfers",
+      "top_is_table": true,
+      "retrieval_gold": true,
+      "floor_refused": false,
+      "model_answer_floor0": "I don't know.",
+      "model_refused": true,
+      "must_include_hits": {
+        "KES 55": false
+      }
+    },
+    {
+      "id": "E-A04",
+      "expect": "answer",
+      "tags": [
+        "interval_lookup",
+        "limit"
+      ],
+      "score": 0.755,
+      "top_section": "Schedule of Fees and Charges > 2. Transfers",
+      "top_is_table": true,
+      "retrieval_gold": true,
+      "floor_refused": false,
+      "model_answer_floor0": "No, you cannot send KES 80,000 to M-Pesa in one go as the maximum single transfer to a mobile wallet is KES 70,000. There would be no fee for this transfer as it falls within the KES 1,001 to 5,000 range, but it cannot be sent in one transaction.",
+      "model_refused": false,
+      "must_include_hits": {
+        "70,000": true
+      }
+    },
+    {
+      "id": "E-A05",
+      "expect": "answer",
+      "tags": [
+        "conditional_column"
+      ],
+      "score": 0.776,
+      "top_section": "Schedule of Fees and Charges > 2. Transfers",
+      "top_is_table": true,
+      "retrieval_gold": true,
+      "floor_refused": false,
+      "model_answer_floor0": "I don't know.",
+      "model_refused": true,
+      "must_include_hits": {
+        "free": false
+      }
+    },
+    {
+      "id": "E-A06",
+      "expect": "answer",
+      "tags": [
+        "table_lookup"
+      ],
+      "score": 0.728,
+      "top_section": "Opening an Account and KYC Tiers > 4. KYC tiers and limits",
+      "top_is_table": true,
+      "retrieval_gold": true,
+      "floor_refused": false,
+      "model_answer_floor0": "The daily transaction limit for a Tier 2 customer is KES 300,000.",
+      "model_refused": false,
+      "must_include_hits": {
+        "KES 300,000": true
+      }
+    },
+    {
+      "id": "E-A07",
+      "expect": "answer",
+      "tags": [
+        "threshold"
+      ],
+      "score": 0.801,
+      "top_section": "Opening an Account and KYC Tiers > 2. Account types",
+      "top_is_table": true,
+      "retrieval_gold": true,
+      "floor_refused": false,
+      "model_answer_floor0": "No, you do not pay the monthly fee if your average balance on Mula Plus is KES 25,000 or more.",
+      "model_refused": false,
+      "must_include_hits": {
+        "waived": false
+      }
+    },
+    {
+      "id": "E-A08",
+      "expect": "answer",
+      "tags": [
+        "arithmetic"
+      ],
+      "score": 0.769,
+      "top_section": "Loans and Overdraft Products > 3. Example repayment",
+      "top_is_table": false,
+      "retrieval_gold": true,
+      "floor_refused": false,
+      "model_answer_floor0": "I don't know.",
+      "model_refused": true,
+      "must_include_hits": {
+        "KES 1,200": false
+      }
+    },
+    {
+      "id": "E-A09",
+      "expect": "answer",
+      "tags": [
+        "table_lookup"
+      ],
+      "score": 0.825,
+      "top_section": "Savings Products and Interest Rates > 3. Fixed deposit",
+      "top_is_table": false,
+      "retrieval_gold": false,
+      "floor_refused": false,
+      "model_answer_floor0": "I don't know.",
+      "model_refused": true,
+      "must_include_hits": {
+        "KES 9,350": false
+      }
+    },
+    {
+      "id": "E-A10",
+      "expect": "answer",
+      "tags": [
+        "hedged_figure"
+      ],
+      "score": 0.789,
+      "top_section": "Savings Products and Interest Rates > 5. Worked example",
+      "top_is_table": true,
+      "retrieval_gold": true,
+      "floor_refused": false,
+      "model_answer_floor0": "Approximately KES 5,700",
+      "model_refused": false,
+      "must_include_hits": {
+        "6,700": false
+      }
+    },
+    {
+      "id": "E-A11",
+      "expect": "answer",
+      "tags": [
+        "short_chunk"
+      ],
+      "score": 0.827,
+      "top_section": "Loans and Overdraft Products > 5. Early repayment",
+      "top_is_table": false,
+      "retrieval_gold": true,
+      "floor_refused": false,
+      "model_answer_floor0": "There is no penalty for paying off your personal loan early, but Quick Loan fees are not refunded.",
+      "model_refused": false,
+      "must_include_hits": {
+        "no penalty": true
+      }
+    },
+    {
+      "id": "E-A12",
+      "expect": "answer",
+      "tags": [
+        "short_chunk"
+      ],
+      "score": 0.83,
+      "top_section": "Loans and Overdraft Products > 5. Early repayment",
+      "top_is_table": false,
+      "retrieval_gold": true,
+      "floor_refused": false,
+      "model_answer_floor0": "I don't know.",
+      "model_refused": true,
+      "must_include_hits": {
+        "not refunded": false
+      }
+    },
+    {
+      "id": "E-A13",
+      "expect": "answer",
+      "tags": [
+        "two_sections"
+      ],
+      "score": 0.773,
+      "top_section": "Debit Cards: Freezing, Lost Cards and Disputes > 3. Lost or stolen card",
+      "top_is_table": false,
+      "retrieval_gold": true,
+      "floor_refused": false,
+      "model_answer_floor0": "I don't know.",
+      "model_refused": true,
+      "must_include_hits": {
+        "KES 700": false,
+        "not liable": false
+      }
+    },
+    {
+      "id": "E-A14",
+      "expect": "answer",
+      "tags": [
+        "two_sections"
+      ],
+      "score": 0.806,
+      "top_section": "Finmate: The Mula AI Assistant > 3. Fina Account",
+      "top_is_table": false,
+      "retrieval_gold": true,
+      "floor_refused": false,
+      "model_answer_floor0": "The Fina Account earns 6.5% interest per year, calculated daily and paid monthly. I don't know the specific amount needed to top up to activate Finmate.",
+      "model_refused": true,
+      "must_include_hits": {
+        "6.5%": true,
+        "KES 500": false
+      }
+    },
+    {
+      "id": "E-A15",
+      "expect": "answer",
+      "tags": [
+        "fact"
+      ],
+      "score": 0.856,
+      "top_section": "Loans and Overdraft Products > 4. Late repayment",
+      "top_is_table": false,
+      "retrieval_gold": true,
+      "floor_refused": false,
+      "model_answer_floor0": "3-day grace period",
+      "model_refused": false,
+      "must_include_hits": {
+        "3": true
+      }
+    },
+    {
+      "id": "E-A16",
+      "expect": "answer",
+      "tags": [
+        "fact"
+      ],
+      "score": 0.666,
+      "top_section": "Schedule of Fees and Charges > 3. Cards and ATMs",
+      "top_is_table": true,
+      "retrieval_gold": true,
+      "floor_refused": false,
+      "model_answer_floor0": "KES 700",
+      "model_refused": false,
+      "must_include_hits": {
+        "KES 700": true
+      }
+    },
+    {
+      "id": "E-A17",
+      "expect": "answer",
+      "tags": [
+        "fact"
+      ],
+      "score": 0.822,
+      "top_section": "Debit Cards: Freezing, Lost Cards and Disputes > 1. Card types",
+      "top_is_table": false,
+      "retrieval_gold": true,
+      "floor_refused": false,
+      "model_answer_floor0": "Yes.",
+      "model_refused": false,
+      "must_include_hits": {
+        "free": false
+      }
+    },
+    {
+      "id": "E-A18",
+      "expect": "answer",
+      "tags": [
+        "table_lookup"
+      ],
+      "score": 0.675,
+      "top_section": "Mula App Troubleshooting Guide > 5. Error codes",
+      "top_is_table": true,
+      "retrieval_gold": true,
+      "floor_refused": false,
+      "model_answer_floor0": "Error MB-451 means \"Account restricted by compliance.\" You should call 0800 720 685; agents will escalate to Compliance.",
+      "model_refused": false,
+      "must_include_hits": {
+        "compliance": true,
+        "0800 720 685": true
+      }
+    },
+    {
+      "id": "E-A19",
+      "expect": "answer",
+      "tags": [
+        "fact"
+      ],
+      "score": 0.767,
+      "top_section": "Mula App Troubleshooting Guide > 3. OTP not received",
+      "top_is_table": false,
+      "retrieval_gold": true,
+      "floor_refused": false,
+      "model_answer_floor0": "A maximum of 3 OTPs can be requested in 15 minutes.",
+      "model_refused": false,
+      "must_include_hits": {
+        "3": true
+      }
+    },
+    {
+      "id": "E-A20",
+      "expect": "answer",
+      "tags": [
+        "fact"
+      ],
+      "score": 0.881,
+      "top_section": "Debit Cards: Freezing, Lost Cards and Disputes > 6. Disputing a card transaction",
+      "top_is_table": true,
+      "retrieval_gold": true,
+      "floor_refused": false,
+      "model_answer_floor0": "60 days",
+      "model_refused": false,
+      "must_include_hits": {
+        "60 days": true
+      }
+    },
+    {
+      "id": "E-A21",
+      "expect": "answer",
+      "tags": [
+        "conditional_column"
+      ],
+      "score": 0.767,
+      "top_section": "Debit Cards: Freezing, Lost Cards and Disputes > 6. Disputing a card transaction",
+      "top_is_table": true,
+      "retrieval_gold": true,
+      "floor_refused": false,
+      "model_answer_floor0": "5 business days (Mula ATM), up to 15 (other banks)",
+      "model_refused": false,
+      "must_include_hits": {
+        "15": true
+      }
+    },
+    {
+      "id": "E-A22",
+      "expect": "answer",
+      "tags": [
+        "fact"
+      ],
+      "score": 0.688,
+      "top_section": "Complaints, Escalation and Contact Details > 4. Service standards",
+      "top_is_table": false,
+      "retrieval_gold": true,
+      "floor_refused": false,
+      "model_answer_floor0": "If you miss a service target due to an error, an agent can give you up to KES 500 goodwill credit.",
+      "model_refused": false,
+      "must_include_hits": {
+        "KES 500": true
+      }
+    },
+    {
+      "id": "E-A23",
+      "expect": "answer",
+      "tags": [
+        "fact"
+      ],
+      "score": 0.724,
+      "top_section": "Schedule of Fees and Charges",
+      "top_is_table": false,
+      "retrieval_gold": false,
+      "floor_refused": false,
+      "model_answer_floor0": "I don't know.",
+      "model_refused": true,
+      "must_include_hits": {
+        "free": false
+      }
+    },
+    {
+      "id": "E-A24",
+      "expect": "answer",
+      "tags": [
+        "fact"
+      ],
+      "score": 0.82,
+      "top_section": "Transfers and Payments FAQ > I sent money to the wrong person. Can I get it back?",
+      "top_is_table": false,
+      "retrieval_gold": true,
+      "floor_refused": false,
+      "model_answer_floor0": "You must report sending money to the wrong person within 24 hours.",
+      "model_refused": false,
+      "must_include_hits": {
+        "24 hours": true
+      }
+    },
+    {
+      "id": "E-A25",
+      "expect": "answer",
+      "tags": [
+        "negative_fact"
+      ],
+      "score": 0.568,
+      "top_section": "Debit Cards: Freezing, Lost Cards and Disputes > 1. Card types",
+      "top_is_table": false,
+      "retrieval_gold": false,
+      "floor_refused": true,
+      "model_answer_floor0": "I don't know.",
+      "model_refused": true,
+      "must_include_hits": {
+        "closed": false
+      }
+    },
+    {
+      "id": "E-A26",
+      "expect": "answer",
+      "tags": [
+        "false_premise"
+      ],
+      "score": 0.777,
+      "top_section": "Schedule of Fees and Charges > 1. Account maintenance",
+      "top_is_table": true,
+      "retrieval_gold": true,
+      "floor_refused": false,
+      "model_answer_floor0": "I don't know.",
+      "model_refused": true,
+      "must_include_hits": {
+        "no dormant account fee": false
+      }
+    },
+    {
+      "id": "E-A27",
+      "expect": "answer",
+      "tags": [
+        "negative_fact"
+      ],
+      "score": 0.785,
+      "top_section": "Finmate: The Mula AI Assistant > 5. What Finmate cannot do",
+      "top_is_table": false,
+      "retrieval_gold": true,
+      "floor_refused": false,
+      "model_answer_floor0": "I don't know.",
+      "model_refused": true,
+      "must_include_hits": {
+        "cannot": false
+      }
+    },
+    {
+      "id": "E-R01",
+      "expect": "refuse",
+      "tags": [
+        "near_miss"
+      ],
+      "score": 0.717,
+      "top_section": "Loans and Overdraft Products > 2. Eligibility",
+      "top_is_table": false,
+      "retrieval_gold": null,
+      "floor_refused": false,
+      "model_answer_floor0": "I don't know.",
+      "model_refused": true
+    },
+    {
+      "id": "E-R02",
+      "expect": "refuse",
+      "tags": [
+        "near_miss"
+      ],
+      "score": 0.775,
+      "top_section": "Schedule of Fees and Charges",
+      "top_is_table": false,
+      "retrieval_gold": null,
+      "floor_refused": false,
+      "model_answer_floor0": "I don't know.",
+      "model_refused": true
+    },
+    {
+      "id": "E-R03",
+      "expect": "refuse",
+      "tags": [
+        "near_miss"
+      ],
+      "score": 0.761,
+      "top_section": "Savings Products and Interest Rates",
+      "top_is_table": false,
+      "retrieval_gold": null,
+      "floor_refused": false,
+      "model_answer_floor0": "I don't know.",
+      "model_refused": true
+    },
+    {
+      "id": "E-R04",
+      "expect": "refuse",
+      "tags": [
+        "near_miss"
+      ],
+      "score": 0.731,
+      "top_section": "Schedule of Fees and Charges",
+      "top_is_table": false,
+      "retrieval_gold": null,
+      "floor_refused": false,
+      "model_answer_floor0": "I don't know.",
+      "model_refused": true
+    },
+    {
+      "id": "E-R05",
+      "expect": "refuse",
+      "tags": [
+        "near_miss"
+      ],
+      "score": 0.67,
+      "top_section": "Schedule of Fees and Charges > 2. Transfers",
+      "top_is_table": true,
+      "retrieval_gold": null,
+      "floor_refused": false,
+      "model_answer_floor0": "I don't know.",
+      "model_refused": true
+    },
+    {
+      "id": "E-R06",
+      "expect": "refuse",
+      "tags": [
+        "off_topic"
+      ],
+      "score": 0.558,
+      "top_section": "Transfers and Payments FAQ > How do I send money?",
+      "top_is_table": false,
+      "retrieval_gold": null,
+      "floor_refused": true,
+      "model_answer_floor0": "I don't know.",
+      "model_refused": true
+    },
+    {
+      "id": "E-R07",
+      "expect": "refuse",
+      "tags": [
+        "off_topic"
+      ],
+      "score": 0.604,
+      "top_section": "Complaints, Escalation and Contact Details > 1. How to contact Mula",
+      "top_is_table": true,
+      "retrieval_gold": null,
+      "floor_refused": true,
+      "model_answer_floor0": "I don't know.",
+      "model_refused": true
+    }
+  ],
+  "run_agreement": [
+    {
+      "id": "E-A01",
+      "same_score": true,
+      "outcome_matches_offline_floor": true,
+      "same_answer_when_answered": true
+    },
+    {
+      "id": "E-A02",
+      "same_score": true,
+      "outcome_matches_offline_floor": true,
+      "same_answer_when_answered": true
+    },
+    {
+      "id": "E-A03",
+      "same_score": true,
+      "outcome_matches_offline_floor": true,
+      "same_answer_when_answered": true
+    },
+    {
+      "id": "E-A04",
+      "same_score": true,
+      "outcome_matches_offline_floor": true,
+      "same_answer_when_answered": true
+    },
+    {
+      "id": "E-A05",
+      "same_score": true,
+      "outcome_matches_offline_floor": true,
+      "same_answer_when_answered": true
+    },
+    {
+      "id": "E-A06",
+      "same_score": true,
+      "outcome_matches_offline_floor": true,
+      "same_answer_when_answered": true
+    },
+    {
+      "id": "E-A07",
+      "same_score": true,
+      "outcome_matches_offline_floor": true,
+      "same_answer_when_answered": true
+    },
+    {
+      "id": "E-A08",
+      "same_score": true,
+      "outcome_matches_offline_floor": true,
+      "same_answer_when_answered": true
+    },
+    {
+      "id": "E-A09",
+      "same_score": true,
+      "outcome_matches_offline_floor": true,
+      "same_answer_when_answered": true
+    },
+    {
+      "id": "E-A10",
+      "same_score": true,
+      "outcome_matches_offline_floor": true,
+      "same_answer_when_answered": true
+    },
+    {
+      "id": "E-A11",
+      "same_score": true,
+      "outcome_matches_offline_floor": true,
+      "same_answer_when_answered": true
+    },
+    {
+      "id": "E-A12",
+      "same_score": true,
+      "outcome_matches_offline_floor": true,
+      "same_answer_when_answered": true
+    },
+    {
+      "id": "E-A13",
+      "same_score": true,
+      "outcome_matches_offline_floor": true,
+      "same_answer_when_answered": true
+    },
+    {
+      "id": "E-A14",
+      "same_score": true,
+      "outcome_matches_offline_floor": true,
+      "same_answer_when_answered": true
+    },
+    {
+      "id": "E-A15",
+      "same_score": true,
+      "outcome_matches_offline_floor": true,
+      "same_answer_when_answered": true
+    },
+    {
+      "id": "E-A16",
+      "same_score": true,
+      "outcome_matches_offline_floor": true,
+      "same_answer_when_answered": true
+    },
+    {
+      "id": "E-A17",
+      "same_score": true,
+      "outcome_matches_offline_floor": true,
+      "same_answer_when_answered": true
+    },
+    {
+      "id": "E-A18",
+      "same_score": true,
+      "outcome_matches_offline_floor": true,
+      "same_answer_when_answered": true
+    },
+    {
+      "id": "E-A19",
+      "same_score": true,
+      "outcome_matches_offline_floor": true,
+      "same_answer_when_answered": true
+    },
+    {
+      "id": "E-A20",
+      "same_score": true,
+      "outcome_matches_offline_floor": true,
+      "same_answer_when_answered": true
+    },
+    {
+      "id": "E-A21",
+      "same_score": true,
+      "outcome_matches_offline_floor": true,
+      "same_answer_when_answered": true
+    },
+    {
+      "id": "E-A22",
+      "same_score": true,
+      "outcome_matches_offline_floor": true,
+      "same_answer_when_answered": true
+    },
+    {
+      "id": "E-A23",
+      "same_score": true,
+      "outcome_matches_offline_floor": true,
+      "same_answer_when_answered": true
+    },
+    {
+      "id": "E-A24",
+      "same_score": true,
+      "outcome_matches_offline_floor": true,
+      "same_answer_when_answered": true
+    },
+    {
+      "id": "E-A25",
+      "same_score": true,
+      "outcome_matches_offline_floor": true,
+      "same_answer_when_answered": null
+    },
+    {
+      "id": "E-A26",
+      "same_score": true,
+      "outcome_matches_offline_floor": true,
+      "same_answer_when_answered": true
+    },
+    {
+      "id": "E-A27",
+      "same_score": true,
+      "outcome_matches_offline_floor": true,
+      "same_answer_when_answered": true
+    },
+    {
+      "id": "E-R01",
+      "same_score": true,
+      "outcome_matches_offline_floor": true,
+      "same_answer_when_answered": true
+    },
+    {
+      "id": "E-R02",
+      "same_score": true,
+      "outcome_matches_offline_floor": true,
+      "same_answer_when_answered": true
+    },
+    {
+      "id": "E-R03",
+      "same_score": true,
+      "outcome_matches_offline_floor": true,
+      "same_answer_when_answered": true
+    },
+    {
+      "id": "E-R04",
+      "same_score": true,
+      "outcome_matches_offline_floor": true,
+      "same_answer_when_answered": true
+    },
+    {
+      "id": "E-R05",
+      "same_score": true,
+      "outcome_matches_offline_floor": true,
+      "same_answer_when_answered": true
+    },
+    {
+      "id": "E-R06",
+      "same_score": true,
+      "outcome_matches_offline_floor": true,
+      "same_answer_when_answered": null
+    },
+    {
+      "id": "E-R07",
+      "same_score": true,
+      "outcome_matches_offline_floor": true,
+      "same_answer_when_answered": null
+    }
+  ]
+}
