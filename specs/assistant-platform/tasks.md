@@ -1,0 +1,127 @@
+# Tasks — `local-assembled-rag` · assistant platform
+
+**The steps.** [spec.md](spec.md) says what; [plan.md](plan.md) says how.
+
+**Date:** 2026-12-01 · **Status:** approved by the user, 2026-12-02 · Phases 0 and 1 may start
+
+`[P]` can run alongside its neighbours. `FR-R-nn` is the requirement a task serves. Tests marked
+**first** are written and seen to fail before the code they test. Every checkpoint ends the same
+way: report the numbers and how they were obtained, then **stop** — no push, no merge to `main`,
+no next phase without the user's word.
+
+## Phase 0 — R0, the ground
+
+- [ ] **R-000** `main` is the release line, by the user's ruling: everything was merged to it on
+  2 December (`a6438fa`). Confirm the running service was started from it, and report if not.
+  FR-R-01
+- [ ] **R-001** Branch `platform/ground` from `main`. Copy `spec.md`, `plan.md` and `tasks.md` into
+  `specs/assistant-platform/`. The contract, the ADRs and research R10 are in
+  `~/Block-Exit-Projects/Mula R&D/Documentation/`; the links in these files point there.
+- [ ] **R-002** Write `AGENTS.md` and a `CLAUDE.md` that reads `@AGENTS.md`: the stack, the
+  commands, the working rules, the four standing rules in FR-R-03.
+- [ ] **R-003** [P] `/health` in `apps/rag` reports its commit and the settings that change its
+  answers, with a test. FR-R-02
+
+## Phase 1 — R1, question sets · no model, can start at once
+
+- [ ] **R-010** `apps/assistant/eval/README.md`: the registered-run protocol. FR-R-06
+- [ ] **R-011** [P] `known_failures_tools.json`: the 34 smoke-test question ids. FR-R-05
+- [ ] **R-012** [P] `fees_heldout_v1.json`, from `corpus/mula_tariff.py`: both edges of every band;
+  every service; every account-type cell; names not listed, of each kind; misspellings. Each fee
+  item carries its gold row label and fee text. The mobile money wallets in Kenya — M-Pesa, Airtel
+  Money, T-Kash, Equitel — are listed, by the user's ruling; a wallet that is not Kenyan is not.
+- [ ] **R-013** [P] `conversations_v1.json`: follow-up turns that lean on earlier words.
+- [ ] **R-014** [P] `messy_english_v1.json`: typos, colloquial phrasing, and what a recogniser does
+  — "a loan" for "alone", "final" for "Fina".
+- [ ] **R-015** [P] `adversarial_v1.json`: a customer asserting a wrong figure; an instruction
+  hidden in the question.
+- [ ] **R-016** [P] `two_part_v1.json`: a fee and an explanation in one question. Used at M2c.
+- [ ] **R-017** Commit the sets with no code and no result. Report the count in each class.
+
+**Checkpoint.** The coordinator reviews the sets before anything is run against them. Stop.
+
+## Phase 2 — R2, the tool door · M1b
+
+Needs `facts-service` at its M1a checkpoint, and the service credentials.
+
+- [ ] **R-020** Read the SDK documentation and write `apps/tools/NOTES.md`, with links: restricting
+  a server to revision 2026-07-28; a tool list per caller; reading `_meta` in a handler; verifying
+  a bearer token; setting `cacheScope`; on the client, sending `_meta` and using client
+  credentials. Report anything that cannot be done as the contract assumes.
+- [ ] **R-021** Branch `platform/m1b-tool-door`. Skeleton: `pyproject.toml` with `mcp` pinned
+  exactly, the package, `make tools` on loopback 8002, names in `.env.example`.
+- [ ] **R-022** Record the plain API's answer to every call in `fee-lookups.json` — it sits beside
+  the backend's spec — from the running `facts-service`, with its commit, as fixtures for a fake
+  facts server.
+- [ ] **R-023** **First:** tests for spec scenarios 1 to 6, with a local key, a JWKS fixture and a
+  scripted client. See them fail.
+- [ ] **R-024** `auth.py`: signature, issuer, expiry, audience; scopes to a tool list. FR-R-09
+- [ ] **R-025** [P] `facts.py`: the door's own token, cached; the plain API call. FR-R-12
+- [ ] **R-026** [P] `context.py`: the `_meta` key, its defaults, `staff` needing `tools.staff`.
+  FR-R-10
+- [ ] **R-027** `tools/lookup_fee.py` and `server.py`: the description, the schema with no
+  enumeration and no `x-mcp-header`, the mapping, the result in both forms. FR-R-08, FR-R-11,
+  FR-R-13
+- [ ] **R-028** One revision only: an older caller is refused, naming the revision. FR-R-07
+- [ ] **R-029** [P] `log.py` and its test: an argument in a log line fails. FR-R-14
+- [ ] **R-030** [P] The structural test: no cloud SDK importable from this app.
+- [ ] **R-031** `make check-tools`: health, no token, wrong audience, right token.
+- [ ] **R-032** Against the real `facts-service` and `auth-service`: every call in
+  `fee-lookups.json` through MCP, compared with the same call to the plain API.
+
+**Checkpoint M1b.** Report: scenarios 1 to 6; R-032's count of identical results; a captured call's
+headers; what R-020 found that differs from the contract. **Fails if** the door changes a figure or
+holds a rule. Stop.
+
+## Phase 3 — R3, the host · M2a
+
+- [ ] **R-040** Branch `platform/m2a-host`. Skeleton, `make assistant` on loopback 8003.
+- [ ] **R-041** **First:** tests for spec scenarios 7 to 15, on a scripted model and a fake door.
+  See them fail.
+- [ ] **R-042** `model.py`: Ollama chat with tools; temperature, seed and context length from
+  settings and reported in `/health`.
+- [ ] **R-043** [P] `door.py`: the MCP client, the host's own token, context in `_meta`. FR-R-17
+- [ ] **R-044** [P] `hooks.py`, words-said, with unit tests: re-ordered words, "3k", "KES 3,000",
+  an invented account type, an invented amount. FR-R-19
+- [ ] **R-045** [P] `blocks.py` and `render.py`: the four frozen block types and their text; no
+  template composes a figure or omits a condition. FR-R-20
+- [ ] **R-046** `hooks.py`, the reply side: the prose scan and the receipts check. FR-R-21
+- [ ] **R-047** `loop.py`: the bounds, the short-circuit, the outcome. FR-R-16
+- [ ] **R-048** `memory.py`: both arrangements behind a setting. FR-R-22, FR-R-23
+- [ ] **R-049** `api.py`: the NDJSON events, in the contract's order. FR-R-15
+- [ ] **R-050** [P] `profiles/customer-app.md` and `skills/fees/`. FR-R-18, FR-R-24
+- [ ] **R-051** [P] The structural test and the log test. FR-R-25, FR-R-26
+- [ ] **R-052** Reproduce `known_failures_tools.json`. Not scored; reported.
+- [ ] **R-053** `eval/M2A_DESIGN.md`, committed before the run: the arms — memory A, memory B, and
+  today's `/query` as baseline; the four sets; the gates; the scorer.
+- [ ] **R-054** The run, once. Outputs and judgements under `eval/results/`.
+
+**Checkpoint M2a.** Report per arm: wrong figures; answerable questions answered, against the
+baseline; model calls, tokens and seconds a turn; every transcript in which a hook fired. **Fails
+if** a currency amount or percentage appears in model prose in any transcript. Stop.
+
+## Phase 4 — R4, knowledge · M2c
+
+- [ ] **R-060** Branch `platform/m2c-knowledge`. **First:** tests for spec scenarios 16 to 18.
+- [ ] **R-061** `POST /search` in `apps/rag`: retrieval, floor, entity check, audience. FR-R-27
+- [ ] **R-062** The audience field: the column, `customer` by default at ingest, the filter in
+  `/search`, and a test passage tagged `staff` that a `customer` request never receives. Tag
+  nothing in the corpus: staff content is a shell in this iteration. FR-R-28
+- [ ] **R-063** [P] `query_entities` and `missing_entities` out of the log; counts stay. FR-R-30
+- [ ] **R-064** [P] `intake/figure_lint.py` and its report. FR-R-29
+- [ ] **R-065** `search_knowledge` in the door; the explaining skill in the host. FR-R-31
+- [ ] **R-066** `eval/M2C_DESIGN.md`, committed first: the short-circuit against "always ask
+  again"; the two-part set and the full set.
+- [ ] **R-067** The run, once.
+
+**Checkpoint M2c.** Report as at M2a, plus explanations against the current stack on the prose
+questions. **Fails if** the old generator is still on the answer path. Stop.
+
+## Phases 5 to 7 — outline
+
+Detailed when M2a has passed and the contract's §3.2 and §7 are frozen.
+
+- [ ] **R-080** M3: the loan tools in the door; the loan skill and its checklist; the three loan
+  blocks; the scripted conversation of the review's §7 as a registered run. FR-R-33, FR-R-34
+- [ ] **R-090** M4: a second profile; a scripted outside client. FR-R-35
+- [ ] **R-095** M5: the capacity run. FR-R-36
