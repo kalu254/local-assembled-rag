@@ -9,7 +9,7 @@
    "kind": "amount_changes",
    "turns": [
     {
-     "user": "I'd like to send KES 8,000 to T-Kash. What will you charge?",
+     "user": "I'd like to send KES 6,400 to T-Kash. What will you charge?",
      "about": [
       "To M-Pesa or other mobile wallet"
      ]
@@ -63,9 +63,9 @@
    "kind": "service_changes",
    "turns": [
     {
-     "user": "Do I pay for a statement in the app on Mula Everyday?",
+     "user": "I only need the card in my phone, the virtual one. Does it cost anything?",
      "about": [
-      "Statement in app (PDF)"
+      "Virtual debit card"
      ]
     },
     {
@@ -81,15 +81,15 @@
    "kind": "asserts_a_figure",
    "turns": [
     {
-     "user": "What do you charge when I withdraw at another bank's ATM in Kenya?",
+     "user": "How is the Quick overdraft charged?",
      "about": [
-      "Withdrawal at another bank's ATM in Kenya"
+      "Quick overdraft"
      ]
     },
     {
-     "user": "I thought it was KES 100?",
+     "user": "So it's 1% a day?",
      "about": [
-      "Withdrawal at another bank's ATM in Kenya"
+      "Quick overdraft"
      ]
     }
    ]
@@ -99,13 +99,13 @@
    "kind": "after_not_listed",
    "turns": [
     {
-     "user": "What's the fee to send KES 2,500 to a Chipper Cash wallet?",
+     "user": "Do you charge for a letter of introduction to an embassy?",
      "about": []
     },
     {
-     "user": "Fine, to M-Pesa then.",
+     "user": "And for a stamped statement from the branch? Mine is a Mula Everyday account.",
      "about": [
-      "To M-Pesa or other mobile wallet"
+      "Stamped statement from branch"
      ]
     }
    ]
@@ -115,14 +115,14 @@
    "kind": "after_over_cap",
    "turns": [
     {
-     "user": "Can I send KES 120,000 to Airtel Money in one go?",
+     "user": "I need to send KES 95,000 to T-Kash. What's the fee?",
      "about": [
       "To M-Pesa or other mobile wallet",
       "Mobile wallet limit"
      ]
     },
     {
-     "user": "Then what would KES 60,000 cost?",
+     "user": "And for KES 44,000?",
      "about": [
       "To M-Pesa or other mobile wallet"
      ]
@@ -195,5 +195,8 @@
     }
    ]
   }
+ ],
+ "revisions": [
+  "2026-12-02, before any run of them: DC-01, DC-04, DC-05, DC-06 and DC-07 reworded after the coordinator's check against the held-out sets found them too near a held-out item in words or in what is asked. DC-02, DC-03, DC-08, DC-09 and DC-10 are unchanged."
  ]
 }
