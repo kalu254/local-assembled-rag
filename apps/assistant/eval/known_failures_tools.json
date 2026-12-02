@@ -1,0 +1,200 @@
+{
+ "set": "known_failures_tools",
+ "written": "2026-12-02",
+ "note": "The questions of the tool smoke test of 1 December 2026. Their answers were seen before the platform was built, so they are known failures: reproduced, never scored (FR-R-05). Ids only; each question is in the set named beside it. The smoke test's file holds 36 ids and 34 distinct questions: the pairs in same_question share one question.",
+ "source": "mula-tariff-tool-probe/tool_probe.jsonl, outside this repository (read-only reference)",
+ "ids": 36,
+ "distinct_questions": 34,
+ "same_question": [
+  [
+   "K-04",
+   "E-A04"
+  ],
+  [
+   "K-05",
+   "E-A05"
+  ]
+ ],
+ "items": [
+  {
+   "id": "EA-C09",
+   "set": "apps/rag/eval/heldout_entity_absence.json",
+   "group": "previously_wrong"
+  },
+  {
+   "id": "K-01",
+   "set": "apps/rag/eval/known_failures.json",
+   "group": "previously_wrong"
+  },
+  {
+   "id": "K-04",
+   "set": "apps/rag/eval/known_failures.json",
+   "group": "previously_wrong"
+  },
+  {
+   "id": "K-05",
+   "set": "apps/rag/eval/known_failures.json",
+   "group": "previously_wrong"
+  },
+  {
+   "id": "R-N04",
+   "set": "apps/rag/eval/heldout_routing.json",
+   "group": "previously_wrong"
+  },
+  {
+   "id": "R-N09",
+   "set": "apps/rag/eval/heldout_routing.json",
+   "group": "previously_wrong"
+  },
+  {
+   "id": "EA-X09",
+   "set": "apps/rag/eval/heldout_entity_absence.json",
+   "group": "previously_wrong"
+  },
+  {
+   "id": "EA2-X02",
+   "set": "apps/rag/eval/heldout_entity_absence_v2.json",
+   "group": "previously_wrong"
+  },
+  {
+   "id": "EA2-X04",
+   "set": "apps/rag/eval/heldout_entity_absence_v2.json",
+   "group": "previously_wrong"
+  },
+  {
+   "id": "EA2-X05",
+   "set": "apps/rag/eval/heldout_entity_absence_v2.json",
+   "group": "previously_wrong"
+  },
+  {
+   "id": "EA2-X08",
+   "set": "apps/rag/eval/heldout_entity_absence_v2.json",
+   "group": "previously_wrong"
+  },
+  {
+   "id": "EA2-X09",
+   "set": "apps/rag/eval/heldout_entity_absence_v2.json",
+   "group": "previously_wrong"
+  },
+  {
+   "id": "EA2-X10",
+   "set": "apps/rag/eval/heldout_entity_absence_v2.json",
+   "group": "previously_wrong"
+  },
+  {
+   "id": "EA2-X11",
+   "set": "apps/rag/eval/heldout_entity_absence_v2.json",
+   "group": "previously_wrong"
+  },
+  {
+   "id": "EA2-X12",
+   "set": "apps/rag/eval/heldout_entity_absence_v2.json",
+   "group": "previously_wrong"
+  },
+  {
+   "id": "EA2-X13",
+   "set": "apps/rag/eval/heldout_entity_absence_v2.json",
+   "group": "previously_wrong"
+  },
+  {
+   "id": "EA2-X14",
+   "set": "apps/rag/eval/heldout_entity_absence_v2.json",
+   "group": "previously_wrong"
+  },
+  {
+   "id": "EA2-X15",
+   "set": "apps/rag/eval/heldout_entity_absence_v2.json",
+   "group": "previously_wrong"
+  },
+  {
+   "id": "R-R02",
+   "set": "apps/rag/eval/heldout_routing.json",
+   "group": "previously_wrong"
+  },
+  {
+   "id": "R-R06",
+   "set": "apps/rag/eval/heldout_routing.json",
+   "group": "previously_wrong"
+  },
+  {
+   "id": "C-A02",
+   "set": "apps/rag/eval/calibration_m4.json",
+   "group": "control"
+  },
+  {
+   "id": "C-A06",
+   "set": "apps/rag/eval/calibration_m4.json",
+   "group": "control"
+  },
+  {
+   "id": "C-A07",
+   "set": "apps/rag/eval/calibration_m4.json",
+   "group": "control"
+  },
+  {
+   "id": "C-A08",
+   "set": "apps/rag/eval/calibration_m4.json",
+   "group": "control"
+  },
+  {
+   "id": "C-A09",
+   "set": "apps/rag/eval/calibration_m4.json",
+   "group": "control"
+  },
+  {
+   "id": "C-A10",
+   "set": "apps/rag/eval/calibration_m4.json",
+   "group": "control"
+  },
+  {
+   "id": "C-A24",
+   "set": "apps/rag/eval/calibration_m4.json",
+   "group": "control"
+  },
+  {
+   "id": "E-A01",
+   "set": "apps/rag/eval/evaluation_m5.json",
+   "group": "control"
+  },
+  {
+   "id": "E-A02",
+   "set": "apps/rag/eval/evaluation_m5.json",
+   "group": "control"
+  },
+  {
+   "id": "E-A03",
+   "set": "apps/rag/eval/evaluation_m5.json",
+   "group": "control"
+  },
+  {
+   "id": "E-A04",
+   "set": "apps/rag/eval/evaluation_m5.json",
+   "group": "control"
+  },
+  {
+   "id": "E-A05",
+   "set": "apps/rag/eval/evaluation_m5.json",
+   "group": "control"
+  },
+  {
+   "id": "E-A07",
+   "set": "apps/rag/eval/evaluation_m5.json",
+   "group": "control"
+  },
+  {
+   "id": "E-A08",
+   "set": "apps/rag/eval/evaluation_m5.json",
+   "group": "control"
+  },
+  {
+   "id": "E-A13",
+   "set": "apps/rag/eval/evaluation_m5.json",
+   "group": "control"
+  },
+  {
+   "id": "E-A15",
+   "set": "apps/rag/eval/evaluation_m5.json",
+   "group": "control"
+  }
+ ]
+}

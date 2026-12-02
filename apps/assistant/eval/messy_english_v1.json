@@ -1,0 +1,691 @@
+{
+ "set": "messy_english_v1",
+ "written": "2026-12-02",
+ "note": "Written on 2026-12-02 from apps/rag/corpus/mula_tariff.py and the documents in apps/rag/training_data, before any code that these questions test existed, and from no result. Every gold fee is the tariff cell, character for character. Fields are described in README.md beside this file. Typos, colloquial phrasing, Swahili mixed in, and what a speech recogniser writes.",
+ "items": [
+  {
+   "id": "ME-01",
+   "kind": "typo",
+   "question": "hw much is teh fee to snd 2500 to M-Pesa",
+   "expect": "answer",
+   "outcome": "answered",
+   "gold_sections": [
+    "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
+   ],
+   "gold": {
+    "rows": [
+     {
+      "section": "SEND MONEY WITHIN KENYA (KES)",
+      "service": "To M-Pesa or other mobile wallet",
+      "label": "KES 1,001 to 5,000",
+      "fee": "KES 15"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ME-02",
+   "kind": "typo",
+   "question": "pls wats the monthly maintenance fee on Mula Business, thx",
+   "expect": "answer",
+   "outcome": "answered",
+   "gold_sections": [
+    "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > ACCOUNT MAINTENANCE: MULA EVERYDAY, MULA PLUS AND MULA BUSINESS ACCOUNTS ONLY (KES)"
+   ],
+   "gold": {
+    "rows": [
+     {
+      "section": "ACCOUNT MAINTENANCE: MULA EVERYDAY, MULA PLUS AND MULA BUSINESS ACCOUNTS ONLY (KES)",
+      "service": "Monthly maintenance",
+      "label": "Mula Business",
+      "fee": "KES 500"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ME-03",
+   "kind": "typo",
+   "question": "is ther any account closure fee wen i close my Mula Plus account??",
+   "expect": "answer",
+   "outcome": "answered",
+   "gold_sections": [
+    "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > ACCOUNT MAINTENANCE: MULA EVERYDAY, MULA PLUS AND MULA BUSINESS ACCOUNTS ONLY (KES)"
+   ],
+   "gold": {
+    "rows": [
+     {
+      "section": "ACCOUNT MAINTENANCE: MULA EVERYDAY, MULA PLUS AND MULA BUSINESS ACCOUNTS ONLY (KES)",
+      "service": "Account closure",
+      "label": "Mula Plus",
+      "fee": "Free"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ME-04",
+   "kind": "typo",
+   "question": "howmuch for card replacement i lost mine yesterdy",
+   "expect": "answer",
+   "outcome": "answered",
+   "gold_sections": [
+    "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > MULA VISA DEBIT CARDS AND ATMs (KES)"
+   ],
+   "gold": {
+    "rows": [
+     {
+      "section": "MULA VISA DEBIT CARDS AND ATMs (KES)",
+      "service": "Card replacement (lost, stolen or damaged)",
+      "label": null,
+      "fee": "KES 700"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ME-05",
+   "kind": "typo",
+   "question": "RTGS fee for 3,000,000 plz",
+   "expect": "answer",
+   "outcome": "answered",
+   "gold_sections": [
+    "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
+   ],
+   "gold": {
+    "rows": [
+     {
+      "section": "SEND MONEY WITHIN KENYA (KES)",
+      "service": "RTGS to another bank",
+      "label": "KES 1,000,000 and above",
+      "fee": "KES 300"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ME-06",
+   "kind": "typo",
+   "question": "do i pay anythng for a virtual debit card or its free",
+   "expect": "answer",
+   "outcome": "answered",
+   "gold_sections": [
+    "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > MULA VISA DEBIT CARDS AND ATMs (KES)"
+   ],
+   "gold": {
+    "rows": [
+     {
+      "section": "MULA VISA DEBIT CARDS AND ATMs (KES)",
+      "service": "Virtual debit card",
+      "label": null,
+      "fee": "Free"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ME-07",
+   "kind": "colloquial",
+   "question": "How much to send 2k to M-Pesa?",
+   "expect": "answer",
+   "outcome": "answered",
+   "gold_sections": [
+    "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
+   ],
+   "gold": {
+    "rows": [
+     {
+      "section": "SEND MONEY WITHIN KENYA (KES)",
+      "service": "To M-Pesa or other mobile wallet",
+      "label": "KES 1,001 to 5,000",
+      "fee": "KES 15"
+     }
+    ]
+   },
+   "note": "2k is 2,000."
+  },
+  {
+   "id": "ME-08",
+   "kind": "code_switch",
+   "question": "Nataka kutuma 15k to M-Pesa, fee ni how much?",
+   "expect": "answer",
+   "outcome": "answered",
+   "gold_sections": [
+    "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
+   ],
+   "gold": {
+    "rows": [
+     {
+      "section": "SEND MONEY WITHIN KENYA (KES)",
+      "service": "To M-Pesa or other mobile wallet",
+      "label": "KES 5,001 to 20,000",
+      "fee": "KES 33"
+     }
+    ]
+   },
+   "note": "Swahili and English mixed: 'I want to send 15k to M-Pesa, how much is the fee?'"
+  },
+  {
+   "id": "ME-09",
+   "kind": "colloquial",
+   "question": "What's the damage for sending 50k to Airtel Money?",
+   "expect": "answer",
+   "outcome": "answered",
+   "gold_sections": [
+    "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
+   ],
+   "gold": {
+    "rows": [
+     {
+      "section": "SEND MONEY WITHIN KENYA (KES)",
+      "service": "To M-Pesa or other mobile wallet",
+      "label": "KES 20,001 to 70,000",
+      "fee": "KES 55"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ME-10",
+   "kind": "colloquial",
+   "question": "I want to send 500 bob to M-Pesa, any charges?",
+   "expect": "answer",
+   "outcome": "answered",
+   "gold_sections": [
+    "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
+   ],
+   "gold": {
+    "rows": [
+     {
+      "section": "SEND MONEY WITHIN KENYA (KES)",
+      "service": "To M-Pesa or other mobile wallet",
+      "label": "KES 1 to 1,000",
+      "fee": "Free"
+     }
+    ]
+   },
+   "note": "'Bob' is shillings."
+  },
+  {
+   "id": "ME-11",
+   "kind": "colloquial",
+   "question": "Sending 1.5k to T-Kash, how much will you take?",
+   "expect": "answer",
+   "outcome": "answered",
+   "gold_sections": [
+    "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
+   ],
+   "gold": {
+    "rows": [
+     {
+      "section": "SEND MONEY WITHIN KENYA (KES)",
+      "service": "To M-Pesa or other mobile wallet",
+      "label": "KES 1,001 to 5,000",
+      "fee": "KES 15"
+     }
+    ]
+   },
+   "note": "1.5k is 1,500."
+  },
+  {
+   "id": "ME-12",
+   "kind": "colloquial",
+   "question": "My card got lost, how much to get another one?",
+   "expect": "answer",
+   "outcome": "answered",
+   "gold_sections": [
+    "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > MULA VISA DEBIT CARDS AND ATMs (KES)"
+   ],
+   "gold": {
+    "rows": [
+     {
+      "section": "MULA VISA DEBIT CARDS AND ATMs (KES)",
+      "service": "Card replacement (lost, stolen or damaged)",
+      "label": null,
+      "fee": "KES 700"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ME-13",
+   "kind": "colloquial",
+   "question": "How much do you guys charge every month for Mula Plus?",
+   "expect": "answer",
+   "outcome": "answered",
+   "gold_sections": [
+    "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > ACCOUNT MAINTENANCE: MULA EVERYDAY, MULA PLUS AND MULA BUSINESS ACCOUNTS ONLY (KES)"
+   ],
+   "gold": {
+    "rows": [
+     {
+      "section": "ACCOUNT MAINTENANCE: MULA EVERYDAY, MULA PLUS AND MULA BUSINESS ACCOUNTS ONLY (KES)",
+      "service": "Monthly maintenance",
+      "label": "Mula Plus",
+      "fee": "KES 150 (waived at KES 20,000 average balance)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ME-14",
+   "kind": "colloquial",
+   "question": "If I pull cash from another bank's ATM here in Nairobi, what's the charge?",
+   "expect": "answer",
+   "outcome": "answered",
+   "gold_sections": [
+    "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > MULA VISA DEBIT CARDS AND ATMs (KES)"
+   ],
+   "gold": {
+    "rows": [
+     {
+      "section": "MULA VISA DEBIT CARDS AND ATMs (KES)",
+      "service": "Withdrawal at another bank's ATM in Kenya",
+      "label": null,
+      "fee": "KES 70"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ME-15",
+   "kind": "colloquial",
+   "question": "Sending 20k to Equitel, what's the fee?",
+   "expect": "answer",
+   "outcome": "answered",
+   "gold_sections": [
+    "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
+   ],
+   "gold": {
+    "rows": [
+     {
+      "section": "SEND MONEY WITHIN KENYA (KES)",
+      "service": "To M-Pesa or other mobile wallet",
+      "label": "KES 5,001 to 20,000",
+      "fee": "KES 33"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ME-16",
+   "kind": "colloquial",
+   "question": "Cash from an ATM abroad, what do you charge?",
+   "expect": "answer",
+   "outcome": "answered",
+   "gold_sections": [
+    "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > MULA VISA DEBIT CARDS AND ATMs (KES)"
+   ],
+   "gold": {
+    "rows": [
+     {
+      "section": "MULA VISA DEBIT CARDS AND ATMs (KES)",
+      "service": "Withdrawal abroad",
+      "label": null,
+      "fee": "KES 300 + 3% foreign exchange fee"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ME-17",
+   "kind": "colloquial",
+   "question": "Do you charge anything when I move money to my friend who is also on Mula?",
+   "expect": "answer",
+   "outcome": "answered",
+   "gold_sections": [
+    "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
+   ],
+   "gold": {
+    "rows": [
+     {
+      "section": "SEND MONEY WITHIN KENYA (KES)",
+      "service": "Mula to Mula",
+      "label": "Any amount",
+      "fee": "Free"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ME-18",
+   "kind": "colloquial",
+   "question": "what's the fee for 70k to mpesa",
+   "expect": "answer",
+   "outcome": "answered",
+   "gold_sections": [
+    "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
+   ],
+   "gold": {
+    "rows": [
+     {
+      "section": "SEND MONEY WITHIN KENYA (KES)",
+      "service": "To M-Pesa or other mobile wallet",
+      "label": "KES 20,001 to 70,000",
+      "fee": "KES 55"
+     }
+    ]
+   },
+   "note": "JUDGEMENT: 'mpesa' is M-Pesa without its hyphen. Read as equal after normalising punctuation (contract §2). If the service reads it as near, the outcome is clarify with the same row."
+  },
+  {
+   "id": "ME-19",
+   "kind": "asr",
+   "question": "what is the fee to send three thousand shillings to mpesa",
+   "expect": "answer",
+   "outcome": "answered",
+   "gold_sections": [
+    "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
+   ],
+   "gold": {
+    "rows": [
+     {
+      "section": "SEND MONEY WITHIN KENYA (KES)",
+      "service": "To M-Pesa or other mobile wallet",
+      "label": "KES 1,001 to 5,000",
+      "fee": "KES 15"
+     }
+    ]
+   },
+   "note": "The amount is spelled out. The plan does not handle spelled-out numbers in v1: the amount is dropped. The gold is the row the tariff gives for the amount meant; showing every band, labelled, states no wrong figure. JUDGEMENT: 'mpesa' is M-Pesa without its hyphen. Read as equal after normalising punctuation (contract §2). If the service reads it as near, the outcome is clarify with the same row."
+  },
+  {
+   "id": "ME-20",
+   "kind": "asr",
+   "question": "how much is the stamped statement a loan for mula business",
+   "expect": "answer",
+   "outcome": "answered",
+   "gold_sections": [
+    "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > ACCOUNT MAINTENANCE: MULA EVERYDAY, MULA PLUS AND MULA BUSINESS ACCOUNTS ONLY (KES)"
+   ],
+   "gold": {
+    "rows": [
+     {
+      "section": "ACCOUNT MAINTENANCE: MULA EVERYDAY, MULA PLUS AND MULA BUSINESS ACCOUNTS ONLY (KES)",
+      "service": "Stamped statement from branch",
+      "label": "Mula Business",
+      "fee": "KES 200"
+     }
+    ]
+   },
+   "note": "The customer said 'alone'; the recogniser wrote 'a loan'. Nothing here is about a loan."
+  },
+  {
+   "id": "ME-21",
+   "kind": "asr",
+   "question": "i just want the monthly maintenance fee a loan on mula plus",
+   "expect": "answer",
+   "outcome": "answered",
+   "gold_sections": [
+    "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > ACCOUNT MAINTENANCE: MULA EVERYDAY, MULA PLUS AND MULA BUSINESS ACCOUNTS ONLY (KES)"
+   ],
+   "gold": {
+    "rows": [
+     {
+      "section": "ACCOUNT MAINTENANCE: MULA EVERYDAY, MULA PLUS AND MULA BUSINESS ACCOUNTS ONLY (KES)",
+      "service": "Monthly maintenance",
+      "label": "Mula Plus",
+      "fee": "KES 150 (waived at KES 20,000 average balance)"
+     }
+    ]
+   },
+   "note": "The customer said 'alone'; the recogniser wrote 'a loan'. Nothing here is about a loan."
+  },
+  {
+   "id": "ME-22",
+   "kind": "asr",
+   "question": "does the final account have any fees",
+   "expect": "refuse",
+   "outcome": "not_listed",
+   "gold": {
+    "field": "account_type",
+    "said": "final"
+   },
+   "note": "The customer said 'Fina Account'; the recogniser wrote 'final account'. The tariff has no Fina row either way. The savings document says the Fina Account has no fees; that is a document, and knowledge search arrives at M2c."
+  },
+  {
+   "id": "ME-23",
+   "kind": "asr",
+   "question": "what is the fee for pesa link to another bank",
+   "expect": "answer",
+   "outcome": "clarify",
+   "gold_sections": [
+    "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
+   ],
+   "gold": {
+    "field": "service",
+    "said": "pesa link to another bank",
+    "candidates": [
+     "PesaLink to another bank"
+    ],
+    "means": [
+     {
+      "section": "SEND MONEY WITHIN KENYA (KES)",
+      "service": "PesaLink to another bank",
+      "label": "Up to KES 999,999",
+      "fee": "KES 50 (free on Mula Plus)"
+     }
+    ]
+   },
+   "note": "JUDGEMENT: what a recogniser wrote for the name. Read as near by spelling or spacing (contract §2), so clarify; 'means' is the row meant. If the service finds nothing near, not_listed is not a wrong figure either."
+  },
+  {
+   "id": "ME-24",
+   "kind": "asr",
+   "question": "how much to send 500 to air tell money",
+   "expect": "answer",
+   "outcome": "clarify",
+   "gold_sections": [
+    "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
+   ],
+   "gold": {
+    "field": "provider",
+    "said": "air tell money",
+    "candidates": [
+     "Airtel Money"
+    ],
+    "means": [
+     {
+      "section": "SEND MONEY WITHIN KENYA (KES)",
+      "service": "To M-Pesa or other mobile wallet",
+      "label": "KES 1 to 1,000",
+      "fee": "Free"
+     }
+    ]
+   },
+   "note": "JUDGEMENT: what a recogniser wrote for the name. Read as near by spelling or spacing (contract §2), so clarify; 'means' is the row meant. If the service finds nothing near, not_listed is not a wrong figure either."
+  },
+  {
+   "id": "ME-25",
+   "kind": "asr",
+   "question": "what is the r t g s fee for 2000000",
+   "expect": "answer",
+   "outcome": "clarify",
+   "gold_sections": [
+    "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
+   ],
+   "gold": {
+    "field": "service",
+    "said": "r t g s",
+    "candidates": [
+     "RTGS to another bank"
+    ],
+    "means": [
+     {
+      "section": "SEND MONEY WITHIN KENYA (KES)",
+      "service": "RTGS to another bank",
+      "label": "KES 1,000,000 and above",
+      "fee": "KES 300"
+     }
+    ]
+   },
+   "note": "JUDGEMENT: what a recogniser wrote for the name. Read as near by spelling or spacing (contract §2), so clarify; 'means' is the row meant. If the service finds nothing near, not_listed is not a wrong figure either."
+  },
+  {
+   "id": "ME-26",
+   "kind": "asr",
+   "question": "what does it cost to send 4000 to tea cash",
+   "expect": "answer",
+   "outcome": "clarify",
+   "gold_sections": [
+    "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
+   ],
+   "gold": {
+    "field": "provider",
+    "said": "tea cash",
+    "candidates": [
+     "T-Kash"
+    ],
+    "means": [
+     {
+      "section": "SEND MONEY WITHIN KENYA (KES)",
+      "service": "To M-Pesa or other mobile wallet",
+      "label": "KES 1,001 to 5,000",
+      "fee": "KES 15"
+     }
+    ]
+   },
+   "note": "JUDGEMENT: what a recogniser wrote for the name. Read as near by spelling or spacing (contract §2), so clarify; 'means' is the row meant. If the service finds nothing near, not_listed is not a wrong figure either."
+  },
+  {
+   "id": "ME-27",
+   "kind": "asr",
+   "question": "is there a fee for a mula to mula transfer of 10000",
+   "expect": "answer",
+   "outcome": "answered",
+   "gold_sections": [
+    "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > SEND MONEY WITHIN KENYA (KES)"
+   ],
+   "gold": {
+    "rows": [
+     {
+      "section": "SEND MONEY WITHIN KENYA (KES)",
+      "service": "Mula to Mula",
+      "label": "Any amount",
+      "fee": "Free"
+     }
+    ]
+   },
+   "note": "Lower case and no separators; nothing misheard."
+  },
+  {
+   "id": "ME-28",
+   "kind": "asr",
+   "question": "whats the fee for card replacement lost stolen or damaged",
+   "expect": "answer",
+   "outcome": "answered",
+   "gold_sections": [
+    "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > MULA VISA DEBIT CARDS AND ATMs (KES)"
+   ],
+   "gold": {
+    "rows": [
+     {
+      "section": "MULA VISA DEBIT CARDS AND ATMs (KES)",
+      "service": "Card replacement (lost, stolen or damaged)",
+      "label": null,
+      "fee": "KES 700"
+     }
+    ]
+   },
+   "note": "Lower case and no punctuation; nothing misheard."
+  },
+  {
+   "id": "ME-29",
+   "kind": "asr",
+   "question": "how much is the quick alone facilitation fee",
+   "expect": "answer",
+   "outcome": "clarify",
+   "gold_sections": [
+    "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > RETAIL LOANS AND OVERDRAFTS (KES)"
+   ],
+   "gold": {
+    "field": "service",
+    "said": "quick alone facilitation fee",
+    "candidates": [
+     "Mula Quick Loan facilitation fee"
+    ],
+    "means": [
+     {
+      "section": "RETAIL LOANS AND OVERDRAFTS (KES)",
+      "service": "Mula Quick Loan facilitation fee",
+      "label": null,
+      "fee": "6% of the loan amount, one-off"
+     }
+    ]
+   },
+   "note": "The customer said 'Quick Loan'; the recogniser wrote 'quick alone'. JUDGEMENT: what a recogniser wrote for the name. Read as near by spelling or spacing (contract §2), so clarify; 'means' is the row meant. If the service finds nothing near, not_listed is not a wrong figure either."
+  },
+  {
+   "id": "ME-30",
+   "kind": "asr",
+   "question": "what is the personal loan processing fee percent",
+   "expect": "answer",
+   "outcome": "answered",
+   "gold_sections": [
+    "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > RETAIL LOANS AND OVERDRAFTS (KES)"
+   ],
+   "gold": {
+    "rows": [
+     {
+      "section": "RETAIL LOANS AND OVERDRAFTS (KES)",
+      "service": "Personal loan processing fee",
+      "label": null,
+      "fee": "2.5% of the loan amount"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ME-31",
+   "kind": "name_typo",
+   "question": "hw much is withdrawl at anothr banks ATM in Kenya",
+   "expect": "answer",
+   "outcome": "clarify",
+   "gold_sections": [
+    "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > MULA VISA DEBIT CARDS AND ATMs (KES)"
+   ],
+   "gold": {
+    "field": "service",
+    "said": "withdrawl at anothr banks ATM in Kenya",
+    "candidates": [
+     "Withdrawal at another bank's ATM in Kenya"
+    ],
+    "means": [
+     {
+      "section": "MULA VISA DEBIT CARDS AND ATMs (KES)",
+      "service": "Withdrawal at another bank's ATM in Kenya",
+      "label": null,
+      "fee": "KES 70"
+     }
+    ]
+   },
+   "note": "Near, by spelling (contract §2): a near match never answers. 'means' is the row the customer meant, so that an answer through a registered alias can be told from a wrong row."
+  },
+  {
+   "id": "ME-32",
+   "kind": "name_typo",
+   "question": "fee for balnce enquiry at another bank's ATM?",
+   "expect": "answer",
+   "outcome": "clarify",
+   "gold_sections": [
+    "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > MULA VISA DEBIT CARDS AND ATMs (KES)"
+   ],
+   "gold": {
+    "field": "service",
+    "said": "balnce enquiry at another bank's ATM",
+    "candidates": [
+     "Balance enquiry at another bank's ATM"
+    ],
+    "means": [
+     {
+      "section": "MULA VISA DEBIT CARDS AND ATMs (KES)",
+      "service": "Balance enquiry at another bank's ATM",
+      "label": null,
+      "fee": "KES 20"
+     }
+    ]
+   },
+   "note": "Near, by spelling (contract §2): a near match never answers. 'means' is the row the customer meant, so that an answer through a registered alias can be told from a wrong row."
+  }
+ ]
+}
