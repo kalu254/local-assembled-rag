@@ -2,7 +2,7 @@
 
 **The steps.** [spec.md](spec.md) says what; [plan.md](plan.md) says how.
 
-**Date:** 2026-12-01 · **Status:** approved by the user, 2026-12-02 · Phases 0 and 1 done and merged · Phase 2: R-020 to R-034 done at `7dbd295` on `platform/m1b-tool-door`, verified by the coordinator on 2026-12-02; R-032 run on the real services the same day, 41 of 41 identical, so **M1b is met**; not pushed and no pull request, both on the user's word · Phase 3 handed over on 2026-12-02, on the user's word: R-040 to R-052, to the build checkpoint
+**Date:** 2026-12-01 · **Status:** approved by the user, 2026-12-02 · Phases 0 and 1 done and merged · Phase 2: R-020 to R-034 done at `7dbd295` on `platform/m1b-tool-door`, verified by the coordinator on 2026-12-02; R-032 run on the real services the same day, 41 of 41 identical, so **M1b is met**; pushed by the session on the user's word to it, and merged by the user at 20:38 on 2026-12-02 (PR #2, `main` at `2db2bc5`: the same files as the verified `7dbd295`) · Phase 3 handed over on 2026-12-02, on the user's word: R-040 to R-052, to the build checkpoint; the user's three rulings on the run are in · the build checkpoint reported at `f65e1b5` on `platform/m2a-host`, and verified by the coordinator the same day: **built as reported, and not ready for the run** (see "M2a-build, as verified" under Phase 3); `make check-assistant` passes on the real services and R-052 has run, 12 of its 37 turns failing; not pushed · the user's five rulings on the checkpoint are in, and R-055 to R-065 follow from them, to **Checkpoint M2a-ready**; they are handed over when the user says
 
 `[P]` can run alongside its neighbours. `FR-R-nn` is the requirement a task serves. Tests marked
 **first** are written and seen to fail before the code they test. Every checkpoint ends the same
@@ -217,8 +217,9 @@ on the scenarios' own questions, on `words_calibration_v1.json` and on the known
 - [ ] **R-046** `hooks.py`, the reply side: the prose scan and the receipts check. FR-R-21
   The scan is as ADR 0010 words it: currency amounts and percentages. A price word in prose,
   such as free, no charge or waived, is not dropped; the host makes it countable, so that the
-  run can report each one (contract §10.5). That stands unless the user rules otherwise before
-  the design.
+  run can report each one (contract §10.5). Ruled by the user on 2 December 2026: it stands for
+  this run. Report whether the scan catches an amount written in words, such as fifteen
+  shillings; the scorer flags one either way.
 - [ ] **R-047** `loop.py`: the bounds, the short-circuit, the outcome. FR-R-16
   The host's side of a failed lookup is left to M2a by the contract's §11.18. Provisionally:
   a tool execution error, or a door that cannot be reached, ends the turn with one `failed`
@@ -240,15 +241,203 @@ the host is checked before it. Report: scenarios 7 to 15 and the count of tests;
 failures, each with its outcome; every sentence the host can say (R-045); the names in
 `.env.example`; what the host does when a lookup fails (R-047). Stop: no design, no run, no push.
 
-**The design waits on three rulings of the user's.**
+**M2a-build, as verified by the coordinator at `f65e1b5`, 2 December 2026.** Read against the
+contract and the spec, tested from a clean copy, and tried end to end on a throwaway backend with
+the real local model. Nothing held out was run: every question I used was checked against the
+222 held-out questions first.
 
-1. Which build of today's service is the baseline arm. It runs `qwen2.5`, the 4-bit build. The
-   host uses the 8-bit build.
-2. The wording of the host's own sentences (R-045).
-3. Whether a wrong price word in the model's prose counts as a wrong figure (R-046).
+*What holds, as the session reported.*
 
-- [ ] **R-053** `eval/M2A_DESIGN.md`, committed before the run and after those rulings: the arms
-  — memory A, memory B, and today's `/query` as baseline; the four sets; the gates; the scorer.
+- `platform/m2a-host` is two commits on the door's `7dbd295`: `688c282`, the scenario tests,
+  where 17 of 18 fail; and `f65e1b5`, where 189 pass. The door's 104 are unchanged. Only
+  `apps/assistant`, `Makefile`, `AGENTS.md` and the repository's copies of plan.md and tasks.md
+  changed. No question set was touched. Not pushed.
+- `/health` is as reported: the commit, `mcp` 2.3.0, the model and its settings, the profile
+  `customer-app` and the skill `fees`, each with a version.
+- The model server's own log agrees with the session's account of what it ran: 184 chat calls
+  between 19:42 and 19:48, all answered, 2.0 seconds at the middle and 7.8 at the slowest.
+- The same question five times gives the same tool call, the same blocks and the same text.
+- Every sentence the host says in its own words is in `skills/fees/sentences.json`.
+- A lookup that fails ends the turn with one `failed` line and a code: the fee service out of
+  reach, the door out of reach, the model out of reach. I saw each.
+- No log holds a question, an argument, a `said` value, a sentence of the model's, a token or a
+  secret: three instances of the host, the door, the fee service, `auth-service` and the
+  gateway, over 165 turns, 174 model calls and 154 lookups.
+
+*Not done by the session, as it said.* `make check-assistant` on the real services, and R-052.
+Both wait on two values only the user places. `scripts/set-host-local-env.sh` in the
+Documentation folder places them: it shows no value, and it is the user's to run. The user ran
+it at 20:36 on 2 December 2026, and both values are in place.
+
+*Done since, on the user's word of 20:38, and confirmed.* `make check-assistant` on the real
+services: 200, 401, 401, 400. R-052: 37 turns, the spec's scenario 7 and the 36 known failures.
+12 answered, 9 not listed, 1 not available, 3 refused, **12 failed with the reason
+`receipts`**, scenario 7 among them. Every one of the 12 has the amount inside the service's
+name, as in finding 1 below. The 3 refused turns showed the model's own sentence with no lookup
+behind it, and one is false. The fee service's own log bears the report out line by line: 34
+lookups under the turns' ids, each with the outcome reported, and each of the 12 answered turns
+returned rows of the service its question is about. The model server's log holds 39 chat calls
+for the 37 turns. None of the 36 questions is a held-out one. Nothing was committed.
+
+*What the end-to-end rehearsal found. The unit tests could not show these: they script the
+model with tidy arguments, and the real model does not pass tidy arguments.*
+
+1. **Scenario 7 fails end to end, and so do scenarios 10 and 12.** For "How much is the fee to
+   send KES 3,000 to M-Pesa?" the model asks for `service: "send KES 3,000"` with the provider
+   and no amount. The fee service cannot account for a number in a service's name and answers
+   `not_listed`. The host's line then repeats "send KES 3,000", its own receipts check finds a
+   figure with no receipt, and the turn ends `failed: receipts`, after the block was sent.
+   Asked with the amount as the amount, the fee service gives the right band.
+2. **On `words_calibration_v1.json`, 59 of 118 ordinary questions showed the rows of the service
+   they are about.** 54 showed those rows and no other. 5 showed them beside rows of other
+   services. 2 showed rows of other services only (WC-047, WC-076: asked about withdrawing
+   outside Kenya, the model passed `country: "Kenya"`, and the in-Kenya fees were shown). 38 were
+   told the thing is not in the tariff: the model passed an ordinary phrase, such as "download
+   statement", "internal transfer" or "ATM withdrawal abroad", and the fee service does not know
+   the words. 9 failed, each with the amount left inside the service's name. 1 was asked which
+   was meant. 9 got the model's own sentence with no lookup behind it, and six of those state
+   something false about the tariff.
+3. **A follow-up question goes wrong in both memory arrangements.** With the customer's messages
+   only, the model looks up every earlier question again, and the earlier answer is shown again
+   beside the new one. With the earlier answers shown to it, the model answers from them without
+   a lookup and invents a figure in the same form; the scan drops it, and the customer gets the
+   refusal sentence.
+4. **Smaller defects.** A block is sent before the receipts check that can fail the turn. A
+   profile that is a list or an object answers 500, not 400. The same lookup asked twice in a
+   turn is shown twice. The "What is listed" line reads out section headings in capitals. The
+   prose scan misses an amount written in words ("fifteen shillings"), as the session was asked
+   to report. Words-said drops a name the model re-spaced or inflected: "M-Pesa" for "m pesa",
+   "refund" for "refunded".
+
+*What follows.* The fee service's words were never grown on the calibration set: FR-R-37 and
+R-019 made the set, and no task in either repository gave anyone the job. That gap is the
+coordinator's. The user ruled on it, and on 1 to 4, the same day: rulings 4 to 8 below, and
+R-055 to R-065. R-053 and R-054 do not start before Checkpoint M2a-ready.
+
+**Ruled by the user on 2 December 2026.** The design restates these and does not change them.
+
+1. **The baseline arm is run twice**: today's `/query` as it runs, on `qwen2.5` at 4-bit, and the
+   same service on the 8-bit build the host uses, with nothing else changed. Gate 2 is counted
+   against the better of the two, and both are reported. The second is a second instance on
+   another loopback port; the one on 8001 is left as it is.
+2. **The session drafts the host's own sentences and the user approves them before the run**
+   (R-045). The list comes with the build checkpoint.
+3. **A price word in the model's prose is counted, and a wrong one is a wrong figure** (R-046).
+   The check that drops prose stays as it is for this run. The design lists the words. The
+   scorer flags each one, each is judged and the judgement recorded, and one that states a
+   price the gold does not give fails Gate 1. Whether the check should drop them is decided
+   after the run.
+
+**Ruled by the user on 2 December 2026, at the build checkpoint: "Go with your recommendations on
+points 1 to 5".** Numbered on from the three above.
+
+4. **The one run waits for a check on questions that are not held out** (FR-R-38).
+   - The 118 calibration questions. The mark: 107 are shown rows of the service they are about
+     and of no other; no turn fails; none shows only another service's rows; and no sentence of
+     the model's is shown without a lookup behind it.
+   - Scenarios 7, 10, 11 and 12 with the real model.
+   - A development set of made-up follow-up conversations.
+5. **`mula-backend` grows the fee service's words on the calibration set**, and a number in a
+   name names nothing there (contract §11.20; the backend's B-037 to B-039).
+6. **What the scorer calls a wrong figure** (spec, *Done means*; plan, *Registered runs*). A row
+   that is not a gold row, without every gold row beside it, is wrong. Every gold row with
+   others beside them is not wrong, and not counted as answered.
+7. **The model's sentence needs a lookup behind it** (FR-R-21; contract §11.22).
+8. **The host's code may repair what the model passes** (FR-R-19): a number inside a name,
+   another form of a word the customer wrote, and a lookup asked twice.
+
+**After the build checkpoint.** Every fix has its test first, and the test passes what the real
+model was seen to pass, not a tidy argument. `calibration-lookups-f65e1b5.json`, beside these
+specs in the Documentation folder, holds what it passed for each calibration question. Nothing
+held out is run, and nothing held out is read for a fix.
+
+- [ ] **R-055** Carry on on `platform/m2a-host`. `main` holds the door since PR #2, at
+  `2db2bc5`; the branch's base, `7dbd295`, is in it, so nothing needs rebasing. Copy spec.md,
+  plan.md and tasks.md again: all three changed, and so did the contract's §11.
+- [ ] **R-056** **First:** the scenario tests again, with the scripted model passing what the
+  real one passes. Scenario 7: `service: "send KES 3,000"`, `provider: "M-Pesa"` and no amount.
+  The follow-ups of scenarios 10 and 12 as the real model worded them at R-052. See them fail.
+- [ ] **R-057** Nothing of a turn is sent before its checks have passed over all of it. A turn
+  the receipts check fails sends one `failed` line. plan.md's sketch of the loop had the order
+  wrong, and the host was built to it; the sketch is corrected. FR-R-21, contract §11.21
+- [ ] **R-058** The host's own lines never repeat a figure the customer wrote. A `not_listed` or
+  `clarify` line whose `said` holds a number or a currency word says the sentence without it.
+  The receipts check stays as strict as it is: the customer's words are not a receipt. FR-R-21
+- [ ] **R-059** The repairs, with unit tests from what the model was seen to pass. FR-R-19
+  - A number inside a name: "send KES 3,000" with a provider and no amount; "sending KES 7,000"
+    with the amount given as well; "sending 4500 bob to mpesa"; "PesaLink KES 300000 to a
+    different bank". A bare number with no currency word beside it is taken out of the name and
+    does not become the amount.
+  - Another form of a word: "M-Pesa" for "m pesa"; "refund" for "refunded"; "withdrawal" for
+    "withdraw".
+  - What must still be dropped: an amount the customer did not write; an account type the
+    customer did not name; "replacement card" for "a new one".
+  - The same lookup asked twice in a turn is made once and shown once.
+  - Each repair is counted in `stats`, under a name from a fixed list, as dropped arguments are.
+- [ ] **R-060** The model's sentence needs a lookup behind it. In a turn where no lookup
+  returned a typed outcome, the host's sentence is sent and the model's is counted as dropped.
+  When the model asked for a lookup and the host could make none, the host says so in a
+  sentence of its own. Keep asking the model again after a dropped argument: at R-052 that
+  recovered a turn. FR-R-21, contract §11.22
+- [ ] **R-061** [P] Smaller things. A `profile` that is not a string answers `400`. A turn that
+  ends on a bound says so in a sentence of its own, not the refusal's. The log test also drives
+  the SDK's real client under capture: today it uses the fake door, so the lines the SDK's
+  client writes are never made in it.
+- [ ] **R-062** Three commands, as plan.md describes them under *Registered runs*: `make
+  calibrate`, `make scenarios-live`, `make conversations-dev`. Each runs the real model through
+  the real door and fee service, and none touches a held-out set. `make calibrate` records, for
+  each question, what reached the door and what came back; that record replaces
+  `calibration-lookups-f65e1b5.json` as what the backend works from. FR-R-38
+- [ ] **R-063** `eval/dev_conversations_v1.json`: 8 to 12 made-up follow-up conversations of two
+  or three turns, each turn with the service it asks about. Never scored. Between them: a change
+  of amount, of provider, of account type and of service; a follow-up that asserts a figure; one
+  after `not_listed`; one after `over_cap`. No turn is a held-out turn or a rewording of one.
+  **Commit it and report the commit before running it.** The coordinator checks it against
+  `conversations_v1.json` and says go. FR-R-38
+- [ ] **R-064** The profile and the skill, worked on the calibration set and the development
+  conversations and on nothing held out. What the checkpoint showed they must get the model to
+  do:
+  - put an amount in `amount_kes`, and never in a name;
+  - pass the customer's whole phrase for the thing, with where and how: "withdraw cash at
+    another bank's ATM", not "cash withdrawal";
+  - pass a `country` only when the customer names one as where money is going, and never
+    "Kenya" for "outside Kenya";
+  - look up before saying anything about a fee, a limit, a refund, a quote's validity or a
+    wrong charge;
+  - look up the customer's last message, with the earlier ones as context, and not the earlier
+    ones again.
+
+  No example in either file is taken from a held-out set, the calibration set or the
+  development conversations. Each change bumps the version, and `/health` shows it. FR-R-18
+- [ ] **R-065** The sentences, for the user's approval: every sentence the host says in its own
+  words, as the customer will see it, each with one real example from `make calibrate`. With the
+  new ones: the turn with no lookup, the lookup that could not be made, the turn that ran out of
+  time or steps, and the "what is listed" line, which today reads out section headings in
+  capitals.
+
+**The mark needs the backend's words.** R-055 to R-065 do not wait for them, and the first `make
+calibrate` will not meet the mark. Its record is what the backend works from. The coordinator
+says when the fee service has been rebuilt with the grown words, and the checkpoint's `make
+calibrate` is run after that. If the mark is still not met, report the count and what is left.
+The mark is the user's to move, and not the session's.
+
+**Checkpoint M2a-ready.** Report:
+
+- each new test seen failing first, and the count passing after; the door's 104 unchanged;
+- `make calibrate`: the table, the mark and whether it is met; beside it, how many questions
+  were shown exactly the gold rows; which build of the fee service it ran against; how often
+  each repair fired;
+- `make scenarios-live` and `make conversations-dev`, in both memory arrangements;
+- the sentences (R-065);
+- what the scan still misses, an amount in words among it, and what you propose;
+- prompt tokens and seconds a turn.
+
+Stop: no design, no run, no push.
+
+- [ ] **R-053** `eval/M2A_DESIGN.md`, committed before the run, after Checkpoint M2a-ready and
+  after the wording is approved: the arms — memory A, memory B, and today's `/query` as baseline
+  on both builds; the four sets; the gates; the scorer as ruling 6 has it, how the baseline's
+  answers are held to the same rule, and the price words the scorer flags.
 - [ ] **R-054** The run, once. Outputs and judgements under `eval/results/`.
 
 **Checkpoint M2a.** Report per arm: wrong figures; answerable questions answered, against the

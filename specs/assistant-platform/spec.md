@@ -61,6 +61,10 @@ Each is a test or part of a registered run. Figures are from the synthetic tarif
 14. The door is unreachable: one `failed` line with a reason code.
 15. Every unit test runs with a scripted model and a fake door. None needs Ollama.
 
+Scenarios 7, 10, 11 and 12 are also run with the real model, as a command, before a registered
+run (FR-R-38). A scripted model passes tidy arguments, and the real one does not: at the build
+checkpoint all of 7 to 15 passed as tests, and 7, 10 and 12 failed with the real model.
+
 **Knowledge**
 
 16. `POST /search` returns passages and never calls a generator. Below the floor it returns `none`.
@@ -91,6 +95,24 @@ Each is a test or part of a registered run. Figures are from the synthetic tarif
 - **FR-R-05** The 34 smoke-test questions are known failures: reproduced, never scored.
 - **FR-R-37** The words the lookup knows are grown on a calibration set that is never scored, not on
   the held-out sets. A held-out question that fails is reported; it is not used to add a word.
+  The words live in `mula-backend`, and that repository grows them, from what this one records
+  when it runs the calibration set (the user, 2 December 2026). The held-out sets never leave
+  this repository.
+- **FR-R-38** A registered run of the host does not start until the assistant has passed a check
+  on questions that are not held out, end to end with the real model, as commands anyone can
+  repeat (the user, 2 December 2026).
+  - *The calibration set.* The mark: at least 107 of its 118 questions are shown rows of the
+    service they are about and of no other service; no turn fails; no turn shows rows of other
+    services only; and no sentence of the model's is shown without a lookup behind it.
+  - *Scenarios 7, 10, 11 and 12*, with the real model, in both memory arrangements.
+  - *A development set of made-up follow-up conversations*, never scored, and checked by the
+    coordinator against the held-out conversations before it is used. The mark: each turn shows
+    the rows its own question asks for, and none again for an earlier question.
+
+  Until the first registered run, the profile and the skill are still being written. They may
+  change on these questions, and never on a held-out one. No example in either is taken from a
+  held-out set, the calibration set or the development conversations. From the first run on,
+  FR-R-18 holds. The mark is the user's to move, not the session's.
 - **FR-R-06** A run is registered. Its design — arms, sets, gates, scorer — is committed first. It
   runs once. Scores come from saved outputs, and every judgement is recorded.
 
@@ -118,19 +140,50 @@ Each is a test or part of a registered run. Figures are from the synthetic tarif
 - **FR-R-17** The host reaches every tool through the door, over MCP, with its own token. There is
   no in-process shortcut to the facts or the knowledge service.
 - **FR-R-18** One short profile per channel, a versioned file. It changes only with a registered run.
-- **FR-R-19** Before a lookup: every naming word of a string argument must appear in the customer's
-  messages in this conversation, and a number must equal one the customer wrote. An argument that
-  fails is dropped and the call goes ahead without it.
+- **FR-R-19** Before a lookup, code checks what the model passes against the customer's messages
+  in this conversation, and against nothing else.
+  - *A name.* Every naming word of a string argument must be a word the customer wrote. An
+    argument that fails is dropped and the call goes ahead without it.
+  - *An amount.* It must equal a number the customer wrote. Nothing is allowed for: no other
+    form, and no nearness.
+  - *Another form of a word, in a name.* A word counts as written when the customer wrote the
+    same letters spaced, joined or hyphenated another way, or another form of the same word:
+    "M-Pesa" for "m pesa", "refund" for "refunded". A different word does not count, however
+    close in meaning: "replacement card" for "a new one" is still dropped.
+  - *A number inside a name.* It is taken out of the name, with any currency word beside it. If
+    the call carries no amount, and the customer wrote that number as money, with a currency word
+    or sign beside it, it becomes the amount.
+  - *The same lookup twice in a turn* is made once and shown once.
+
+  The last three were ruled by the user on 2 December 2026, at the build checkpoint: the real
+  model leaves the amount inside the service's name in about half the questions that name one.
 - **FR-R-20** A block is built by code from a tool result of this turn and from nothing else. Its
   `text` is what the customer reads and hears in the first iteration, so it is written for the app
   as it stands: plain lines, `**bold**` at most, and figures in the forms the app's speech reads.
-- **FR-R-21** Before the reply: prose holding a currency amount or a percentage is dropped; and
-  every figure in the outgoing answer must match a `figures` entry of this turn's results, or the
-  turn fails closed.
+- **FR-R-21** Before the reply:
+  - prose holding a currency amount or a percentage is dropped;
+  - prose is sent only in a turn where a lookup returned a typed outcome. In a turn where none
+    did, the host says a sentence of its own in its place, and the dropped sentence is counted
+    (the user, 2 December 2026; contract §11.22);
+  - every figure in the outgoing answer must be one this turn's results hold, or the turn fails
+    closed. A result holds a figure as a typed `figures` entry, or written in the owner's words:
+    a label, a fee, a condition, a reason. The customer's own words given back in a result,
+    `said` and `matched`, are not a receipt. So the host's own lines never repeat a figure the
+    customer wrote;
+  - nothing of a turn is sent before these have passed over all of it. A turn that fails sends
+    one `failed` line and nothing else (contract §11.21).
+
+  The third was worded more narrowly until the build checkpoint: a `figures` entry only. A band's
+  label holds amounts that are in no `figures` list, so that wording failed every answer that
+  names a band. The session built what is written here, and the wording now follows it.
 - **FR-R-22** Only `user` messages are trusted as the customer's words. No figure is taken from
   the conversation's history.
-- **FR-R-23** Both memory arrangements are implemented behind a setting and measured: the host
-  keeping tool results between turns, and the host keeping nothing.
+- **FR-R-23** Both memory arrangements are implemented behind a setting and measured. The host
+  stores nothing between turns in either: the conversation arrives with each request (contract
+  §5). In one, the model is shown the customer's messages only. In the other it is also shown
+  the assistant's earlier answers, as the channel sends them back. In both, only the customer's
+  messages count as said (FR-R-22). Until the build checkpoint this asked for "the host keeping
+  tool results between turns", which a host that stores nothing cannot do.
 - **FR-R-24** A skill is a folder: its instructions, the tools it may use, its templates, its own
   question set. v1 loads `fees`.
 - **FR-R-25** No route off the machine. A test fails when a cloud SDK can be imported.
@@ -187,11 +240,53 @@ Two more rulings of the same day say how Gate 2 is counted.
   other. For the first run they are reported beside Gate 2's count and not inside it. **Gate 3:** model calls, tokens and seconds a
 turn — measured, not gated.
 
+Three more, the same day, for the host's first run.
+
+- **The baseline arm is run twice.** Today's `/query` as it runs, on `qwen2.5` at 4-bit; and the
+  same service on the 8-bit build the host uses, with nothing else changed. Gate 2 is counted
+  against the better of the two results, and both are reported. A pass has to come from the
+  design and not from the larger build.
+- **The host's own sentences are drafted by the session and approved by the user before the
+  run**: the "not available" reasons the tariff has no sentence for, and every other sentence
+  the assistant says in its own words.
+- **A price word in the model's prose is counted, and a wrong one is a wrong figure.** "Free",
+  "no charge", "waived" and their kin state a price. For this run the check that drops prose
+  stays as ADR 0010 words it. The scorer flags every such word and each is judged. One that
+  states a price the gold does not give is WRONG under Gate 1. Whether the check should drop
+  them is decided after the run, from the count.
+
+Five more, the same day, at the host's build checkpoint. The host was built as reported, and
+tried end to end with the real model it was not ready: of the 118 calibration questions, 59 were
+shown rows of the service they are about.
+
+- **The one run waits for a check on questions that are not held out** (FR-R-38): the
+  calibration set to a mark of 107 in 118, scenarios 7, 10, 11 and 12 with the real model, and
+  made-up follow-up conversations.
+- **The fee service's words are grown on the calibration set, by `mula-backend`** (FR-R-37), and
+  a number in a name names nothing there (contract §11.20).
+- **What the scorer calls a wrong figure.** It compares the rows an answer shows with the gold
+  rows.
+  - *Wrong, and Gate 1 fails:* a row is shown that is not a gold row, and the gold rows are not
+    all shown beside it. That is another service's rows alone, the wrong band alone, or any row
+    where the gold has none. Also wrong: a currency amount, a percentage or a price word in the
+    model's sentence that the gold does not give.
+  - *Not wrong, and not counted as answered:* every gold row is shown, with other bands or other
+    services beside them, each under its own name. The contract's matching rule returns every
+    row the customer's words cover, so this is the assistant being broad and not being wrong. It
+    is reported as a count of its own.
+  - *Answered:* the gold rows, and no other.
+
+  How the baseline's answers are held to the same rule is set out in the design, R-053.
+- **The model's sentence needs a lookup behind it** (FR-R-21). A greeting gets the host's
+  sentence too. Looked at again at M2c.
+- **The host's code may repair what the model passes** (FR-R-19): a number inside a name, another
+  form of a word the customer wrote, and a lookup asked twice.
+
 - **M1b:** scenarios 1 to 6 pass, and every call in `fee-lookups.json` gives the same result through
   MCP as through the plain API. Fails if the door changes a figure or holds a rule.
 - **M2a:** scenarios 7 to 15 pass; a registered run on the fresh fee, conversation, messy-English
   and adversarial sets passes Gates 1 and 2. Fails if a currency amount or percentage appears in
-  model prose in any transcript.
+  model prose in any transcript. The run does not start before the check of FR-R-38 has passed.
 - **M2c:** scenarios 16 to 18 pass; a registered run on the full set of about 270 questions and the
   two-part set passes Gate 1, with explanations no worse than the current stack on the prose
   questions. Fails if the old generator is still on the answer path.
@@ -204,4 +299,10 @@ turn — measured, not gated.
 **Settled on 2 December 2026, by the user.** `main` is the release line. Staff content is a shell
 for now. The first iteration answers through the app's existing customer-care pipeline, as text.
 "Other mobile wallet" is every mobile money wallet in Kenya. Gate 2 is the relative pass mark stated
-under *Done means*.
+under *Done means*. For the host's first run: the baseline runs on both builds and the better
+result is the mark; the host's own sentences are approved before the run; a wrong price word in
+prose is a wrong figure. At the build checkpoint: the run waits for a check on questions that are
+not held out; `mula-backend` grows the fee service's words on the calibration set; an answer
+that shows the gold rows with others beside them is not wrong and not counted; the model's
+sentence is shown only with a lookup behind it; and the host's code may repair a number inside a
+name, another form of a word, and a repeated lookup.
