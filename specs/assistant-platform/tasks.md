@@ -2,7 +2,7 @@
 
 **The steps.** [spec.md](spec.md) says what; [plan.md](plan.md) says how.
 
-**Date:** 2026-12-01 · **Status:** approved by the user, 2026-12-02 · Phases 0 and 1 done and merged · Phase 2: R-020 to R-033 done at `33037d8` on `platform/m1b-tool-door`, verified by the coordinator on 2026-12-02; R-032 run on the real services the same day, 41 of 41 identical, so **M1b is met**; not pushed and no pull request, both on the user's word; R-034 added the same day, to be done on this branch before the pull request, by the user's ruling
+**Date:** 2026-12-01 · **Status:** approved by the user, 2026-12-02 · Phases 0 and 1 done and merged · Phase 2: R-020 to R-034 done at `7dbd295` on `platform/m1b-tool-door`, verified by the coordinator on 2026-12-02; R-032 run on the real services the same day, 41 of 41 identical, so **M1b is met**; not pushed and no pull request, both on the user's word · Phase 3 handed over on 2026-12-02, on the user's word: R-040 to R-052, to the build checkpoint
 
 `[P]` can run alongside its neighbours. `FR-R-nn` is the requirement a task serves. Tests marked
 **first** are written and seen to fail before the code they test. Every checkpoint ends the same
@@ -151,6 +151,21 @@ not run. **Fails if** the door changes a figure or holds a rule. Stop.
 then, with the door running, `make check-tools` and `make compare-tools` again on the real
 services. Stop: no push and no pull request without the user's word.
 
+**R-034, as verified by the coordinator at `7dbd295`, 2 December 2026, 19:15.** Done.
+
+- 104 tests pass from a clean export. The commit's tests on the code before it: 4 fail, 100
+  pass. The four are the refused `Origin`, the refused `Host`, the logger's level and the
+  whole condition. The names test passes on both, as the task said it would.
+- The 35 odd calls again: none puts the caller's text in a line the door writes. Live, the
+  refused `Origin` still answers 403 and the SDK's line is gone; every other line of the
+  rehearsal is as it was at `33037d8`.
+- **The session's choice: no line at all for a refused `Origin` or `Host`.** The refusal
+  happens inside the SDK, so a line of the door's own would need a second copy of that check.
+  The caller has the status. A count of such refusals, if one is wanted, is a later task.
+- On the real services at 19:08: `make check-tools` 200, 401, 401, 200; `make compare-tools`
+  41 of 41 identical, none unexpected. The real `facts-service` recorded the run, 82 lookups
+  with the outcomes the oracle expects, and the real `auth-service` issued the tokens.
+
 **No saved record of the 41 answers.** The user's ruling of 2 December 2026, on the session's
 question. `make compare-tools` is the record: it is run again whenever it is wanted, and the
 oracle is in the backend's repository. A saved file of answers would be a second copy of the
@@ -158,11 +173,34 @@ tariff to keep in step.
 
 ## Phase 3 — R3, the host · M2a
 
-- [ ] **R-040** Branch `platform/m2a-host`. Skeleton, `make assistant` on loopback 8003.
+**What it needs from elsewhere, as of 2 December 2026, 19:30.** The door is this repository's
+own, on `platform/m1b-tool-door` at `7dbd295`: verified, not pushed, not merged. Both backend
+services are running: tokens through the gateway on 8088, `facts-service` on `127.0.0.1:8084`.
+Ollama 0.40.16 answers on loopback and holds `qwen2.5:7b-instruct-q8_0`. Ports 8002 and 8003 are
+free; the session starts the door itself, with `make tools`. The knowledge service on 8001 serves
+`main` (`7e6c493`) with `qwen2.5`, the 4-bit build. It is the baseline arm and is not touched in
+this phase. The unit tests need none of this.
+
+The host needs two secrets, and no unit test needs either: its own client secret, for
+`assistant-host`, and the static token a caller of `POST /v1/assist/turns` presents (contract
+§9). Their names go in `apps/assistant/.env.example`. The user puts the values in place. Never
+read a `.env`. A step that needs a value that is not there is reported as not run.
+
+**Nothing held out is run before R-054**: not through the host, the door or the knowledge
+service, and not one question of it. The four M2a sets are run once, by M2a's design; the
+two-part set waits for M2c's. Build on the scripted model and the fake door. Try the real model
+on the scenarios' own questions, on `words_calibration_v1.json` and on the known failures.
+
+- [ ] **R-040** Branch `platform/m2a-host`: from `main` if the door has been merged to it by
+  then, otherwise from `platform/m1b-tool-door` at `7dbd295`. The report says which. Skeleton,
+  `make assistant` on loopback 8003.
 - [ ] **R-041** **First:** tests for spec scenarios 7 to 15, on a scripted model and a fake door.
   See them fail.
 - [ ] **R-042** `model.py`: Ollama chat with tools; temperature, seed and context length from
-  settings and reported in `/health`.
+  settings and reported in `/health`. Check the two things plan.md lists as unverified, with
+  questions that are in no held-out set: whether the model's tool calls repeat exactly at
+  temperature 0 with a fixed seed, and the context a turn needs with the profile, the skill and
+  the tool loaded. Report both.
 - [ ] **R-043** [P] `door.py`: the MCP client, the host's own token, context in `_meta`. The host
   fetches the token itself, with the secret in the request body, and sends it as a header. It
   does not use the SDK's client-credentials provider (plan.md, "The door"). FR-R-17
@@ -170,8 +208,24 @@ tariff to keep in step.
   an invented account type, an invented amount. FR-R-19
 - [ ] **R-045** [P] `blocks.py` and `render.py`: the four frozen block types and their text; no
   template composes a figure or omits a condition. FR-R-20
+  **Every sentence the host can say that is not a row's own words is kept in one place** in the
+  skill or the profile, and listed in the report: the words around a fee, the `not_listed` and
+  `clarify` lines, the refusal, and the host's own sentence for a `reason_code` whose `reason`
+  is null or is only a heading (contract §11.7; today that is `outside_scope`,
+  `amount_out_of_range` and `provider_not_supported`). The user approves that wording before
+  the run.
 - [ ] **R-046** `hooks.py`, the reply side: the prose scan and the receipts check. FR-R-21
+  The scan is as ADR 0010 words it: currency amounts and percentages. A price word in prose,
+  such as free, no charge or waived, is not dropped; the host makes it countable, so that the
+  run can report each one (contract §10.5). That stands unless the user rules otherwise before
+  the design.
 - [ ] **R-047** `loop.py`: the bounds, the short-circuit, the outcome. FR-R-16
+  The host's side of a failed lookup is left to M2a by the contract's §11.18. Provisionally:
+  a tool execution error, or a door that cannot be reached, ends the turn with one `failed`
+  line and a code, and the model is not asked again. A call the door would refuse should not
+  reach it: the host drops an argument that is not in the listed schema, as it drops one the
+  customer did not say, and calls no tool that was not listed. Report what was built and any
+  case that deserves better.
 - [ ] **R-048** `memory.py`: both arrangements behind a setting. FR-R-22, FR-R-23
 - [ ] **R-049** `api.py`: the NDJSON events, in the contract's order. FR-R-15
 - [ ] **R-050** [P] `profiles/customer-app.md` and `skills/fees/`. FR-R-18, FR-R-24
@@ -179,8 +233,22 @@ tariff to keep in step.
   the process at DEBUG, not only the host's own: the SDK's client logs each message it sends,
   arguments included, and `httpx2` logs each request's URL (plan.md, "The door"). FR-R-25, FR-R-26
 - [ ] **R-052** Reproduce `known_failures_tools.json`. Not scored; reported.
-- [ ] **R-053** `eval/M2A_DESIGN.md`, committed before the run: the arms — memory A, memory B, and
-  today's `/query` as baseline; the four sets; the gates; the scorer.
+
+**Checkpoint M2a-build.** Added on 2 December 2026, with the hand-off: the run happens once, so
+the host is checked before it. Report: scenarios 7 to 15 and the count of tests; `/health`;
+`make check-assistant` on the real services, or what it lacks; what R-042 found; the known
+failures, each with its outcome; every sentence the host can say (R-045); the names in
+`.env.example`; what the host does when a lookup fails (R-047). Stop: no design, no run, no push.
+
+**The design waits on three rulings of the user's.**
+
+1. Which build of today's service is the baseline arm. It runs `qwen2.5`, the 4-bit build. The
+   host uses the 8-bit build.
+2. The wording of the host's own sentences (R-045).
+3. Whether a wrong price word in the model's prose counts as a wrong figure (R-046).
+
+- [ ] **R-053** `eval/M2A_DESIGN.md`, committed before the run and after those rulings: the arms
+  — memory A, memory B, and today's `/query` as baseline; the four sets; the gates; the scorer.
 - [ ] **R-054** The run, once. Outputs and judgements under `eval/results/`.
 
 **Checkpoint M2a.** Report per arm: wrong figures; answerable questions answered, against the

@@ -1,0 +1,41 @@
+{
+ "outcome": "not_available",
+ "reason_code": "amount_out_of_range",
+ "reason": null,
+ "rows": [
+  {
+   "id": "ke-tariff-3.2/send-within-kenya/pesalink/up-to-999999",
+   "section": "SEND MONEY WITHIN KENYA (KES)",
+   "service": "PesaLink to another bank",
+   "label": "Up to KES 999,999",
+   "fee": "KES 50",
+   "figures": [
+    {
+     "kind": "money",
+     "currency": "KES",
+     "minor": 5000
+    }
+   ],
+   "conditions": [],
+   "effective_from": "2026-10-01",
+   "audience": "customer",
+   "owner": "Customer Experience",
+   "source": {
+    "title": "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE",
+    "version": "3.2"
+   }
+  }
+ ],
+ "matched": {
+  "service": {
+   "to": [
+    "PesaLink to another bank"
+   ],
+   "how": "exact"
+  },
+  "amount": {
+   "value": 1000000,
+   "ignored": false
+  }
+ }
+}

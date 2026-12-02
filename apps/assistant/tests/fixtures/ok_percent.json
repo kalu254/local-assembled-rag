@@ -1,0 +1,32 @@
+{
+ "outcome": "ok",
+ "rows": [
+  {
+   "id": "ke-tariff-3.2/cards/withdrawal-abroad",
+   "section": "MULA VISA DEBIT CARDS AND ATMs (KES)",
+   "service": "Withdrawal abroad",
+   "label": null,
+   "fee": "KES 300 + 3% foreign exchange fee",
+   "figures": [
+    {
+     "kind": "money",
+     "currency": "KES",
+     "minor": 30000
+    },
+    {
+     "kind": "percent",
+     "value": "3"
+    }
+   ],
+   "conditions": [],
+   "effective_from": "2026-10-01",
+   "audience": "customer",
+   "owner": "Customer Experience",
+   "source": {
+    "title": "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE",
+    "version": "3.2"
+   }
+  }
+ ],
+ "matched": {}
+}

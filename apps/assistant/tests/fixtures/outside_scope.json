@@ -1,0 +1,12 @@
+{
+ "outcome": "not_available",
+ "reason_code": "outside_scope",
+ "reason": "SEND MONEY WITHIN KENYA (KES)",
+ "rows": [],
+ "matched": {
+  "country": {
+   "to": [],
+   "how": "exact"
+  }
+ }
+}
