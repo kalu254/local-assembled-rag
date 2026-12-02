@@ -2,7 +2,7 @@
 
 **The steps.** [spec.md](spec.md) says what; [plan.md](plan.md) says how.
 
-**Date:** 2026-12-01 · **Status:** approved by the user, 2026-12-02 · Phases 0 and 1 done and merged · Phase 2: R-020 to R-031 done at `28ef9c3` on `platform/m1b-tool-door`, verified by the coordinator on 2026-12-02, not pushed; R-032 not run on the real services, so M1b is not met; R-033 added the same day
+**Date:** 2026-12-01 · **Status:** approved by the user, 2026-12-02 · Phases 0 and 1 done and merged · Phase 2: R-020 to R-033 done at `33037d8` on `platform/m1b-tool-door`, verified by the coordinator on 2026-12-02; R-032 run on the real services the same day, 41 of 41 identical, so **M1b is met**; not pushed and no pull request, both on the user's word; R-034 added the same day, to be done on this branch before the pull request, by the user's ruling
 
 `[P]` can run alongside its neighbours. `FR-R-nn` is the requirement a task serves. Tests marked
 **first** are written and seen to fail before the code they test. Every checkpoint ends the same
@@ -52,16 +52,17 @@ no next phase without the user's word.
 
 ## Phase 2 — R2, the tool door · M1b
 
-**What it needs from elsewhere, as of 2 December 2026, 16:30.** Both services are running on this
+**What it needs from elsewhere, as of 2 December 2026, 17:00.** Both services are running on this
 machine. `facts-service` and the service credentials are on the backend's `main` (PR #10 and
 PR #11). `auth-service` issues service tokens through the gateway on 8088. `facts-service`
 answers on `http://127.0.0.1:8084`, on this machine's loopback and nowhere else, by the user's
-ruling (contract §11.14; the backend's B-036, built at `4918271` and running, not yet merged).
+ruling (contract §11.14; the backend's B-036, merged as PR #12, `main` at `f860429`).
 What a service token carries, and how it is asked for, is in the contract's §11.11 to §11.13.
 R-020 to R-031 need neither service. R-032 needs both, and three values in `apps/tools/.env`:
 the door's own secret, and a caller's id and secret. The user put them in place on 2 December at
 16:33. Do not read the file: `make check-tools` printing 200, 401, 401, 200 shows they are right.
-M1b is met only when R-032 has run.
+M1b is met only when R-032 has run. It ran on 2 December at 16:51, on the real services: 41 of
+41 identical.
 
 - [ ] **R-020** Read the SDK documentation and write `apps/tools/NOTES.md`, with links: restricting
   a server to revision 2026-07-28; a tool list per caller; reading `_meta` in a handler; verifying
@@ -108,6 +109,52 @@ not run. **Fails if** the door changes a figure or holds a rule. Stop.
   not have writes the name the caller sent, when it is lower-case letters and underscores:
   measured, `tool=send_money_to_mpesa_fee`. A name a model made up is text out of a
   conversation. Add the case to the log test first, and see it fail.
+
+**M1b, as verified by the coordinator at `33037d8`, 2 December 2026, 17:00.** Met.
+
+- R-032 ran on the real services at 16:51: 41 of 41 identical, none unexpected. The real
+  `facts-service` recorded two runs of 82 lookups with the outcomes the oracle expects, and the
+  real `auth-service` issued the tokens, so the three values the user placed are right.
+- `make compare-tools` can fail. Against a copy of the door whose answers were changed on the
+  way, it named exactly the changed entries and exited 1: a fee's text (3 entries), a number
+  one cent more (14), the same number written as `1500.0` (14), a row's conditions dropped
+  (1). The same JSON with its keys in another order: 41 identical. No token: "not run", exit 3.
+- R-033: 99 tests pass. The two new log tests fail on the code before the fix. Live, a made-up
+  tool's name is written as `-`.
+
+- [ ] **R-034** Three small things from that check. None changes a figure, and none holds up
+  M1b. **On this branch, before the pull request**: the user's ruling of 2 December 2026, so
+  that `main` gets a door whose log holds only what the contract lists.
+  - **The SDK writes a refused header's value.** Its `mcp.server.transport_security` logs
+    `Invalid Origin header: <the value>` and `Invalid Host header: <the value>` at WARNING,
+    and the value is whatever the caller sent, a sentence included. Measured at `33037d8`
+    and at `28ef9c3`, with the door's own fixtures: of 35 odd calls made with a valid token,
+    these are the only ones that put the caller's text in a line the door writes. With no
+    token the answer is 401 and there is no line. The contract's §8 lists what a log may
+    hold, and a header's value is not in it.
+    **Test first**, in the log test: a refused `Origin` and a refused `Host` each write no
+    line holding the value. See both fail. Holding that logger at ERROR in `log.configure()`
+    is enough: measured, the refusals still answer 403 and 421 and no line holds the value.
+    Whether a line without the value stays is the session's choice; the report says which.
+  - **`make compare-tools` reads `conditions_include` more loosely than the oracle's owner.**
+    It accepts the words as part of a condition. The backend's `FeeLookupsOracleTest` reads
+    them as one whole condition. Both give the same result on today's 41, where one entry,
+    E-A07, states a condition.
+    **Test first**, a unit test of `_as_expected`: a row whose condition only contains the
+    words is not what the oracle expects. See it fail. Then make it the whole condition.
+  - **The door's tools are named in three places**: `server._TOOLS`, `auth._TOOLS_BY_SCOPE`
+    and `tools.NAMES`. A tool missing from `NAMES` is logged as `-`, which is the safe way to
+    be wrong, and for that reason would go unnoticed. One test: the three hold the same
+    names. It passes today; it is there for the next tool.
+
+**Checkpoint R-034.** Report: each new test seen failing first, and the count passing after;
+then, with the door running, `make check-tools` and `make compare-tools` again on the real
+services. Stop: no push and no pull request without the user's word.
+
+**No saved record of the 41 answers.** The user's ruling of 2 December 2026, on the session's
+question. `make compare-tools` is the record: it is run again whenever it is wanted, and the
+oracle is in the backend's repository. A saved file of answers would be a second copy of the
+tariff to keep in step.
 
 ## Phase 3 — R3, the host · M2a
 

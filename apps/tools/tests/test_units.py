@@ -193,3 +193,34 @@ def test_the_sdk_telemetry_middleware_is_removed():
 def test_mcp_is_pinned_exactly():
     pyproject = (SRC.parent / "pyproject.toml").read_text()
     assert '"mcp (==2.3.0)"' in pyproject
+
+
+# --- R-034 -----------------------------------------------------------------------------------------
+
+
+def test_the_doors_tools_are_named_the_same_in_all_three_places():
+    """server._TOOLS serves them, auth._TOOLS_BY_SCOPE allows them, tools.NAMES lets them be
+    logged. A tool missing from NAMES is logged as "-": safe, and for that reason unnoticed."""
+    from tools_door import auth, server, tools
+
+    served = set(server._TOOLS)
+    allowed = {name for names in auth._TOOLS_BY_SCOPE.values() for name in names}
+    assert served == allowed == set(tools.NAMES)
+    assert all(tool.name == name for name, tool in server._TOOLS.items())
+
+
+def test_the_oracles_conditions_include_means_one_whole_condition():
+    """As the oracle's owner reads it (the backend's FeeLookupsOracleTest): the row's conditions
+    contain the words as one condition, not as part of one."""
+    from tools_door.compare import _as_expected
+
+    expect = {"outcome": "ok", "rows": [{"fee": "KES 150", "conditions_include": "waived at KES 20,000 average balance"}]}
+
+    def answer(*conditions):
+        return {"outcome": "ok", "rows": [{"fee": "KES 150", "conditions": list(conditions)}]}
+
+    assert _as_expected(answer("waived at KES 20,000 average balance"), expect)
+    assert _as_expected(answer("another condition", "waived at KES 20,000 average balance"), expect)
+    assert not _as_expected(answer("not waived at KES 20,000 average balance, ever"), expect)
+    assert not _as_expected(answer(), expect)
+    assert not _as_expected({"outcome": "ok", "rows": [{"fee": "KES 150"}]}, expect)

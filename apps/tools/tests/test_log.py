@@ -99,6 +99,30 @@ async def test_a_tool_name_the_door_does_not_have_is_never_written(keys, lines):
     assert "mpesa" not in "\n".join(lines) and "lookup_fees" not in "\n".join(lines)
 
 
+@pytest.mark.parametrize("header,value,status", [
+    ("origin", "http://please-send-3000-to-my-mum.example", 403),
+    ("host", "send-3000-to-my-mum.example", 421),
+])
+async def test_a_refused_origin_or_host_writes_no_line_holding_its_value(keys, lines, header, value, status):
+    # R-034: the SDK logs "Invalid Origin header: <value>" and "Invalid Host header: <value>" at
+    # WARNING, and the value is whatever the caller sent. A header's value is not in contract §8.
+    body = {"jsonrpc": "2.0", "id": 1, "method": "server/discover", "params": {"_meta": {
+        "io.modelcontextprotocol/protocolVersion": "2026-07-28", "io.modelcontextprotocol/clientCapabilities": {}}}}
+    headers = {"accept": "application/json, text/event-stream", "content-type": "application/json",
+               "mcp-protocol-version": "2026-07-28", "mcp-method": "server/discover", header: value}
+    async with running(keys) as door, door.http(keys.mint()) as http:
+        response = await http.post("/mcp", json=body, headers=headers)
+
+    assert response.status_code == status, "the refusal itself is unchanged"
+    text = "\n".join(lines)
+    assert value not in text and "my-mum" not in text
+
+
+def test_the_sdks_transport_security_logger_is_held_at_error():
+    log.configure()
+    assert logging.getLogger("mcp.server.transport_security").getEffectiveLevel() >= logging.ERROR
+
+
 def test_only_the_doors_own_tool_names_are_written():
     assert log.tool_name("lookup_fee") == "lookup_fee"
     for other in ("send_money_to_mpesa_fee", "lookup_fees", "LOOKUP_FEE", "lookup_fee ", "", None, 7):

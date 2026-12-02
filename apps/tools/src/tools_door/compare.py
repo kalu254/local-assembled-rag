@@ -37,12 +37,13 @@ def _arguments(call: dict[str, Any]) -> dict[str, Any]:
 
 
 def _row_holds(row: dict[str, Any], want: dict[str, Any]) -> bool:
-    """`conditions_include` is the oracle's way of saying one of the row's conditions holds these
-    words; every other key is a field the row must have with that value."""
+    """`conditions_include` is the oracle's way of saying the row's conditions contain these words
+    as one whole condition, as its owner reads it (the backend's FeeLookupsOracleTest). Every
+    other key is a field the row must have with that value."""
     for key, value in want.items():
         if key == "conditions_include":
             conditions = row.get("conditions")
-            if not isinstance(conditions, list) or not any(isinstance(c, str) and value in c for c in conditions):
+            if not isinstance(conditions, list) or value not in conditions:
                 return False
         elif row.get(key) != value:
             return False

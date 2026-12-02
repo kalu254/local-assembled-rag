@@ -136,6 +136,18 @@ INFO, and the facts API takes the customer's words in its query string. The SDK'
 message it sends at DEBUG, arguments included. The door holds both; the host must too, and its log
 test captures every logger in the process, not only its own.
 
+A third line, found at `33037d8` and not held yet (R-034): the SDK's server side writes the value of
+a refused `Origin` or `Host` header at WARNING. Only a caller with a valid token reaches it. It is
+not a question, and it is not on the contract's list of what a log may hold. Measured with 35 odd
+calls: no other header, method, name, context or body of the caller's reaches a line the door
+writes.
+
+**The comparison, as built (`33037d8`).** `make compare-tools` is R-032 as a command: each oracle
+call through the SDK's client with a caller's token, the same call to the plain API with the
+door's own, the two compared value for value with each number as written. It prints counts and
+ids. It has no test of its own; the coordinator's check changed answers on the way and the
+command named each one.
+
 ## Registered runs
 
 `apps/assistant/eval/README.md` restates the protocol this repository already follows: sets

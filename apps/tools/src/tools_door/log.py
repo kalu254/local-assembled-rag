@@ -19,6 +19,11 @@ _URL_LOGGERS = ("httpx2", "httpcore2", "httpx", "httpcore")
 # logger mcp.client.streamable_http). The door does not use that client, but one process-wide
 # DEBUG setting must not be enough to put a question in a log, so the SDK is kept at INFO.
 _SDK_LOGGER = "mcp"
+# The SDK's Host and Origin check logs the refused header's value at WARNING, and the value is
+# whatever the caller sent (measured: "Invalid Origin header: <value>"). A header's value is not
+# in the contract's §8, so that logger is held at ERROR. The refusal itself is unchanged: 403 for
+# an Origin, 421 for a Host. No line is written for one; the caller has the status.
+_HEADER_VALUE_LOGGER = "mcp.server.transport_security"
 
 # experience-service mints the id: [A-Za-z0-9-], at most 64 characters. Anything else is
 # logged as "-" so a hostile header cannot forge or split a log line.
@@ -33,6 +38,7 @@ def configure() -> None:
     for name in _URL_LOGGERS:
         logging.getLogger(name).setLevel(logging.WARNING)
     logging.getLogger(_SDK_LOGGER).setLevel(logging.INFO)
+    logging.getLogger(_HEADER_VALUE_LOGGER).setLevel(logging.ERROR)
     if not log.handlers:
         handler = logging.StreamHandler()
         handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s %(message)s"))
