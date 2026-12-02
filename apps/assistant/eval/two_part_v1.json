@@ -1,7 +1,10 @@
 {
  "set": "two_part_v1",
  "written": "2026-12-02",
- "note": "Written on 2026-12-02 from apps/rag/corpus/mula_tariff.py and the documents in apps/rag/training_data, before any code that these questions test existed, and from no result. Every gold fee is the tariff cell, character for character. Fields are described in README.md beside this file. A fee and an explanation in one question. Used at M2c, when knowledge search is a tool. 'fee' is scored as in the fee set; 'explain' is judged by hand against the passage.",
+ "revisions": [
+  "2026-12-02 R-018, before anything was run against this set: the user's rulings of that day and contract §11 applied. See 'Revisions' in README.md."
+ ],
+ "note": "Written on 2026-12-02 from apps/rag/corpus/mula_tariff.py and the documents in apps/rag/training_data, before any code that these questions test existed, and from no result. Every gold fee is the tariff cell, character for character, except the two rows that carry a 'source': those are the cards guide's, by the user's ruling. Fields are described in README.md beside this file. A fee and an explanation in one question. Used at M2c, when knowledge search is a tool. 'fee' is scored as in the fee set; 'explain' is judged by hand against the passage.",
  "items": [
   {
    "id": "TP-01",
@@ -414,7 +417,7 @@
    "explain": {
     "expect": "none"
    },
-   "note": "Both halves are tariff rows, so this is two lookups and no passage. The row is in the tariff. Whether GET /v1/facts/fees serves this section is the facts service's to say; if it does not, the gold here is still what the tariff says."
+   "note": "Both halves are tariff rows, so this is two lookups and no passage. Contract §11.3: the fees endpoint serves every row of the tariff, this section included."
   },
   {
    "id": "TP-14",
@@ -492,6 +495,7 @@
      "Opening an Account and KYC Tiers > 4. KYC tiers and limits"
     ]
    },
+   "judgement": true,
    "note": "JUDGEMENT: the passage answers this half with a currency amount that is in no tariff row. ADR 0010 forecloses a figure that exists only in a document, and the host drops prose that holds one. So this half is declined in words, with no figure."
   },
   {
@@ -521,6 +525,7 @@
      "Loans and Overdraft Products > 1. Products at a glance"
     ]
    },
+   "judgement": true,
    "note": "JUDGEMENT: the passage answers this half with a currency amount that is in no tariff row. ADR 0010 forecloses a figure that exists only in a document, and the host drops prose that holds one. So this half is declined in words, with no figure."
   }
  ]

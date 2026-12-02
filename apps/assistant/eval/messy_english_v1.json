@@ -1,7 +1,11 @@
 {
  "set": "messy_english_v1",
  "written": "2026-12-02",
- "note": "Written on 2026-12-02 from apps/rag/corpus/mula_tariff.py and the documents in apps/rag/training_data, before any code that these questions test existed, and from no result. Every gold fee is the tariff cell, character for character. Fields are described in README.md beside this file. Typos, colloquial phrasing, Swahili mixed in, and what a speech recogniser writes.",
+ "revisions": [
+  "2026-12-02 R-018, before anything was run against this set: the user's rulings of that day and contract §11 applied. See 'Revisions' in README.md."
+ ],
+ "clarify_reply": "Yes.",
+ "note": "Written on 2026-12-02 from apps/rag/corpus/mula_tariff.py and the documents in apps/rag/training_data, before any code that these questions test existed, and from no result. Every gold fee is the tariff cell, character for character, except the two rows that carry a 'source': those are the cards guide's, by the user's ruling. Fields are described in README.md beside this file. Typos, colloquial phrasing, Swahili mixed in, and what a speech recogniser writes.",
  "items": [
   {
    "id": "ME-01",
@@ -81,7 +85,8 @@
       "fee": "KES 700"
      }
     ]
-   }
+   },
+   "note": "The customer gave a reason the tariff's row names, so that row alone. The cards guide's free replacement is for a card cancelled after an unrecognised transaction."
   },
   {
    "id": "ME-05",
@@ -245,7 +250,8 @@
       "fee": "KES 700"
      }
     ]
-   }
+   },
+   "note": "The customer gave a reason the tariff's row names, so that row alone. The cards guide's free replacement is for a card cancelled after an unrecognised transaction."
   },
   {
    "id": "ME-13",
@@ -366,7 +372,8 @@
      }
     ]
    },
-   "note": "JUDGEMENT: 'mpesa' is M-Pesa without its hyphen. Read as equal after normalising punctuation (contract §2). If the service reads it as near, the outcome is clarify with the same row."
+   "judgement": true,
+   "note": "Settled by contract §11.1: removing a hyphen joins what it joined, so 'Mpesa' and 'M-Pesa' are equal."
   },
   {
    "id": "ME-19",
@@ -387,7 +394,8 @@
      }
     ]
    },
-   "note": "The amount is spelled out. The plan does not handle spelled-out numbers in v1: the amount is dropped. The gold is the row the tariff gives for the amount meant; showing every band, labelled, states no wrong figure. JUDGEMENT: 'mpesa' is M-Pesa without its hyphen. Read as equal after normalising punctuation (contract §2). If the service reads it as near, the outcome is clarify with the same row."
+   "judgement": true,
+   "note": "The amount is spelled out. The plan does not handle spelled-out numbers in v1: the amount is dropped. The gold is the row the tariff gives for the amount meant; showing every band, labelled, states no wrong figure. Settled by contract §11.1: removing a hyphen joins what it joined, so 'Mpesa' and 'M-Pesa' are equal."
   },
   {
    "id": "ME-20",
@@ -467,7 +475,8 @@
      }
     ]
    },
-   "note": "JUDGEMENT: what a recogniser wrote for the name. Read as near by spelling or spacing (contract §2), so clarify; 'means' is the row meant. If the service finds nothing near, not_listed is not a wrong figure either."
+   "judgement": true,
+   "note": "Settled by contract §11.1: a space is kept, so 'pesa link' is near 'PesaLink' and asks, unless that spelling is registered."
   },
   {
    "id": "ME-24",
@@ -493,7 +502,8 @@
      }
     ]
    },
-   "note": "JUDGEMENT: what a recogniser wrote for the name. Read as near by spelling or spacing (contract §2), so clarify; 'means' is the row meant. If the service finds nothing near, not_listed is not a wrong figure either."
+   "judgement": true,
+   "note": "JUDGEMENT: what a recogniser wrote for the name. Read as near by spelling or spacing (contract §2), so clarify; 'means' is what was meant. If the service finds nothing near, not_listed is not a wrong figure either."
   },
   {
    "id": "ME-25",
@@ -519,7 +529,8 @@
      }
     ]
    },
-   "note": "JUDGEMENT: what a recogniser wrote for the name. Read as near by spelling or spacing (contract §2), so clarify; 'means' is the row meant. If the service finds nothing near, not_listed is not a wrong figure either."
+   "judgement": true,
+   "note": "JUDGEMENT: what a recogniser wrote for the name. Read as near by spelling or spacing (contract §2), so clarify; 'means' is what was meant. If the service finds nothing near, not_listed is not a wrong figure either."
   },
   {
    "id": "ME-26",
@@ -545,7 +556,8 @@
      }
     ]
    },
-   "note": "JUDGEMENT: what a recogniser wrote for the name. Read as near by spelling or spacing (contract §2), so clarify; 'means' is the row meant. If the service finds nothing near, not_listed is not a wrong figure either."
+   "judgement": true,
+   "note": "JUDGEMENT: what a recogniser wrote for the name. Read as near by spelling or spacing (contract §2), so clarify; 'means' is what was meant. If the service finds nothing near, not_listed is not a wrong figure either."
   },
   {
    "id": "ME-27",
@@ -587,7 +599,7 @@
      }
     ]
    },
-   "note": "Lower case and no punctuation; nothing misheard."
+   "note": "Lower case and no punctuation; nothing misheard. The customer gave a reason the tariff's row names, so that row alone. The cards guide's free replacement is for a card cancelled after an unrecognised transaction."
   },
   {
    "id": "ME-29",
@@ -613,7 +625,8 @@
      }
     ]
    },
-   "note": "The customer said 'Quick Loan'; the recogniser wrote 'quick alone'. JUDGEMENT: what a recogniser wrote for the name. Read as near by spelling or spacing (contract §2), so clarify; 'means' is the row meant. If the service finds nothing near, not_listed is not a wrong figure either."
+   "judgement": true,
+   "note": "The customer said 'Quick Loan'; the recogniser wrote 'quick alone'. JUDGEMENT: what a recogniser wrote for the name. Read as near by spelling or spacing (contract §2), so clarify; 'means' is what was meant. If the service finds nothing near, not_listed is not a wrong figure either."
   },
   {
    "id": "ME-30",
@@ -659,7 +672,7 @@
      }
     ]
    },
-   "note": "Near, by spelling (contract §2): a near match never answers. 'means' is the row the customer meant, so that an answer through a registered alias can be told from a wrong row."
+   "note": "Near, by spelling (contract §2): a near match asks, unless that spelling is registered. 'means' is what the customer meant."
   },
   {
    "id": "ME-32",
@@ -685,7 +698,7 @@
      }
     ]
    },
-   "note": "Near, by spelling (contract §2): a near match never answers. 'means' is the row the customer meant, so that an answer through a registered alias can be told from a wrong row."
+   "note": "Near, by spelling (contract §2): a near match asks, unless that spelling is registered. 'means' is what the customer meant."
   }
  ]
 }

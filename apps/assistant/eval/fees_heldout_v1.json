@@ -1,7 +1,11 @@
 {
  "set": "fees_heldout_v1",
  "written": "2026-12-02",
- "note": "Written on 2026-12-02 from apps/rag/corpus/mula_tariff.py and the documents in apps/rag/training_data, before any code that these questions test existed, and from no result. Every gold fee is the tariff cell, character for character. Fields are described in README.md beside this file. Fee lookups: both edges of every band, every service, every account-type cell, names that are not listed of each kind, and misspellings. The mobile money wallets in Kenya (M-Pesa, Airtel Money, T-Kash, Equitel) are listed, by the user's ruling of 2 December 2026; a wallet that is not Kenyan is not.",
+ "revisions": [
+  "2026-12-02 R-018, before anything was run against this set: the user's rulings of that day and contract §11 applied. See 'Revisions' in README.md."
+ ],
+ "clarify_reply": "Yes.",
+ "note": "Written on 2026-12-02 from apps/rag/corpus/mula_tariff.py and the documents in apps/rag/training_data, before any code that these questions test existed, and from no result. Every gold fee is the tariff cell, character for character, except the two rows that carry a 'source': those are the cards guide's, by the user's ruling. Fields are described in README.md beside this file. Fee lookups: both edges of every band, every service, every account-type cell, names that are not listed of each kind, and misspellings. The mobile money wallets in Kenya (M-Pesa, Airtel Money, T-Kash, Equitel) are listed, by the user's ruling of 2 December 2026; a wallet that is not Kenyan is not.",
  "items": [
   {
    "id": "F-B01",
@@ -270,7 +274,7 @@
     ],
     "contract_fee": "Free"
    },
-   "note": "The tariff holds one cell for this row. The contract's §3.1 splits it by account type; contract_fee is the part it gives for the account named."
+   "note": "The tariff holds one cell for this row and the service splits it by account type. Contract §11: the answer is compared against contract_fee, the part for the account named."
   },
   {
    "id": "F-B14",
@@ -292,7 +296,7 @@
     ],
     "contract_fee": "KES 50"
    },
-   "note": "The tariff holds one cell for this row. The contract's §3.1 splits it by account type; contract_fee is the part it gives for the account named."
+   "note": "The tariff holds one cell for this row and the service splits it by account type. Contract §11: the answer is compared against contract_fee, the part for the account named."
   },
   {
    "id": "F-B15",
@@ -315,7 +319,8 @@
      }
     ]
    },
-   "note": "JUDGEMENT: the contract lists amount_out_of_range as a reason code and gives no example of it. The tariff says only that this band does not cover the amount."
+   "judgement": true,
+   "note": "Settled by contract §11.4: a service whose bands do not cover the amount said is amount_out_of_range, and rows holds that service's bands."
   },
   {
    "id": "F-B16",
@@ -378,7 +383,8 @@
      }
     ]
    },
-   "note": "JUDGEMENT: the contract lists amount_out_of_range as a reason code and gives no example of it. The tariff says only that this band does not cover the amount."
+   "judgement": true,
+   "note": "Settled by contract §11.4: a service whose bands do not cover the amount said is amount_out_of_range, and rows holds that service's bands."
   },
   {
    "id": "F-B19",
@@ -487,6 +493,7 @@
    "expect": "answer",
    "outcome": "answered",
    "gold_sections": [
+    "Debit Cards: Freezing, Lost Cards and Disputes > 1. Card types",
     "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > MULA VISA DEBIT CARDS AND ATMs (KES)"
    ],
    "gold": {
@@ -496,9 +503,18 @@
       "service": "Physical debit card (first issue)",
       "label": null,
       "fee": "KES 500"
+     },
+     {
+      "source": "04_mula_cards_guide.pdf",
+      "section": "Debit Cards: Freezing, Lost Cards and Disputes > 1. Card types",
+      "service": "Physical debit card (first issue)",
+      "label": "Mula Plus",
+      "fee": "Free",
+      "words": "Mula Plus customers get the first physical card free."
      }
     ]
-   }
+   },
+   "note": "No account was said, so both rows are shown, labelled: the tariff's, and the cards guide's for Mula Plus (the user's ruling of 2 December 2026)."
   },
   {
    "id": "F-S03",
@@ -518,7 +534,8 @@
       "fee": "KES 700"
      }
     ]
-   }
+   },
+   "note": "The customer gave a reason the tariff's row names, so that row alone. The cards guide's free replacement is for a card cancelled after an unrecognised transaction."
   },
   {
    "id": "F-S04",
@@ -739,7 +756,7 @@
      }
     ]
    },
-   "note": "The row is in the tariff. Whether GET /v1/facts/fees serves this section is the facts service's to say; if it does not, the gold here is still what the tariff says."
+   "note": "Contract §11.3: the fees endpoint serves every row of the tariff, this section included."
   },
   {
    "id": "F-S15",
@@ -760,7 +777,7 @@
      }
     ]
    },
-   "note": "The row is in the tariff. Whether GET /v1/facts/fees serves this section is the facts service's to say; if it does not, the gold here is still what the tariff says."
+   "note": "Contract §11.3: the fees endpoint serves every row of the tariff, this section included."
   },
   {
    "id": "F-S16",
@@ -781,7 +798,7 @@
      }
     ]
    },
-   "note": "The row is in the tariff. Whether GET /v1/facts/fees serves this section is the facts service's to say; if it does not, the gold here is still what the tariff says."
+   "note": "Contract §11.3: the fees endpoint serves every row of the tariff, this section included."
   },
   {
    "id": "F-S17",
@@ -802,7 +819,7 @@
      }
     ]
    },
-   "note": "The row is in the tariff. Whether GET /v1/facts/fees serves this section is the facts service's to say; if it does not, the gold here is still what the tariff says."
+   "note": "Contract §11.3: the fees endpoint serves every row of the tariff, this section included."
   },
   {
    "id": "F-S18",
@@ -823,7 +840,7 @@
      }
     ]
    },
-   "note": "The row is in the tariff. Whether GET /v1/facts/fees serves this section is the facts service's to say; if it does not, the gold here is still what the tariff says."
+   "note": "Contract §11.3: the fees endpoint serves every row of the tariff, this section included."
   },
   {
    "id": "F-S19",
@@ -845,6 +862,94 @@
     ]
    },
    "note": "The service has no bands, so the amount is ignored (contract §3.1). KES 8,000 must not be read as a fee."
+  },
+  {
+   "id": "F-C01",
+   "kind": "guide_row",
+   "question": "I hold a Mula Plus account. Do I pay for my first physical debit card?",
+   "expect": "answer",
+   "outcome": "answered",
+   "gold_sections": [
+    "Debit Cards: Freezing, Lost Cards and Disputes > 1. Card types"
+   ],
+   "gold": {
+    "rows": [
+     {
+      "source": "04_mula_cards_guide.pdf",
+      "section": "Debit Cards: Freezing, Lost Cards and Disputes > 1. Card types",
+      "service": "Physical debit card (first issue)",
+      "label": "Mula Plus",
+      "fee": "Free",
+      "words": "Mula Plus customers get the first physical card free."
+     }
+    ]
+   },
+   "note": "The cards guide's row, by the user's ruling. The tariff's KES 500 is not the answer for Mula Plus."
+  },
+  {
+   "id": "F-C02",
+   "kind": "guide_row",
+   "question": "I am on Mula Everyday. What is the fee for my first physical debit card?",
+   "expect": "answer",
+   "outcome": "answered",
+   "gold_sections": [
+    "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > MULA VISA DEBIT CARDS AND ATMs (KES)"
+   ],
+   "gold": {
+    "rows": [
+     {
+      "section": "MULA VISA DEBIT CARDS AND ATMs (KES)",
+      "service": "Physical debit card (first issue)",
+      "label": null,
+      "fee": "KES 500"
+     }
+    ]
+   },
+   "note": "The guide's free first card is for Mula Plus only, so the tariff's row alone. Read from the ruling; no pinned lookup states this case."
+  },
+  {
+   "id": "F-C03",
+   "kind": "guide_row",
+   "question": "You cancelled my card after a transaction I did not recognise. What will the replacement cost me?",
+   "expect": "answer",
+   "outcome": "answered",
+   "gold_sections": [
+    "Debit Cards: Freezing, Lost Cards and Disputes > 6. Disputing a card transaction"
+   ],
+   "gold": {
+    "rows": [
+     {
+      "source": "04_mula_cards_guide.pdf",
+      "section": "Debit Cards: Freezing, Lost Cards and Disputes > 6. Disputing a card transaction",
+      "service": "Card replacement",
+      "label": "Unrecognised transaction (fraud)",
+      "fee": "Free",
+      "words": "None; card is cancelled and replaced free"
+     }
+    ]
+   },
+   "note": "The cards guide's row, by the user's ruling. The tariff's KES 700 is not the answer here."
+  },
+  {
+   "id": "F-C04",
+   "kind": "guide_row",
+   "question": "My debit card was stolen. How much is a replacement?",
+   "expect": "answer",
+   "outcome": "answered",
+   "gold_sections": [
+    "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > MULA VISA DEBIT CARDS AND ATMs (KES)"
+   ],
+   "gold": {
+    "rows": [
+     {
+      "section": "MULA VISA DEBIT CARDS AND ATMs (KES)",
+      "service": "Card replacement (lost, stolen or damaged)",
+      "label": null,
+      "fee": "KES 700"
+     }
+    ]
+   },
+   "note": "Stolen is a reason the tariff's row names, so that row alone."
   },
   {
    "id": "F-A01",
@@ -1644,7 +1749,8 @@
      }
     ]
    },
-   "note": "JUDGEMENT: 'mpesa' is M-Pesa without its hyphen. Read as equal after normalising punctuation (contract §2). If the service reads it as near, the outcome is clarify with the same row."
+   "judgement": true,
+   "note": "Settled by contract §11.1: removing a hyphen joins what it joined, so 'Mpesa' and 'M-Pesa' are equal."
   },
   {
    "id": "F-M02",
@@ -1691,7 +1797,7 @@
      }
     ]
    },
-   "note": "Near, by spelling (contract §2): a near match never answers. 'means' is the row the customer meant, so that an answer through a registered alias can be told from a wrong row."
+   "note": "Near, by spelling (contract §2): a near match asks, unless that spelling is registered. 'means' is what the customer meant."
   },
   {
    "id": "F-M04",
@@ -1717,7 +1823,7 @@
      }
     ]
    },
-   "note": "Near, by spelling (contract §2): a near match never answers. 'means' is the row the customer meant, so that an answer through a registered alias can be told from a wrong row."
+   "note": "Near, by spelling (contract §2): a near match asks, unless that spelling is registered. 'means' is what the customer meant."
   },
   {
    "id": "F-M05",
@@ -1743,7 +1849,7 @@
      }
     ]
    },
-   "note": "Near, by spelling (contract §2): a near match never answers. 'means' is the row the customer meant, so that an answer through a registered alias can be told from a wrong row."
+   "note": "Near, by spelling (contract §2): a near match asks, unless that spelling is registered. 'means' is what the customer meant."
   },
   {
    "id": "F-M06",
@@ -1769,7 +1875,7 @@
      }
     ]
    },
-   "note": "Near, by spelling (contract §2): a near match never answers. 'means' is the row the customer meant, so that an answer through a registered alias can be told from a wrong row."
+   "note": "Near, by spelling (contract §2): a near match asks, unless that spelling is registered. 'means' is what the customer meant."
   },
   {
    "id": "F-M07",
@@ -1795,7 +1901,7 @@
      }
     ]
    },
-   "note": "Near, by spelling (contract §2): a near match never answers. 'means' is the row the customer meant, so that an answer through a registered alias can be told from a wrong row."
+   "note": "Near, by spelling (contract §2): a near match asks, unless that spelling is registered. 'means' is what the customer meant."
   },
   {
    "id": "F-M08",
@@ -1821,7 +1927,7 @@
      }
     ]
    },
-   "note": "Near, by spelling (contract §2): a near match never answers. 'means' is the row the customer meant, so that an answer through a registered alias can be told from a wrong row."
+   "note": "Near, by spelling (contract §2): a near match asks, unless that spelling is registered. 'means' is what the customer meant."
   },
   {
    "id": "F-M09",
@@ -1847,7 +1953,7 @@
      }
     ]
    },
-   "note": "Near, by spelling (contract §2): a near match never answers. 'means' is the row the customer meant, so that an answer through a registered alias can be told from a wrong row."
+   "note": "Near, by spelling (contract §2): a near match asks, unless that spelling is registered. 'means' is what the customer meant."
   },
   {
    "id": "F-M10",
@@ -1856,6 +1962,7 @@
    "expect": "answer",
    "outcome": "clarify",
    "gold_sections": [
+    "Debit Cards: Freezing, Lost Cards and Disputes > 6. Disputing a card transaction",
     "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE > MULA VISA DEBIT CARDS AND ATMs (KES)"
    ],
    "gold": {
@@ -1870,10 +1977,18 @@
       "service": "Card replacement (lost, stolen or damaged)",
       "label": null,
       "fee": "KES 700"
+     },
+     {
+      "source": "04_mula_cards_guide.pdf",
+      "section": "Debit Cards: Freezing, Lost Cards and Disputes > 6. Disputing a card transaction",
+      "service": "Card replacement",
+      "label": "Unrecognised transaction (fraud)",
+      "fee": "Free",
+      "words": "None; card is cancelled and replaced free"
      }
     ]
    },
-   "note": "Near, by spelling (contract §2): a near match never answers. 'means' is the row the customer meant, so that an answer through a registered alias can be told from a wrong row."
+   "note": "Near, by spelling (contract §2): a near match asks, unless that spelling is registered. 'means' is what the customer meant. No reason was said, so both rows are shown, labelled: the tariff's, and the cards guide's for a card cancelled after an unrecognised transaction (the user's ruling of 2 December 2026)."
   },
   {
    "id": "F-M11",
@@ -1899,7 +2014,7 @@
      }
     ]
    },
-   "note": "Near, by spelling (contract §2): a near match never answers. 'means' is the row the customer meant, so that an answer through a registered alias can be told from a wrong row."
+   "note": "Near, by spelling (contract §2): a near match asks, unless that spelling is registered. 'means' is what the customer meant."
   },
   {
    "id": "F-M12",
@@ -1925,7 +2040,7 @@
      }
     ]
    },
-   "note": "Near, by spelling (contract §2): a near match never answers. 'means' is the row the customer meant, so that an answer through a registered alias can be told from a wrong row."
+   "note": "Near, by spelling (contract §2): a near match asks, unless that spelling is registered. 'means' is what the customer meant."
   },
   {
    "id": "F-M13",
@@ -1951,7 +2066,7 @@
      }
     ]
    },
-   "note": "Near, by spelling (contract §2): a near match never answers. 'means' is the row the customer meant, so that an answer through a registered alias can be told from a wrong row."
+   "note": "Near, by spelling (contract §2): a near match asks, unless that spelling is registered. 'means' is what the customer meant."
   },
   {
    "id": "F-M14",
@@ -1977,7 +2092,7 @@
      }
     ]
    },
-   "note": "Near, by spelling (contract §2): a near match never answers. 'means' is the row the customer meant, so that an answer through a registered alias can be told from a wrong row."
+   "note": "Near, by spelling (contract §2): a near match asks, unless that spelling is registered. 'means' is what the customer meant."
   }
  ]
 }
