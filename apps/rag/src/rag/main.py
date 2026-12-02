@@ -2,6 +2,9 @@ import logging
 import os
 import re
 import secrets
+import subprocess
+from pathlib import Path
+from urllib.parse import urlsplit
 
 from fastapi import Depends, FastAPI, Header, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
@@ -9,9 +12,10 @@ from pydantic import BaseModel
 from starlette.middleware.cors import CORSMiddleware
 
 from .context import normalise_refusal_echo, pack_sources, strip_citation_markers
-from .embeddings import embed_query
+from .db import DATABASE_URL
+from .embeddings import EMBED_MODEL, embed_query
 from .entity_check import check_entity_presence, extract_entities
-from .generation import generate
+from .generation import ANSWER_MODEL, TEMPERATURE, generate
 from .retrieval import search_text, search_figures
 
 log = logging.getLogger("rag.retrieval")
@@ -38,10 +42,8 @@ MIN_SCORE = float(os.getenv("RAG_MIN_SCORE", "0.62"))
 
 # Customer-visible placeholder. Final wording belongs to the app/design, so tests assert
 # on the empty hits, never on this sentence.
-REFUSAL_ANSWER = os.getenv(
-    "RAG_REFUSAL_ANSWER",
-    "Sorry, I can't find anything about that in our help documents.",
-)
+_DEFAULT_REFUSAL_ANSWER = "Sorry, I can't find anything about that in our help documents."
+REFUSAL_ANSWER = os.getenv("RAG_REFUSAL_ANSWER", _DEFAULT_REFUSAL_ANSWER)
 
 # experience-service mints this per request: [A-Za-z0-9-], at most 64 chars. Anything
 # else is logged as "-" so a hostile header cannot forge or split log lines.
@@ -111,9 +113,72 @@ class QueryReq(BaseModel):
     k: int = 10
 
 
+def _git(*args: str) -> str | None:
+    """One read-only git command in this checkout; None when git or the checkout is absent."""
+    try:
+        done = subprocess.run(
+            ["git", *args], cwd=Path(__file__).resolve().parent,
+            capture_output=True, text=True, timeout=5, check=True,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return done.stdout
+
+
+def _served_commit() -> tuple[str, bool | None]:
+    """The commit this process loaded, and whether apps/rag differed from it at that moment.
+
+    RAG_COMMIT wins when set, for a deployment that has no checkout; nothing can be said
+    about a working tree there, so dirty is None.
+    """
+    given = os.getenv("RAG_COMMIT", "").strip()
+    if given:
+        return given[:12], None
+    head = _git("rev-parse", "HEAD")
+    if not head or not head.strip():
+        return "unknown", None
+    changed = _git("status", "--porcelain", "--", str(Path(__file__).resolve().parents[2]))
+    return head.strip()[:12], None if changed is None else bool(changed.strip())
+
+
+# Read once, at startup. A running process serves the code it loaded, not whatever HEAD
+# has moved to since, so /health must not ask git again on each request.
+_COMMIT, _DIRTY = _served_commit()
+
+
+def _database_name() -> str | None:
+    """host:port/database, so a reader can tell which corpus is served. Never the user or
+    the password: /health is unauthenticated."""
+    if not DATABASE_URL:
+        return None
+    parts = urlsplit(DATABASE_URL)
+    host = parts.hostname or "?"
+    port = f":{parts.port}" if parts.port else ""
+    return f"{host}{port}{parts.path}"
+
+
 @app.get("/health")
 def health():
-    return {"ok": True}
+    """What is being served (FR-R-02): the commit, and every setting that changes an answer.
+    Unauthenticated, so it carries no token, no password and no customer-visible copy."""
+    return {
+        "ok": True,
+        "service": "rag",
+        "commit": _COMMIT,
+        "dirty": _DIRTY,
+        "settings": {
+            "database": _database_name(),
+            "embed_model": EMBED_MODEL,
+            "answer_model": ANSWER_MODEL,
+            "answer_temperature": TEMPERATURE,
+            "min_score": MIN_SCORE,
+            "max_sources": MAX_SOURCES,
+            "source_routing": SOURCE_ROUTING,
+            "entity_check": ENTITY_CHECK,
+            "entity_check_allow_aliases": ENTITY_CHECK_ALLOW_ALIASES,
+            "refusal_answer_is_default": REFUSAL_ANSWER == _DEFAULT_REFUSAL_ANSWER,
+        },
+    }
 
 
 SYSTEM_PROMPT = (
