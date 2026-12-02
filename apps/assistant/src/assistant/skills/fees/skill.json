@@ -1,0 +1,7 @@
+{
+ "tools": ["lookup_fee"],
+ "currency": "KES",
+ "minor_units": 100,
+ "stop_words": ["a", "an", "the", "to", "of", "for", "in", "on", "at", "by", "with", "from", "and", "or", "my", "is", "it"],
+ "price_words": ["free", "no charge", "no fee", "no cost", "waived", "at no cost", "zero", "nothing", "complimentary"]
+}

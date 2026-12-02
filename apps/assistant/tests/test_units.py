@@ -1,0 +1,134 @@
+"""Settings, memory, the profile and skill files, and what the host must not hold or import."""
+import importlib.util
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+from assistant import memory
+from assistant.settings import REQUIRED, Settings
+from assistant.skill import UnknownProfile, load_profile, load_skill
+
+SRC = Path(__file__).resolve().parents[1] / "src"
+ENV = {"ASSIST_API_TOKEN": "api-t0ken-value", "ASSIST_DOOR_URL": "http://127.0.0.1:8002/mcp",
+       "ASSIST_TOKEN_URL": "http://localhost:8088/v1/token", "ASSIST_CLIENT_ID": "assistant-host",
+       "ASSIST_CLIENT_SECRET": "s3cr3t-value"}
+
+
+def test_settings_are_read_from_the_environment_with_the_plans_defaults():
+    settings = Settings.from_env(ENV)
+    assert settings.memory == "B" and settings.max_model_calls == 4 and settings.scope == "tools.public"
+    assert settings.model == "qwen2.5:7b-instruct-q8_0" and settings.temperature == 0.0
+    over = Settings.from_env({**ENV, "ASSIST_MEMORY": "A", "ASSIST_SEED": "3", "ASSIST_TURN_SECONDS": "20"})
+    assert (over.memory, over.seed, over.turn_seconds) == ("A", 3, 20.0)
+
+
+@pytest.mark.parametrize("name", REQUIRED)
+def test_a_missing_setting_refuses_to_start_and_names_it(name):
+    with pytest.raises(RuntimeError, match=name):
+        Settings.from_env({k: v for k, v in ENV.items() if k != name})
+
+
+@pytest.mark.parametrize("bad", [{"ASSIST_MEMORY": "C"}, {"ASSIST_MAX_MODEL_CALLS": "0"}, {"ASSIST_TURN_SECONDS": "0"}])
+def test_a_setting_that_makes_no_sense_refuses_to_start(bad):
+    with pytest.raises(RuntimeError):
+        Settings.from_env({**ENV, **bad})
+
+
+def test_public_settings_never_include_a_secret():
+    shown = json.dumps(Settings.from_env(ENV).public())
+    assert "s3cr3t-value" not in shown and "api-t0ken-value" not in shown
+
+
+def test_the_process_refuses_to_start_without_its_settings():
+    code = "import sys; sys.path.insert(0, %r); import assistant.main" % str(SRC)
+    done = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True,
+                          env={"PATH": "/usr/bin:/bin", "PYTHONDONTWRITEBYTECODE": "1"})
+    assert done.returncode != 0 and "Refusing to start" in done.stderr
+
+
+# --- memory (FR-R-22, FR-R-23) ---------------------------------------------------------------------
+
+TALK = [{"role": "user", "content": "one"}, {"role": "assistant", "content": "For 15,000 it is KES 33."},
+        {"role": "user", "content": "two"}]
+
+
+def test_only_user_messages_are_the_customers_words_in_both_arrangements():
+    assert memory.said(TALK) == ["one", "two"]
+
+
+def test_arrangement_b_shows_the_model_the_customers_messages_only():
+    assert memory.conversation(TALK, "B", 12) == [{"role": "user", "content": "one"}, {"role": "user", "content": "two"}]
+
+
+def test_arrangement_a_also_shows_the_assistants_earlier_answers():
+    assert [m["role"] for m in memory.conversation(TALK, "A", 12)] == ["user", "assistant", "user"]
+
+
+def test_the_conversation_is_trimmed_to_its_last_messages():
+    long = [{"role": "user", "content": str(i)} for i in range(30)]
+    assert [m["content"] for m in memory.conversation(long, "B", 4)] == ["26", "27", "28", "29"]
+
+
+# --- profile and skill (FR-R-18, FR-R-24) ----------------------------------------------------------
+
+
+def test_the_profile_is_a_versioned_file_that_loads_the_fees_skill():
+    profile = load_profile("customer-app")
+    assert (profile.version, profile.audience, profile.channel) == ("1", "customer", "app")
+    assert [skill.name for skill in profile.skills] == ["fees"]
+    assert "lookup_fee" in profile.system_prompt() and len(profile.system_prompt()) < 2500
+
+
+def test_a_skill_is_a_folder_with_its_instructions_tools_sentences_and_questions():
+    skill = load_skill("fees")
+    folder = SRC / "assistant" / "skills" / "fees"
+    assert skill.tools == ("lookup_fee",) and skill.version == "1"
+    assert {p.name for p in folder.iterdir()} >= {"SKILL.md", "skill.json", "sentences.json", "QUESTIONS.md"}
+    assert (skill.currency, skill.minor_units) == ("KES", 100)
+
+
+@pytest.mark.parametrize("name", ["care-console", "", "../customer-app", "customer app", "CUSTOMER-APP.md"])
+def test_an_unknown_profile_is_refused(name):
+    with pytest.raises(UnknownProfile):
+        load_profile(name)
+
+
+# --- nothing leaves the machine (FR-R-25, ADR 0009 and 0011) ---------------------------------------
+
+CLOUD_SDKS = ["openai", "anthropic", "google.generativeai", "google.genai", "vertexai", "cohere", "mistralai",
+              "boto3", "azure.ai.inference", "groq", "together", "replicate", "huggingface_hub", "litellm",
+              "langchain", "sentry_sdk", "datadog", "ddtrace", "ollama"]
+TELEMETRY_EXPORTERS = ["opentelemetry.sdk", "opentelemetry.exporter"]
+
+
+@pytest.mark.parametrize("module", CLOUD_SDKS + TELEMETRY_EXPORTERS)
+def test_no_cloud_sdk_and_no_telemetry_exporter_can_be_imported(module):
+    try:
+        found = importlib.util.find_spec(module)
+    except ModuleNotFoundError:
+        found = None
+    assert found is None, f"{module} is importable from the host's environment"
+
+
+def test_importing_the_host_imports_no_cloud_sdk():
+    code = ("import sys, os; sys.path.insert(0, %r); os.environ.update(%r); import assistant.main; "
+            "print(sorted(m for m in sys.modules if m.split('.')[0] in %r))"
+            % (str(SRC), ENV, sorted({m.split(".")[0] for m in CLOUD_SDKS})))
+    done = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True,
+                          env={"PATH": "/usr/bin:/bin", "PYTHONDONTWRITEBYTECODE": "1"})
+    assert done.stdout.strip() == "[]"
+
+
+def test_the_host_has_no_in_process_shortcut_to_the_facts_or_the_knowledge_service():
+    """FR-R-17: every tool is reached through the door. The host's code names neither service's
+    address or path, and imports neither app."""
+    text = "\n".join(path.read_text() for path in sorted((SRC / "assistant").rglob("*.py")))
+    for forbidden in ("/v1/facts", "8084", "8001", "/query", "/search", "tools_door", "import rag", "from rag"):
+        assert forbidden not in text, forbidden
+
+
+def test_mcp_is_pinned_exactly():
+    assert '"mcp (==2.3.0)"' in (SRC.parent / "pyproject.toml").read_text()

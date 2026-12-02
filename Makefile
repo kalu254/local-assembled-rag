@@ -2,10 +2,11 @@ COMPOSE := docker compose -f infra/docker-compose.yml
 RAG_PORT := 8001
 RAG_URL := http://127.0.0.1:$(RAG_PORT)
 TOOLS_PORT := 8002
+ASSIST_PORT := 8003
 # The facts service's oracle, in the backend's checkout. Read, never written.
 TOOLS_ORACLE ?= $(HOME)/Block-Exit-Projects/mula-backend/specs/assistant-platform/fee-lookups.json
 
-.PHONY: up down db db-check rag web check seed tools check-tools compare-tools
+.PHONY: up down db db-check rag web check seed tools check-tools compare-tools assistant check-assistant
 
 # Everything in infra/ (pgvector + Adminer)
 up:
@@ -72,3 +73,17 @@ compare-tools:
 	@cd apps/tools && set -a && . ./.env && set +a && \
 	TOOLS_URL=http://127.0.0.1:$(TOOLS_PORT) TOOLS_ORACLE="$(TOOLS_ORACLE)" PYTHONDONTWRITEBYTECODE=1 \
 	PYTHONPATH=src .venv/bin/python -m tools_door.compare
+
+# The assistant host: the loop, the hooks and the blocks around the local model, on loopback
+# only. Reads apps/assistant/.env (copy from .env.example) and refuses to start if a required
+# name is unset. Needs the door (make tools) and Ollama with the model in ASSIST_MODEL.
+# --no-access-log: the host writes its own lines, and they carry no question.
+assistant:
+	cd apps/assistant && set -a && . ./.env && set +a && \
+	.venv/bin/uvicorn assistant.main:app --app-dir src --host 127.0.0.1 --port $(ASSIST_PORT) --no-access-log
+
+# Checks the host's auth without asking a question or calling a model. Expect 200, 401, 401, 400.
+check-assistant:
+	@cd apps/assistant && set -a && . ./.env && set +a && \
+	ASSIST_URL=http://127.0.0.1:$(ASSIST_PORT) PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src \
+	.venv/bin/python -m assistant.check

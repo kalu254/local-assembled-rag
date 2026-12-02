@@ -1,0 +1,47 @@
+"""A block's `text`: what the customer reads and hears in the first iteration (contract §7).
+
+It uses the row's own words, in the order the tariff gives them, and the host's own sentences
+from the skill's `sentences.json`. No template composes a figure: a figure appears only inside a
+string the facts service wrote. No template omits a condition.
+"""
+from typing import Any
+
+from assistant.skill import Skill
+
+
+def _row_lines(row: dict[str, Any], service: str, s: dict[str, Any]) -> list[str]:
+    template = s["fee_row"] if row.get("label") else s["fee_row_no_label"]
+    lines = [template.format(service=service, label=row.get("label"), fee=row["fee"])]
+    lines += [s["fee_condition"].format(condition=condition) for condition in row.get("conditions") or []]
+    return lines
+
+
+def fee(title: str, rows: list[dict[str, Any]], skill: Skill) -> str:
+    return "\n".join(line for row in rows for line in _row_lines(row, title, skill.sentences))
+
+
+def not_listed(said: str | None, listed: list[str], skill: Skill) -> str:
+    s = skill.sentences
+    lines = [s["not_listed"].format(said=said) if said else s["not_listed_nothing_said"]]
+    if listed:
+        lines.append(s["not_listed_listed"].format(listed=s["list_join"].join(listed)))
+    return "\n".join(lines)
+
+
+def clarify(field: str | None, candidates: list[str], skill: Skill) -> str:
+    s = skill.sentences
+    if candidates:
+        return s["clarify"].format(candidates=s["clarify_join"].join(candidates))
+    return s["needs_input"].format(field=s["fields"].get(field or "", s["fields"]["service"]))
+
+
+def not_available(reason_code: str, reason: str | None, rows: list[dict[str, Any]], skill: Skill) -> str:
+    """The owner's sentence where the owner wrote one. Today that is only the cap. For the other
+    codes `reason` is null or a heading (contract §11.7), so the host says its own sentence."""
+    s = skill.sentences
+    own = s["not_available"].get(reason_code, s["not_available"]["_other"])
+    lines = [reason if reason_code == "over_cap" and reason else own]
+    if rows:
+        lines.append(s["not_available_rows"])
+        lines += [line for row in rows for line in _row_lines(row, row.get("service", ""), s)]
+    return "\n".join(lines)
