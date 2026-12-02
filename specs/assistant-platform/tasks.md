@@ -2,7 +2,7 @@
 
 **The steps.** [spec.md](spec.md) says what; [plan.md](plan.md) says how.
 
-**Date:** 2026-12-01 · **Status:** approved by the user, 2026-12-02 · Phases 0 and 1 may start
+**Date:** 2026-12-01 · **Status:** approved by the user, 2026-12-02 · Phases 0 and 1 done and merged; Phase 2 may start
 
 `[P]` can run alongside its neighbours. `FR-R-nn` is the requirement a task serves. Tests marked
 **first** are written and seen to fail before the code they test. Every checkpoint ends the same
@@ -52,21 +52,33 @@ no next phase without the user's word.
 
 ## Phase 2 — R2, the tool door · M1b
 
-Needs `facts-service` at its M1a checkpoint, and the service credentials.
+**What it needs from elsewhere, as of 2 December 2026.** `facts-service` is on the backend's `main`
+(PR #10) and is not running yet. The service credentials are the backend's Phase 2: built and
+verified at `dc33e74`, not merged, so no running service issues them yet. What a service token
+carries, and how it is asked for, is in the contract's §11.11 to §11.13.
+R-020 to R-031 need neither. R-032 needs both running, and is reported as not run until they are.
+It also needs an address at which the door, on this machine, can reach `facts-service`. By the
+user's ruling of 2 December 2026 the backend publishes the service on this machine's loopback,
+`http://127.0.0.1:8084` (contract §11.14; the backend's B-036, not built yet). M1b is met only
+when R-032 has run.
 
 - [ ] **R-020** Read the SDK documentation and write `apps/tools/NOTES.md`, with links: restricting
   a server to revision 2026-07-28; a tool list per caller; reading `_meta` in a handler; verifying
-  a bearer token; setting `cacheScope`; on the client, sending `_meta` and using client
-  credentials. Report anything that cannot be done as the contract assumes.
-- [ ] **R-021** Branch `platform/m1b-tool-door`. Skeleton: `pyproject.toml` with `mcp` pinned
-  exactly, the package, `make tools` on loopback 8002, names in `.env.example`.
-- [ ] **R-022** Record the plain API's answer to every call in `fee-lookups.json` — it sits beside
-  the backend's spec — from the running `facts-service`, with its commit, as fixtures for a fake
-  facts server.
+  a bearer token, and **what the verifier expects as the audience** (the contract's §10.1 waits on
+  it); setting `cacheScope`; on the client, sending `_meta` and using client credentials. If the
+  contract assumes something the SDK cannot do, stop and report it before building around it.
+- [ ] **R-021** Branch `platform/m1b-tool-door` from `main`. Skeleton: `pyproject.toml` with `mcp`
+  pinned exactly, the package, `make tools` on loopback 8002, names in `.env.example`.
+- [ ] **R-022** Fixtures for a fake facts server: one answer for each typed outcome, taken from the
+  contract's examples and from the backend's `FeeEndpointTest` (read-only, in
+  `~/Block-Exit-Projects/mula-backend`). The door passes an answer through unchanged, so its unit
+  tests need the shapes and not the whole tariff.
 - [ ] **R-023** **First:** tests for spec scenarios 1 to 6, with a local key, a JWKS fixture and a
   scripted client. See them fail.
 - [ ] **R-024** `auth.py`: signature, issuer, expiry, audience; scopes to a tool list. FR-R-09
-- [ ] **R-025** [P] `facts.py`: the door's own token, cached; the plain API call. FR-R-12
+- [ ] **R-025** [P] `facts.py`: the door's own token, cached; the plain API call. The client id
+  and secret go in the form body of the token request: `auth-service` refuses HTTP Basic
+  (contract §11.11, measured 2 December 2026). FR-R-12
 - [ ] **R-026** [P] `context.py`: the `_meta` key, its defaults, `staff` needing `tools.staff`.
   FR-R-10
 - [ ] **R-027** `tools/lookup_fee.py` and `server.py`: the description, the schema with no
@@ -76,12 +88,13 @@ Needs `facts-service` at its M1a checkpoint, and the service credentials.
 - [ ] **R-029** [P] `log.py` and its test: an argument in a log line fails. FR-R-14
 - [ ] **R-030** [P] The structural test: no cloud SDK importable from this app.
 - [ ] **R-031** `make check-tools`: health, no token, wrong audience, right token.
-- [ ] **R-032** Against the real `facts-service` and `auth-service`: every call in
-  `fee-lookups.json` through MCP, compared with the same call to the plain API.
+- [ ] **R-032** When `facts-service` and `auth-service` are running with the service clients: every
+  call in `fee-lookups.json` — 41 of them, beside the backend's spec — through MCP, compared with
+  the same call to the plain API. Until then, report it as not run and say what is missing.
 
-**Checkpoint M1b.** Report: scenarios 1 to 6; R-032's count of identical results; a captured call's
-headers; what R-020 found that differs from the contract. **Fails if** the door changes a figure or
-holds a rule. Stop.
+**Checkpoint M1b.** Report: scenarios 1 to 6; what R-020 found that differs from the contract, and
+the audience value; a captured call's headers; R-032's count of identical results, or that it was
+not run. **Fails if** the door changes a figure or holds a rule. Stop.
 
 ## Phase 3 — R3, the host · M2a
 
