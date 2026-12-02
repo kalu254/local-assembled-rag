@@ -10,7 +10,7 @@
 
 | | |
 |---|---|
-| Stack | Python 3.13, one Poetry project and one `.venv` per app, as `apps/rag` is. FastAPI, uvicorn, httpx |
+| Stack | Python 3.13, one Poetry project and one `.venv` per app, as `apps/rag` is. FastAPI, uvicorn and httpx there. The two new apps use **`httpx2`**: the `mcp` package is built on it and its client takes no other (found at R-020) |
 | MCP | The official `mcp` package, **2.3.x, pinned exactly**. Its 2.x API is not the 1.x API: read <https://py.sdk.modelcontextprotocol.io/> before writing a line. The specification's own site does not answer from this network; research R10 has its text |
 | Model | `qwen2.5:7b-instruct-q8_0` through Ollama 0.40.16 on loopback, `/api/chat` with `tools`. Temperature 0, a fixed seed, the model kept resident. Nothing else is called |
 | Ports | knowledge 8001 (as now), tool door **8002**, host **8003**. All on loopback |
@@ -38,7 +38,7 @@ AGENTS.md, CLAUDE.md                 new: project instructions (CLAUDE.md is "@A
 Makefile                             + tools, assistant, check-tools, check-assistant
 
 apps/tools/                          new — the tool door
-  pyproject.toml                     mcp (pinned), httpx, a JWT library
+  pyproject.toml                     mcp (pinned), httpx2, a JWT library
   NOTES.md                           what the SDK documentation says, with links, before any code
   src/tools_door/
     server.py                        the MCP server; tools registered by scope
@@ -51,12 +51,12 @@ apps/tools/                          new — the tool door
   tests/                             a fake facts server; a local key and JWKS; a scripted client
 
 apps/assistant/                      new — the host
-  pyproject.toml                     fastapi, uvicorn, httpx, mcp (client side)
+  pyproject.toml                     fastapi, uvicorn, httpx2, mcp (client side)
   src/assistant/
     api.py                           POST /v1/assist/turns, NDJSON
     loop.py                          the loop and its limits
     model.py                         Ollama chat with tools
-    door.py                          MCP client: own token, context in _meta
+    door.py                          MCP client: own token, fetched by the host and sent as a header; context in _meta
     hooks.py                         words-said; no figures in prose; receipts
     blocks.py, render.py             tool result → block → text
     memory.py                        the two arrangements
@@ -118,6 +118,36 @@ API's parameters, call it with the door's own token, return the typed outcome un
 It speaks one revision. Whatever the SDK does by default about older callers, the door refuses them
 and says which revision it speaks.
 
+**As built at M1b (`28ef9c3`).** The SDK does serve older callers by default, and has no setting to
+stop it. So the door assembles its HTTP app from the SDK's public classes, and puts a gate of its
+own after authentication and before the SDK's session manager. The gate decides on the same
+`MCP-Protocol-Version` header the SDK routes on, and answers with the SDK's own rejection. This is
+why `mcp` is pinned exactly: the door leans on how the SDK's pieces fit together, and a test fails
+if the pin moves.
+
+**The host's token, for M2a.** The host fetches its own client-credentials token, with the secret
+in the request body, and sends it as a header on the HTTP client it gives the SDK. It does not use
+the SDK's `ClientCredentialsOAuthProvider`: that sends the secret as HTTP Basic by default, which
+`auth-service` refuses, and it looks for protected-resource metadata, which the door does not
+publish (contract §10.6, §11.11).
+
+**Two libraries write what must not be written, unless held.** `httpx2` logs each request's URL at
+INFO, and the facts API takes the customer's words in its query string. The SDK's client logs every
+message it sends at DEBUG, arguments included. The door holds both; the host must too, and its log
+test captures every logger in the process, not only its own.
+
+A third line, found at `33037d8` and not held yet (R-034): the SDK's server side writes the value of
+a refused `Origin` or `Host` header at WARNING. Only a caller with a valid token reaches it. It is
+not a question, and it is not on the contract's list of what a log may hold. Measured with 35 odd
+calls: no other header, method, name, context or body of the caller's reaches a line the door
+writes.
+
+**The comparison, as built (`33037d8`).** `make compare-tools` is R-032 as a command: each oracle
+call through the SDK's client with a caller's token, the same call to the plain API with the
+door's own, the two compared value for value with each number as written. It prints counts and
+ids. It has no test of its own; the coordinator's check changed answers on the way and the
+command named each one.
+
 ## Registered runs
 
 `apps/assistant/eval/README.md` restates the protocol this repository already follows: sets
@@ -144,10 +174,10 @@ gates and scorer; one run; scores from saved outputs; every judgement recorded.
 
 ## Unverified — check, do not assume
 
-- How the 2.3.x server is restricted to one revision, and what it does by default for older callers.
-- How a tool handler reads `_meta`, and how the client sets it. The release notes mention
-  `ctx.meta`; nothing was run.
-- How the server builds a tool list per caller, and how `cacheScope` is set.
-- What the SDK's token verification expects as the audience (contract §10.1).
 - Whether the model's tool calls are stable across repeated runs at temperature 0.
 - The context window a turn needs once several tools and a skill are loaded.
+
+Checked at M1b, and written down in `apps/tools/NOTES.md`: how the server is held to one revision
+and what it does by default for older callers; how a handler reads `_meta` and how the client sets
+it; how a tool list is built per caller and `cacheScope` set; and what the SDK's token
+verification expects as the audience, which is nothing (contract §11.15).

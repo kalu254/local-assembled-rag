@@ -2,7 +2,7 @@
 
 **The steps.** [spec.md](spec.md) says what; [plan.md](plan.md) says how.
 
-**Date:** 2026-12-01 · **Status:** approved by the user, 2026-12-02 · Phases 0 and 1 may start
+**Date:** 2026-12-01 · **Status:** approved by the user, 2026-12-02 · Phases 0 and 1 done and merged · Phase 2: R-020 to R-033 done at `33037d8` on `platform/m1b-tool-door`, verified by the coordinator on 2026-12-02; R-032 run on the real services the same day, 41 of 41 identical, so **M1b is met**; not pushed and no pull request, both on the user's word; R-034 added the same day, to be done on this branch before the pull request, by the user's ruling
 
 `[P]` can run alongside its neighbours. `FR-R-nn` is the requirement a task serves. Tests marked
 **first** are written and seen to fail before the code they test. Every checkpoint ends the same
@@ -52,21 +52,35 @@ no next phase without the user's word.
 
 ## Phase 2 — R2, the tool door · M1b
 
-Needs `facts-service` at its M1a checkpoint, and the service credentials.
+**What it needs from elsewhere, as of 2 December 2026, 17:00.** Both services are running on this
+machine. `facts-service` and the service credentials are on the backend's `main` (PR #10 and
+PR #11). `auth-service` issues service tokens through the gateway on 8088. `facts-service`
+answers on `http://127.0.0.1:8084`, on this machine's loopback and nowhere else, by the user's
+ruling (contract §11.14; the backend's B-036, merged as PR #12, `main` at `f860429`).
+What a service token carries, and how it is asked for, is in the contract's §11.11 to §11.13.
+R-020 to R-031 need neither service. R-032 needs both, and three values in `apps/tools/.env`:
+the door's own secret, and a caller's id and secret. The user put them in place on 2 December at
+16:33. Do not read the file: `make check-tools` printing 200, 401, 401, 200 shows they are right.
+M1b is met only when R-032 has run. It ran on 2 December at 16:51, on the real services: 41 of
+41 identical.
 
 - [ ] **R-020** Read the SDK documentation and write `apps/tools/NOTES.md`, with links: restricting
   a server to revision 2026-07-28; a tool list per caller; reading `_meta` in a handler; verifying
-  a bearer token; setting `cacheScope`; on the client, sending `_meta` and using client
-  credentials. Report anything that cannot be done as the contract assumes.
-- [ ] **R-021** Branch `platform/m1b-tool-door`. Skeleton: `pyproject.toml` with `mcp` pinned
-  exactly, the package, `make tools` on loopback 8002, names in `.env.example`.
-- [ ] **R-022** Record the plain API's answer to every call in `fee-lookups.json` — it sits beside
-  the backend's spec — from the running `facts-service`, with its commit, as fixtures for a fake
-  facts server.
+  a bearer token, and **what the verifier expects as the audience** (the contract's §10.1 waits on
+  it); setting `cacheScope`; on the client, sending `_meta` and using client credentials. If the
+  contract assumes something the SDK cannot do, stop and report it before building around it.
+- [ ] **R-021** Branch `platform/m1b-tool-door` from `main`. Skeleton: `pyproject.toml` with `mcp`
+  pinned exactly, the package, `make tools` on loopback 8002, names in `.env.example`.
+- [ ] **R-022** Fixtures for a fake facts server: one answer for each typed outcome, taken from the
+  contract's examples and from the backend's `FeeEndpointTest` (read-only, in
+  `~/Block-Exit-Projects/mula-backend`). The door passes an answer through unchanged, so its unit
+  tests need the shapes and not the whole tariff.
 - [ ] **R-023** **First:** tests for spec scenarios 1 to 6, with a local key, a JWKS fixture and a
   scripted client. See them fail.
 - [ ] **R-024** `auth.py`: signature, issuer, expiry, audience; scopes to a tool list. FR-R-09
-- [ ] **R-025** [P] `facts.py`: the door's own token, cached; the plain API call. FR-R-12
+- [ ] **R-025** [P] `facts.py`: the door's own token, cached; the plain API call. The client id
+  and secret go in the form body of the token request: `auth-service` refuses HTTP Basic
+  (contract §11.11, measured 2 December 2026). FR-R-12
 - [ ] **R-026** [P] `context.py`: the `_meta` key, its defaults, `staff` needing `tools.staff`.
   FR-R-10
 - [ ] **R-027** `tools/lookup_fee.py` and `server.py`: the description, the schema with no
@@ -76,12 +90,71 @@ Needs `facts-service` at its M1a checkpoint, and the service credentials.
 - [ ] **R-029** [P] `log.py` and its test: an argument in a log line fails. FR-R-14
 - [ ] **R-030** [P] The structural test: no cloud SDK importable from this app.
 - [ ] **R-031** `make check-tools`: health, no token, wrong audience, right token.
-- [ ] **R-032** Against the real `facts-service` and `auth-service`: every call in
-  `fee-lookups.json` through MCP, compared with the same call to the plain API.
+- [ ] **R-032** When `facts-service` and `auth-service` are running with the service clients: every
+  call in `fee-lookups.json` — 41 of them, beside the backend's spec — through MCP, compared with
+  the same call to the plain API. Until then, report it as not run and say what is missing.
+  Make it a command, `make compare-tools`, so that it is run the same way each time: the call
+  through the SDK's client with a caller's token, the same call to the plain API with the door's
+  own token, and the two answers compared value for value, with each number as it is written. It
+  prints the count and the ids that differ, and no argument.
 
-**Checkpoint M1b.** Report: scenarios 1 to 6; R-032's count of identical results; a captured call's
-headers; what R-020 found that differs from the contract. **Fails if** the door changes a figure or
-holds a rule. Stop.
+**Checkpoint M1b.** Report: scenarios 1 to 6; what R-020 found that differs from the contract, and
+the audience value; a captured call's headers; R-032's count of identical results, or that it was
+not run. **Fails if** the door changes a figure or holds a rule. Stop.
+
+**After the checkpoint.** Added 2 December 2026, on the coordinator's check of `28ef9c3`.
+
+- [ ] **R-033** A tool's name goes into a log line only when it is one of the door's own. Any
+  other name is written as `-` (contract §11.19). Today a refused call to a tool the door does
+  not have writes the name the caller sent, when it is lower-case letters and underscores:
+  measured, `tool=send_money_to_mpesa_fee`. A name a model made up is text out of a
+  conversation. Add the case to the log test first, and see it fail.
+
+**M1b, as verified by the coordinator at `33037d8`, 2 December 2026, 17:00.** Met.
+
+- R-032 ran on the real services at 16:51: 41 of 41 identical, none unexpected. The real
+  `facts-service` recorded two runs of 82 lookups with the outcomes the oracle expects, and the
+  real `auth-service` issued the tokens, so the three values the user placed are right.
+- `make compare-tools` can fail. Against a copy of the door whose answers were changed on the
+  way, it named exactly the changed entries and exited 1: a fee's text (3 entries), a number
+  one cent more (14), the same number written as `1500.0` (14), a row's conditions dropped
+  (1). The same JSON with its keys in another order: 41 identical. No token: "not run", exit 3.
+- R-033: 99 tests pass. The two new log tests fail on the code before the fix. Live, a made-up
+  tool's name is written as `-`.
+
+- [ ] **R-034** Three small things from that check. None changes a figure, and none holds up
+  M1b. **On this branch, before the pull request**: the user's ruling of 2 December 2026, so
+  that `main` gets a door whose log holds only what the contract lists.
+  - **The SDK writes a refused header's value.** Its `mcp.server.transport_security` logs
+    `Invalid Origin header: <the value>` and `Invalid Host header: <the value>` at WARNING,
+    and the value is whatever the caller sent, a sentence included. Measured at `33037d8`
+    and at `28ef9c3`, with the door's own fixtures: of 35 odd calls made with a valid token,
+    these are the only ones that put the caller's text in a line the door writes. With no
+    token the answer is 401 and there is no line. The contract's §8 lists what a log may
+    hold, and a header's value is not in it.
+    **Test first**, in the log test: a refused `Origin` and a refused `Host` each write no
+    line holding the value. See both fail. Holding that logger at ERROR in `log.configure()`
+    is enough: measured, the refusals still answer 403 and 421 and no line holds the value.
+    Whether a line without the value stays is the session's choice; the report says which.
+  - **`make compare-tools` reads `conditions_include` more loosely than the oracle's owner.**
+    It accepts the words as part of a condition. The backend's `FeeLookupsOracleTest` reads
+    them as one whole condition. Both give the same result on today's 41, where one entry,
+    E-A07, states a condition.
+    **Test first**, a unit test of `_as_expected`: a row whose condition only contains the
+    words is not what the oracle expects. See it fail. Then make it the whole condition.
+  - **The door's tools are named in three places**: `server._TOOLS`, `auth._TOOLS_BY_SCOPE`
+    and `tools.NAMES`. A tool missing from `NAMES` is logged as `-`, which is the safe way to
+    be wrong, and for that reason would go unnoticed. One test: the three hold the same
+    names. It passes today; it is there for the next tool.
+
+**Checkpoint R-034.** Report: each new test seen failing first, and the count passing after;
+then, with the door running, `make check-tools` and `make compare-tools` again on the real
+services. Stop: no push and no pull request without the user's word.
+
+**No saved record of the 41 answers.** The user's ruling of 2 December 2026, on the session's
+question. `make compare-tools` is the record: it is run again whenever it is wanted, and the
+oracle is in the backend's repository. A saved file of answers would be a second copy of the
+tariff to keep in step.
 
 ## Phase 3 — R3, the host · M2a
 
@@ -90,7 +163,9 @@ holds a rule. Stop.
   See them fail.
 - [ ] **R-042** `model.py`: Ollama chat with tools; temperature, seed and context length from
   settings and reported in `/health`.
-- [ ] **R-043** [P] `door.py`: the MCP client, the host's own token, context in `_meta`. FR-R-17
+- [ ] **R-043** [P] `door.py`: the MCP client, the host's own token, context in `_meta`. The host
+  fetches the token itself, with the secret in the request body, and sends it as a header. It
+  does not use the SDK's client-credentials provider (plan.md, "The door"). FR-R-17
 - [ ] **R-044** [P] `hooks.py`, words-said, with unit tests: re-ordered words, "3k", "KES 3,000",
   an invented account type, an invented amount. FR-R-19
 - [ ] **R-045** [P] `blocks.py` and `render.py`: the four frozen block types and their text; no
@@ -100,7 +175,9 @@ holds a rule. Stop.
 - [ ] **R-048** `memory.py`: both arrangements behind a setting. FR-R-22, FR-R-23
 - [ ] **R-049** `api.py`: the NDJSON events, in the contract's order. FR-R-15
 - [ ] **R-050** [P] `profiles/customer-app.md` and `skills/fees/`. FR-R-18, FR-R-24
-- [ ] **R-051** [P] The structural test and the log test. FR-R-25, FR-R-26
+- [ ] **R-051** [P] The structural test and the log test. The log test captures every logger in
+  the process at DEBUG, not only the host's own: the SDK's client logs each message it sends,
+  arguments included, and `httpx2` logs each request's URL (plan.md, "The door"). FR-R-25, FR-R-26
 - [ ] **R-052** Reproduce `known_failures_tools.json`. Not scored; reported.
 - [ ] **R-053** `eval/M2A_DESIGN.md`, committed before the run: the arms — memory A, memory B, and
   today's `/query` as baseline; the four sets; the gates; the scorer.
