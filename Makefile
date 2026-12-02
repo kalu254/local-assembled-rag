@@ -1,8 +1,9 @@
 COMPOSE := docker compose -f infra/docker-compose.yml
 RAG_PORT := 8001
 RAG_URL := http://127.0.0.1:$(RAG_PORT)
+TOOLS_PORT := 8002
 
-.PHONY: up down db db-check rag web check seed
+.PHONY: up down db db-check rag web check seed tools check-tools
 
 # Everything in infra/ (pgvector + Adminer)
 up:
@@ -47,3 +48,17 @@ check:
 # Needs `make db`, Ollama and apps/rag/.env.
 seed:
 	cd apps/rag && PYTHONPATH=src .venv/bin/python -m rag.ingest_pdf training_data/*.pdf
+
+# The tool door: the MCP server in front of the facts API, on loopback only. Reads apps/tools/.env
+# (copy from .env.example) and refuses to start if a required name is unset. Needs auth-service's
+# key set to verify a caller, and facts-service to answer a call; it starts without either.
+# --no-access-log: the door writes its own lines, and they carry no argument (apps/tools/NOTES.md).
+tools:
+	cd apps/tools && set -a && . ./.env && set +a && \
+	.venv/bin/uvicorn tools_door.main:app --app-dir src --host 127.0.0.1 --port $(TOOLS_PORT) --no-access-log
+
+# Checks the door without calling a tool. Expect 200, 401, 401, 200. A step that cannot run
+# says "not run" and why: the last two need tokens from the running auth-service.
+check-tools:
+	@cd apps/tools && set -a && . ./.env && set +a && \
+	TOOLS_URL=http://127.0.0.1:$(TOOLS_PORT) PYTHONPATH=src .venv/bin/python -m tools_door.check

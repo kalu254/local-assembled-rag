@@ -37,6 +37,7 @@ public tariff poster with its provenance recorded.
 |---|---|
 | Language | Python 3.13. One Poetry project and one `.venv` per app |
 | Knowledge service | `apps/rag`: FastAPI, uvicorn, httpx, pdfplumber, PyMuPDF, psycopg2 |
+| Tool door | `apps/tools`: the `mcp` SDK pinned at 2.3.0, Starlette, uvicorn, httpx2, PyJWT. Read [apps/tools/NOTES.md](apps/tools/NOTES.md) before changing it |
 | Models | Ollama on `127.0.0.1:11434`: `nomic-embed-text` (768 dimensions) for embedding, `qwen2.5:7b-instruct-q8_0` for generation, temperature 0 |
 | Storage | pgvector on Postgres 16, from `infra/docker-compose.yml`, on `127.0.0.1:5434` |
 | Ports | knowledge 8001, tool door 8002, host 8003. All on loopback |
@@ -55,9 +56,16 @@ Run from the repository root.
 | `make rag` | Serves the knowledge service on `127.0.0.1:8001` |
 | `make check` | Checks auth without calling a model. Expect 200, 401, 401, 422 |
 | `cd apps/rag && .venv/bin/python -m pytest -q` | Runs the knowledge service's tests |
-| `curl -s http://127.0.0.1:8001/health` | Says which commit and which settings are being served |
+| `make tools` | Serves the tool door on `127.0.0.1:8002`, from `apps/tools/.env` |
+| `make check-tools` | Checks the door without calling a tool. Expect 200, 401, 401, 200; a step that cannot run says so |
+| `cd apps/tools && .venv/bin/python -m pytest -q` | Runs the tool door's tests. No network, no model |
+| `curl -s http://127.0.0.1:8001/health` | Says which commit and which settings are being served. The door's is on 8002 |
 
 `make web` names an `apps/web` that is not in this repository.
+
+Install an app's dependencies into its own `.venv`. A shell here may have another virtualenv
+active, and Poetry installs into whichever is active: run it as `env -u VIRTUAL_ENV poetry install`
+from the app's folder, and check `poetry env info` first.
 
 Secrets are put in place by the user. Add a setting's name to the `.env.example` beside the
 app. Do not read a `.env`.
