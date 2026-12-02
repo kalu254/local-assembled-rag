@@ -77,7 +77,7 @@ def test_the_conversation_is_trimmed_to_its_last_messages():
 
 def test_the_profile_is_a_versioned_file_that_loads_the_fees_skill():
     profile = load_profile("customer-app")
-    assert (profile.version, profile.audience, profile.channel) == ("1", "customer", "app")
+    assert (profile.version, profile.audience, profile.channel) == ("2", "customer", "app")
     assert [skill.name for skill in profile.skills] == ["fees"]
     assert "lookup_fee" in profile.system_prompt() and len(profile.system_prompt()) < 2500
 
@@ -85,7 +85,7 @@ def test_the_profile_is_a_versioned_file_that_loads_the_fees_skill():
 def test_a_skill_is_a_folder_with_its_instructions_tools_sentences_and_questions():
     skill = load_skill("fees")
     folder = SRC / "assistant" / "skills" / "fees"
-    assert skill.tools == ("lookup_fee",) and skill.version == "1"
+    assert skill.tools == ("lookup_fee",) and skill.version == "2"
     assert {p.name for p in folder.iterdir()} >= {"SKILL.md", "skill.json", "sentences.json", "QUESTIONS.md"}
     assert (skill.currency, skill.minor_units) == ("KES", 100)
 
