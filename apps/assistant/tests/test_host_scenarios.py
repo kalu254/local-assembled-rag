@@ -152,8 +152,9 @@ async def test_12_a_follow_up_uses_the_words_of_the_earlier_turn(memory):
     assert block["type"] == "not_available" and block["reason_code"] == "over_cap"
     assert block["reason"] == fixture("not_available")["reason"]
     assert completed(events)["outcome"] == "not_available"
-    shown = [m["role"] for m in model.seen[0]["messages"] if m["role"] != "system"]
-    assert shown == (["user", "assistant", "user"] if memory == "A" else ["user", "user"])
+    [shown] = [m["content"] for m in model.seen[0]["messages"] if m["role"] != "system"]
+    assert shown.endswith("and if I send 80,000?")
+    assert ("- Assistant: " in shown) is (memory == "A") and "- Customer: " + Q7 in shown
 
 
 async def test_12_no_figure_is_taken_from_the_assistants_earlier_words():

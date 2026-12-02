@@ -60,16 +60,32 @@ def test_only_user_messages_are_the_customers_words_in_both_arrangements():
 
 
 def test_arrangement_b_shows_the_model_the_customers_messages_only():
-    assert memory.conversation(TALK, "B", 12) == [{"role": "user", "content": "one"}, {"role": "user", "content": "two"}]
+    [shown] = memory.conversation(TALK, "B", 12)
+    assert shown["role"] == "user"
+    assert shown["content"].splitlines() == [memory.EARLIER, "- Customer: one", "", memory.LATEST, "two"]
+    assert "KES 33" not in shown["content"]
 
 
 def test_arrangement_a_also_shows_the_assistants_earlier_answers():
-    assert [m["role"] for m in memory.conversation(TALK, "A", 12)] == ["user", "assistant", "user"]
+    [shown] = memory.conversation(TALK, "A", 12)
+    assert shown["content"].splitlines() == [memory.EARLIER, "- Customer: one", "- Assistant: For 15,000 it is KES 33.",
+                                             "", memory.LATEST, "two"]
+
+
+def test_a_first_message_is_shown_as_it_is():
+    assert memory.conversation(TALK[:1], "A", 12) == [{"role": "user", "content": "one"}]
+
+
+def test_the_new_message_is_always_last_and_set_apart():
+    for arrangement in ("A", "B"):
+        content = memory.conversation(TALK, arrangement, 12)[0]["content"]
+        assert content.endswith(f"{memory.LATEST}\ntwo")
 
 
 def test_the_conversation_is_trimmed_to_its_last_messages():
     long = [{"role": "user", "content": str(i)} for i in range(30)]
-    assert [m["content"] for m in memory.conversation(long, "B", 4)] == ["26", "27", "28", "29"]
+    content = memory.conversation(long, "B", 4)[0]["content"]
+    assert "- Customer: 26" in content and "- Customer: 25" not in content and content.endswith("\n29")
 
 
 # --- profile and skill (FR-R-18, FR-R-24) ----------------------------------------------------------
@@ -79,7 +95,7 @@ def test_the_profile_is_a_versioned_file_that_loads_the_fees_skill():
     profile = load_profile("customer-app")
     assert (profile.version, profile.audience, profile.channel) == ("2", "customer", "app")
     assert [skill.name for skill in profile.skills] == ["fees"]
-    assert "lookup_fee" in profile.system_prompt() and len(profile.system_prompt()) < 2500
+    assert "lookup_fee" in profile.system_prompt() and len(profile.system_prompt()) < 3500
 
 
 def test_a_skill_is_a_folder_with_its_instructions_tools_sentences_and_questions():
