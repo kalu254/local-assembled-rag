@@ -11,7 +11,11 @@ from assistant.skill import Skill
 
 
 def _row_lines(row: dict[str, Any], service: str, s: dict[str, Any]) -> list[str]:
-    template = s["fee_row"] if row.get("label") else s["fee_row_no_label"]
+    # A label that only repeats words of the service's own name is not said twice:
+    # "Card replacement (lost, stolen or damaged)" needs no "Lost, stolen or damaged" after it.
+    label = row.get("label")
+    repeats = bool(label) and set(hooks.tokens(label)) <= set(hooks.tokens(service))
+    template = s["fee_row"] if label and not repeats else s["fee_row_no_label"]
     lines = [template.format(service=service, label=row.get("label"), fee=row["fee"])]
     lines += [s["fee_condition"].format(condition=condition) for condition in row.get("conditions") or []]
     return lines
@@ -34,7 +38,11 @@ def repeatable(said: Any) -> str | None:
 def _names(listed: list[str]) -> list[str]:
     """What is listed, without section headings: a heading in capitals is not a name the customer
     can ask for, and reads badly aloud. The block still carries the whole list."""
-    return [item for item in listed if not item.isupper()]
+    def heading(item: str) -> bool:
+        letters = [char for char in item if char.isalpha()]
+        return bool(letters) and sum(char.isupper() for char in letters) / len(letters) > 0.8
+
+    return [item for item in listed if not heading(item)]
 
 
 def not_listed(said: str | None, listed: list[str], skill: Skill) -> str:

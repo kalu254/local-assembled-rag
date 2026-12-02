@@ -122,3 +122,22 @@ def test_the_profile_and_the_skill_hold_no_figure_and_no_name_from_the_tariff():
 def test_every_reason_code_of_the_contract_has_a_sentence():
     for code in ("over_cap", "outside_scope", "amount_out_of_range", "provider_not_supported", "_other"):
         assert SKILL.sentences["not_available"][code]
+
+
+def test_a_label_that_only_repeats_the_services_name_is_not_said_twice():
+    from assistant import render
+
+    row = {"label": "Lost, stolen or damaged", "fee": "KES 700", "conditions": []}
+    assert render.fee("Card replacement (lost, stolen or damaged)", [row], SKILL) == \
+        "Card replacement (lost, stolen or damaged): KES 700."
+    other = {"label": "Unrecognised transaction (fraud)", "fee": "Free", "conditions": []}
+    assert render.fee("Card replacement (lost, stolen or damaged)", [other], SKILL) == \
+        "Card replacement (lost, stolen or damaged), Unrecognised transaction (fraud): Free."
+
+
+def test_section_headings_are_not_read_out_as_what_is_listed():
+    from assistant import render
+
+    listed = ["MULA VISA DEBIT CARDS AND ATMs (KES)", "SEND MONEY WITHIN KENYA (KES)", "M-Pesa", "PesaLink to another bank"]
+    assert render.not_listed("hello", listed, SKILL).splitlines()[1] == "What is listed: M-Pesa, PesaLink to another bank."
+    assert render.not_listed("hello", listed[:2], SKILL) == 'I can\'t find "hello" in Mula\'s tariff.'
