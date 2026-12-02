@@ -1,0 +1,18 @@
+{
+ "outcome": "not_available",
+ "reason_code": "over_cap",
+ "reason": "The maximum single transfer to a mobile wallet is KES 70,000, subject to your KYC tier daily limit.",
+ "rows": [],
+ "matched": {
+  "provider": {
+   "to": [
+    "M-Pesa"
+   ],
+   "how": "exact"
+  },
+  "amount": {
+   "value": 75000,
+   "ignored": false
+  }
+ }
+}

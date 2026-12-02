@@ -1,0 +1,19 @@
+{
+ "outcome": "not_listed",
+ "field": "provider",
+ "said": "MTN MoMo",
+ "listed": [
+  "M-Pesa",
+  "Airtel Money",
+  "T-Kash",
+  "Equitel"
+ ],
+ "matched": {
+  "service": {
+   "to": [
+    "To M-Pesa or other mobile wallet"
+   ],
+   "how": "alias"
+  }
+ }
+}
