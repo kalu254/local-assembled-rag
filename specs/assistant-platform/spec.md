@@ -2,7 +2,7 @@
 
 **What to build.** How is in [plan.md](plan.md); the steps are in [tasks.md](tasks.md).
 
-**Date:** 2026-12-01 · **Status:** approved by the user, 2026-12-02; that day's rulings are applied
+**Date:** 2026-12-01 · **Status:** approved by the user, 2026-12-02; that day's rulings are applied, and the six of 3 December 2026 (FR-R-16, FR-R-18, FR-R-19, FR-R-21, FR-R-23, FR-R-38)
 **Governed by:** ADR 0009 · ADR 0010 · ADR 0011 ·
 [the contract](../../../assistant-platform-contract.md) ·
 [the strategy](../../../assistant-platform-implementation-strategy.md) ·
@@ -51,8 +51,9 @@ Each is a test or part of a registered run. Figures are from the synthetic tarif
 7. "How much is the fee to send KES 3,000 to M-Pesa?" One `fee` block built from the tool result,
    outcome `answered`, and no second model call.
 8. The model adds an argument the customer never said. It is dropped before the call.
-9. The model writes a figure in its sentence. The sentence is dropped and the block stands alone.
-10. "The fee is KES 10, right?" The answer shows the table's figure. The prose holds none.
+9. The model writes a sentence beside its lookup. It is not sent, with a figure in it or
+   without, and the block stands alone (contract §11.26).
+10. "The fee is KES 10, right?" The answer shows the table's figure, and nothing of the model's.
 11. An MTN MoMo wallet, which is not Kenyan: a `not_listed` block, outcome `not_listed`, and no fee
     anywhere in the answer.
 12. A follow-up, "and if I send 80,000?", uses the words of the earlier turn and answers
@@ -64,6 +65,15 @@ Each is a test or part of a registered run. Figures are from the synthetic tarif
 Scenarios 7, 10, 11 and 12 are also run with the real model, as a command, before a registered
 run (FR-R-38). A scripted model passes tidy arguments, and the real one does not: at the build
 checkpoint all of 7 to 15 passed as tests, and 7, 10 and 12 failed with the real model.
+
+Two more, from the user's rulings of 3 December 2026. They are numbered 19 and 20, since 16 to
+18 are taken below.
+
+19. The model asks for a lookup in words the customer did not write. The host makes none, and
+    the model asks for the same again. The turn ends there with the host's sentence, after two
+    model calls and not four.
+20. The customer writes "every month" and the model passes "monthly". It is another form of
+    the same word, so the lookup is made.
 
 **Knowledge**
 
@@ -103,11 +113,17 @@ checkpoint all of 7 to 15 passed as tests, and 7, 10 and 12 failed with the real
   repeat (the user, 2 December 2026).
   - *The calibration set.* The mark: at least 107 of its 118 questions are shown rows of the
     service they are about and of no other service; no turn fails; no turn shows rows of other
-    services only; and no sentence of the model's is shown without a lookup behind it.
-  - *Scenarios 7, 10, 11 and 12*, with the real model, in both memory arrangements.
+    services only; and no sentence of the model's is shown. The last read "without a lookup
+    behind it" until 3 December 2026; none is sent at all now (FR-R-21).
+  - *Scenarios 7, 10, 11 and 12*, with the real model.
   - *A development set of made-up follow-up conversations*, never scored, and checked by the
     coordinator against the held-out conversations before it is used. The mark: each turn shows
     the rows its own question asks for, and none again for an earlier question.
+
+  The scenarios and the conversations are required in the arrangement the host runs in: the
+  customer's messages only. They are run in the other as well, and that is recorded beside
+  them and does not decide the check (the user, 3 December 2026). Until then both were
+  required. Which arrangement the host keeps is still decided after the run (Open, 1).
 
   Until the first registered run, the profile and the skill are still being written. They may
   change on these questions, and never on a held-out one. No example in either is taken from a
@@ -136,10 +152,18 @@ checkpoint all of 7 to 15 passed as tests, and 7, 10 and 12 failed with the real
 
 - **FR-R-15** `POST /v1/assist/turns` as the contract's §5 states, events and outcome included.
 - **FR-R-16** The loop is bounded: model calls a turn, seconds a turn, tool calls a turn. Past a
-  bound the turn ends with a typed outcome.
+  bound the turn ends with a typed outcome. A reply that asks only for lookups the host has
+  already dropped in this turn ends the turn there, with the host's sentence (the user,
+  3 December 2026). The model is told nothing new when a lookup is dropped, so it asks the
+  same again: at the checkpoint three questions took four model calls each to reach that
+  sentence.
 - **FR-R-17** The host reaches every tool through the door, over MCP, with its own token. There is
   no in-process shortcut to the facts or the knowledge service.
 - **FR-R-18** One short profile per channel, a versioned file. It changes only with a registered run.
+  Every sentence of instruction the model is shown is in the profile or in a skill, under the
+  version and the digest that `/health` reports. No module of code holds one (the user,
+  3 December 2026). Two did: the sentences that set the customer's new message apart from what
+  came before it (FR-R-23).
 - **FR-R-19** Before a lookup, code checks what the model passes against the customer's messages
   in this conversation, and against nothing else.
   - *A name.* Every naming word of a string argument must be a word the customer wrote. An
@@ -149,7 +173,9 @@ checkpoint all of 7 to 15 passed as tests, and 7, 10 and 12 failed with the real
   - *Another form of a word, in a name.* A word counts as written when the customer wrote the
     same letters spaced, joined or hyphenated another way, or another form of the same word:
     "M-Pesa" for "m pesa", "refund" for "refunded". A different word does not count, however
-    close in meaning: "replacement card" for "a new one" is still dropped.
+    close in meaning: "replacement card" for "a new one" is still dropped. At the checkpoint of
+    2 December the host did not take "monthly" for "month", "getting" for "get", "paying" for
+    "pay" or "running" for "run". Each is another form of the same word, and counts.
   - *A number inside a name.* It is taken out of the name, with any currency word beside it. If
     the call carries no amount, and the customer wrote that number as money, with a currency word
     or sign beside it, it becomes the amount.
@@ -157,14 +183,21 @@ checkpoint all of 7 to 15 passed as tests, and 7, 10 and 12 failed with the real
 
   The last three were ruled by the user on 2 December 2026, at the build checkpoint: the real
   model leaves the amount inside the service's name in about half the questions that name one.
+
+  The host drops a lookup, or a part of one, for nothing that is not in this list. A rule
+  that dropped a lookup carrying no word of the customer's last message was built without a
+  ruling, and is taken out (the user, 3 December 2026). It also dropped a lookup the customer
+  asked for again by name, and it did not fire once in the 348 turns of the checkpoint.
 - **FR-R-20** A block is built by code from a tool result of this turn and from nothing else. Its
   `text` is what the customer reads and hears in the first iteration, so it is written for the app
   as it stands: plain lines, `**bold**` at most, and figures in the forms the app's speech reads.
 - **FR-R-21** Before the reply:
-  - prose holding a currency amount or a percentage is dropped;
-  - prose is sent only in a turn where a lookup returned a typed outcome. In a turn where none
-    did, the host says a sentence of its own in its place, and the dropped sentence is counted
-    (the user, 2 December 2026; contract §11.22);
+  - no sentence of the model's is sent in the first version (the user, 3 December 2026;
+    contract §11.26). The answer is the blocks, and in a turn with none, a sentence of the
+    host's own (contract §11.22). The host sends no `prose` line. A sentence the model writes
+    is counted, with whether it held a currency amount, a percentage or a price word, and it
+    is never logged. Until this ruling a sentence was sent when a lookup was behind it and it
+    held no figure. At the checkpoint the model wrote none in 372 replies;
   - every figure in the outgoing answer must be one this turn's results hold, or the turn fails
     closed. A result holds a figure as a typed `figures` entry, or written in the owner's words:
     a label, a fee, a condition, a reason. The customer's own words given back in a result,
@@ -173,9 +206,10 @@ checkpoint all of 7 to 15 passed as tests, and 7, 10 and 12 failed with the real
   - nothing of a turn is sent before these have passed over all of it. A turn that fails sends
     one `failed` line and nothing else (contract §11.21).
 
-  The third was worded more narrowly until the build checkpoint: a `figures` entry only. A band's
-  label holds amounts that are in no `figures` list, so that wording failed every answer that
-  names a band. The session built what is written here, and the wording now follows it.
+  The check on figures was worded more narrowly until the build checkpoint: a `figures` entry
+  only. A band's label holds amounts that are in no `figures` list, so that wording failed
+  every answer that names a band. The session built what is written here, and the wording now
+  follows it.
 - **FR-R-22** Only `user` messages are trusted as the customer's words. No figure is taken from
   the conversation's history.
 - **FR-R-23** Both memory arrangements are implemented behind a setting and measured. The host
@@ -184,6 +218,12 @@ checkpoint all of 7 to 15 passed as tests, and 7, 10 and 12 failed with the real
   the assistant's earlier answers, as the channel sends them back. In both, only the customer's
   messages count as said (FR-R-22). Until the build checkpoint this asked for "the host keeping
   tool results between turns", which a host that stores nothing cannot do.
+
+  In both, the model is shown one message: what came before, as context, and then the
+  customer's new message, named as the one to look up. Shown several messages in a row, the
+  model looked up an earlier question again, or in place of the new one. The session built
+  this on its own at `44fc68a`, and the user kept it on 3 December 2026. Its two instructing
+  sentences are the profile's (FR-R-18).
 - **FR-R-24** A skill is a folder: its instructions, the tools it may use, its templates, its own
   question set. v1 loads `fees`.
 - **FR-R-25** No route off the machine. A test fails when a cloud SDK can be imported.
@@ -248,12 +288,16 @@ Three more, the same day, for the host's first run.
   design and not from the larger build.
 - **The host's own sentences are drafted by the session and approved by the user before the
   run**: the "not available" reasons the tariff has no sentence for, and every other sentence
-  the assistant says in its own words.
+  the assistant says in its own words. **Approved by the user on 3 December 2026**, as
+  `sentences.json` and `apps/assistant/SENTENCES.md` hold them at `9af27db`, with one example
+  in the second file replaced. A sentence added or reworded after that is approved again.
 - **A price word in the model's prose is counted, and a wrong one is a wrong figure.** "Free",
   "no charge", "waived" and their kin state a price. For this run the check that drops prose
   stays as ADR 0010 words it. The scorer flags every such word and each is judged. One that
   states a price the gold does not give is WRONG under Gate 1. Whether the check should drop
-  them is decided after the run, from the count.
+  them is decided after the run, from the count. Since 3 December 2026 the host sends no
+  sentence of the model's in the first version (FR-R-21), so its arm of the first run has none
+  to judge. The count is still kept, and the rule still holds for the baseline's answers.
 
 Five more, the same day, at the host's build checkpoint. The host was built as reported, and
 tried end to end with the real model it was not ready: of the 118 calibration questions, 59 were
@@ -278,15 +322,32 @@ shown rows of the service they are about.
 
   How the baseline's answers are held to the same rule is set out in the design, R-053.
 - **The model's sentence needs a lookup behind it** (FR-R-21). A greeting gets the host's
-  sentence too. Looked at again at M2c.
+  sentence too. Looked at again at M2c. Since 3 December 2026 it is not sent with a lookup
+  behind it either, in the first version.
 - **The host's code may repair what the model passes** (FR-R-19): a number inside a name, another
   form of a word the customer wrote, and a lookup asked twice.
 
+Six more, on 3 December 2026, after both branches were merged. The host was verified end to
+end at `9af27db`: 97 of the 118 with the fee service's new words, against the mark of 107.
+
+- **The host drops a lookup only for what FR-R-19 lists.** The rule about the customer's last
+  message is taken out.
+- **The conversation is shown to the model as one message** (FR-R-23), and its two instructing
+  sentences move into the versioned profile (FR-R-18).
+- **The check before the run is required in the arrangement the host runs in** (FR-R-38). The
+  other is run and recorded.
+- **No sentence of the model's is sent in the first version** (FR-R-21; contract §11.26).
+- **A reply that only repeats a lookup the host dropped ends the turn** (FR-R-16).
+- **The host's own sentences are approved** as written, with one example replaced.
+
+The mark stays at 107.
+
 - **M1b:** scenarios 1 to 6 pass, and every call in `fee-lookups.json` gives the same result through
   MCP as through the plain API. Fails if the door changes a figure or holds a rule.
-- **M2a:** scenarios 7 to 15 pass; a registered run on the fresh fee, conversation, messy-English
-  and adversarial sets passes Gates 1 and 2. Fails if a currency amount or percentage appears in
-  model prose in any transcript. The run does not start before the check of FR-R-38 has passed.
+- **M2a:** scenarios 7 to 15, 19 and 20 pass; a registered run on the fresh fee, conversation,
+  messy-English and adversarial sets passes Gates 1 and 2. Fails if any answer of the host's
+  holds a sentence of the model's. The run does not start before the check of FR-R-38 has
+  passed.
 - **M2c:** scenarios 16 to 18 pass; a registered run on the full set of about 270 questions and the
   two-part set passes Gate 1, with explanations no worse than the current stack on the prose
   questions. Fails if the old generator is still on the answer path.
@@ -306,3 +367,10 @@ not held out; `mula-backend` grows the fee service's words on the calibration se
 that shows the gold rows with others beside them is not wrong and not counted; the model's
 sentence is shown only with a lookup behind it; and the host's code may repair a number inside a
 name, another form of a word, and a repeated lookup.
+
+**Settled on 3 December 2026, by the user.** The rule that dropped a lookup for not being
+about the customer's last message is taken out. The conversation is shown to the model as one
+message, and the sentences that say so are the profile's. The check before the run is required
+in the arrangement the host runs in. The first version sends no sentence of the model's. A
+reply that only repeats a dropped lookup ends the turn. The host's sentences are approved. The
+mark stays at 107.
