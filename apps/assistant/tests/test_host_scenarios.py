@@ -298,10 +298,13 @@ async def test_19_a_tool_that_was_not_listed_asked_for_again_ends_the_turn_too()
 
 
 async def test_20_monthly_for_every_month_is_another_form_of_the_word_and_the_lookup_is_made():
-    model = ScriptedModel([reply("", call(service="monthly charge", account_type="Mula Plus"))])
+    model = ScriptedModel([reply("", call(service="monthly maintenance", account_type="Mula Business"))])
     door = FakeDoor(default="ok_with_condition")
-    events = await run("What do you charge every month on Mula Plus?", model, door)
+    # The customer's message is the one tasks.md gives for this test (R-081).
+    events = await run("My shop has a Mula Business account. What goes out of it for maintenance every month?",
+                       model, door)
 
-    assert [c["arguments"] for c in door.calls] == [{"service": "monthly charge", "account_type": "Mula Plus"}]
+    assert [c["arguments"] for c in door.calls] == [
+        {"service": "monthly maintenance", "account_type": "Mula Business"}]
     done = completed(events)
     assert done["outcome"] == "answered" and done["stats"]["repairs"] == {"word_form": 1}
