@@ -33,12 +33,11 @@ async def test_the_answer_is_ndjson_in_the_contracts_order():
     assert response.status_code == 200
     assert response.headers["content-type"].startswith("application/x-ndjson")
     lines = [json.loads(line) for line in response.text.splitlines()]
-    assert [line["type"] for line in lines] == ["block", "prose", "completed"]
+    assert [line["type"] for line in lines] == ["block", "completed"], "no sentence of the model's is sent"
     assert lines[0]["block"]["type"] == "fee"
-    assert lines[1] == {"type": "prose", "text": "Here it is."}
-    done = lines[2]
+    done = lines[1]
     assert done["outcome"] == "answered"
-    assert done["text"] == lines[0]["block"]["text"] + "\n\nHere it is."
+    assert done["text"] == lines[0]["block"]["text"] and "Here it is." not in response.text
     assert {"model_calls", "tool_calls", "ms"} <= set(done["stats"])
     assert all(line.endswith("}") for line in response.text.splitlines())
 

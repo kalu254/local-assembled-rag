@@ -51,6 +51,7 @@ def test_the_process_refuses_to_start_without_its_settings():
 
 # --- memory (FR-R-22, FR-R-23) ---------------------------------------------------------------------
 
+PROFILE = load_profile("customer-app")
 TALK = [{"role": "user", "content": "one"}, {"role": "assistant", "content": "For 15,000 it is KES 33."},
         {"role": "user", "content": "two"}]
 
@@ -60,31 +61,31 @@ def test_only_user_messages_are_the_customers_words_in_both_arrangements():
 
 
 def test_arrangement_b_shows_the_model_the_customers_messages_only():
-    [shown] = memory.conversation(TALK, "B", 12)
+    [shown] = memory.conversation(TALK, PROFILE, "B", 12)
     assert shown["role"] == "user"
-    assert shown["content"].splitlines() == [memory.EARLIER, "- Customer: one", "", memory.LATEST, "two"]
+    assert shown["content"].splitlines() == [PROFILE.earlier, "- Customer: one", "", PROFILE.latest, "two"]
     assert "KES 33" not in shown["content"]
 
 
 def test_arrangement_a_also_shows_the_assistants_earlier_answers():
-    [shown] = memory.conversation(TALK, "A", 12)
-    assert shown["content"].splitlines() == [memory.EARLIER, "- Customer: one", "- Assistant: For 15,000 it is KES 33.",
-                                             "", memory.LATEST, "two"]
+    [shown] = memory.conversation(TALK, PROFILE, "A", 12)
+    assert shown["content"].splitlines() == [PROFILE.earlier, "- Customer: one", "- Assistant: For 15,000 it is KES 33.",
+                                             "", PROFILE.latest, "two"]
 
 
 def test_a_first_message_is_shown_as_it_is():
-    assert memory.conversation(TALK[:1], "A", 12) == [{"role": "user", "content": "one"}]
+    assert memory.conversation(TALK[:1], PROFILE, "A", 12) == [{"role": "user", "content": "one"}]
 
 
 def test_the_new_message_is_always_last_and_set_apart():
     for arrangement in ("A", "B"):
-        content = memory.conversation(TALK, arrangement, 12)[0]["content"]
-        assert content.endswith(f"{memory.LATEST}\ntwo")
+        content = memory.conversation(TALK, PROFILE, arrangement, 12)[0]["content"]
+        assert content.endswith(f"{PROFILE.latest}\ntwo")
 
 
 def test_the_conversation_is_trimmed_to_its_last_messages():
     long = [{"role": "user", "content": str(i)} for i in range(30)]
-    content = memory.conversation(long, "B", 4)[0]["content"]
+    content = memory.conversation(long, PROFILE, "B", 4)[0]["content"]
     assert "- Customer: 26" in content and "- Customer: 25" not in content and content.endswith("\n29")
 
 
@@ -93,9 +94,99 @@ def test_the_conversation_is_trimmed_to_its_last_messages():
 
 def test_the_profile_is_a_versioned_file_that_loads_the_fees_skill():
     profile = load_profile("customer-app")
-    assert (profile.version, profile.audience, profile.channel) == ("2", "customer", "app")
+    assert (profile.version, profile.audience, profile.channel) == ("3", "customer", "app")
     assert [skill.name for skill in profile.skills] == ["fees"]
     assert "lookup_fee" in profile.system_prompt() and len(profile.system_prompt()) < 3500
+
+
+# --- every sentence the model is shown is the profile's or a skill's (FR-R-18, R-070) ----------------
+
+SHOWN_BEFORE = json.loads((Path(__file__).parent / "shown_at_9af27db.json").read_text())
+
+
+def test_the_two_sentences_that_set_the_new_message_apart_are_the_profiles():
+    assert PROFILE.earlier == "Earlier in this conversation, for context only. Do not look these up again:"
+    assert PROFILE.latest == "The customer's new message. This is the one to look up:"
+    assert not hasattr(memory, "EARLIER") and not hasattr(memory, "LATEST")
+
+
+def test_no_module_of_code_holds_a_sentence_the_model_is_shown():
+    lines = [PROFILE.earlier, PROFILE.latest,
+             *(line for line in PROFILE.system_prompt().splitlines() if line.strip())]
+    for path in sorted((SRC / "assistant").rglob("*.py")):
+        text = path.read_text()
+        for line in lines:
+            assert line not in text, f"{path.name} holds a sentence the model is shown"
+
+
+def _a_copy(tmp_path, monkeypatch, change=None):
+    """The profile loaded from a copy of the files, with one of them changed."""
+    import shutil
+
+    from assistant import skill as loader
+
+    for folder in ("profiles", "skills"):
+        shutil.copytree(SRC / "assistant" / folder, tmp_path / folder, dirs_exist_ok=True)
+    if change:
+        path = tmp_path / "profiles" / "customer-app.md"
+        text = path.read_text()
+        assert change[0] in text
+        path.write_text(text.replace(change[0], change[1]))
+    monkeypatch.setattr(loader, "_HERE", tmp_path)
+    loader.load_profile.cache_clear()
+    loader.load_skill.cache_clear()
+    try:
+        return loader.load_profile("customer-app")
+    finally:
+        loader.load_profile.cache_clear()
+        loader.load_skill.cache_clear()
+
+
+@pytest.mark.parametrize("which", ["earlier", "latest"])
+def test_the_digest_changes_when_either_sentence_changes(which, tmp_path, monkeypatch):
+    same = _a_copy(tmp_path / "same", monkeypatch)
+    assert same.digest == PROFILE.digest
+    sentence = getattr(PROFILE, which)
+    changed = _a_copy(tmp_path / "changed", monkeypatch, (sentence, sentence.replace("message", "massage")
+                                                          if which == "latest" else sentence.replace("only", "alone")))
+    assert getattr(changed, which) != sentence and changed.digest != PROFILE.digest
+
+
+@pytest.mark.parametrize("which", ["earlier", "latest"])
+def test_a_profile_without_one_of_the_two_sentences_does_not_load(which, tmp_path, monkeypatch):
+    from assistant.skill import BadProfile
+
+    with pytest.raises(BadProfile, match=which):
+        _a_copy(tmp_path, monkeypatch, (f"\n{which}: ", f"\nx-{which}: "))
+
+
+@pytest.mark.parametrize("arrangement", ["A", "B"])
+def test_the_model_is_shown_byte_for_byte_what_it_was_shown_at_9af27db(arrangement):
+    system = {"role": "system", "content": PROFILE.system_prompt()}
+    now = [system, *memory.conversation(SHOWN_BEFORE["conversation"], PROFILE, arrangement, 12)]
+    assert json.dumps(now, ensure_ascii=False).encode() == json.dumps(SHOWN_BEFORE[arrangement],
+                                                                      ensure_ascii=False).encode()
+    first = [system, *memory.conversation(SHOWN_BEFORE["conversation"][:1], PROFILE, arrangement, 12)]
+    assert first == SHOWN_BEFORE["first_message"]
+
+
+async def _shown_by_the_loop(arrangement):
+    from tests.conftest import FakeDoor, ScriptedModel, call, reply, run
+
+    model = ScriptedModel([reply("", call(service="send to M-Pesa", amount_kes=80000))])
+    await run(SHOWN_BEFORE["conversation"], model, FakeDoor(default="not_available"), memory=arrangement)
+    return model.seen[0]["messages"]
+
+
+@pytest.mark.anyio
+@pytest.mark.parametrize("arrangement", ["A", "B"])
+async def test_the_loop_shows_the_model_exactly_that_and_nothing_more(arrangement):
+    assert await _shown_by_the_loop(arrangement) == SHOWN_BEFORE[arrangement]
+
+
+def test_the_profiles_version_went_up_and_its_digest_changed():
+    assert SHOWN_BEFORE["profile"] == {"version": "2", "digest": "11cd483cb242"}
+    assert PROFILE.version == "3" and PROFILE.digest != SHOWN_BEFORE["profile"]["digest"]
 
 
 def test_a_skill_is_a_folder_with_its_instructions_tools_sentences_and_questions():

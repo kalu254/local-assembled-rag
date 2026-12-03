@@ -71,6 +71,14 @@ def test_a_hyphen_and_case_do_not_matter():
     ("closing", "close my account"),
     ("transferring", "a transfer to another bank"),
     ("charges", "what do you charge"),
+    ("monthly", "what do I pay every month"),   # the four of 3 December 2026 (R-074)
+    ("getting", "how much to get a statement"),
+    ("paying", "what do I pay for a card"),
+    ("running", "what does it cost to run the account"),
+    ("month", "the monthly fee"),               # and each the other way round
+    ("get", "getting a statement"),
+    ("pay", "paying a bill"),
+    ("run", "running the account"),
 ])
 def test_another_form_of_a_word_the_customer_wrote_counts_as_said_and_is_counted(passed, written):
     result = check({"service": passed}, written)
@@ -84,6 +92,25 @@ def test_another_form_of_a_word_the_customer_wrote_counts_as_said_and_is_counted
     ("personal loan", "a person asked about a loan"),
     ("statement", "what is the state of my account"),
     ("card", "my car loan"),
+    # The pairs the forms of 3 December come nearest to joining (R-074).
+    ("month", "my mouth"),
+    ("monthly", "a moth"),
+    ("only", "on the app"),
+    ("early", "my ear"),
+    ("apply", "the app"),
+    ("reply", "a rep called"),
+    ("supply", "a sup"),
+    ("family", "fame"),
+    ("outing", "send money out"),
+    ("string", "str"),
+    ("during", "the due date"),
+    ("paying", "my pa"),
+    ("pay", "the paying-in book is paid"),
+    ("getting", "the gate"),
+    ("running", "a rune or a rung"),
+    ("billing", "a bil"),
+    ("bill", "a bil"),
+    ("passing", "a pa"),
 ])
 def test_a_different_word_is_still_dropped(passed, written):
     assert check({"service": passed}, written).dropped == ["service"]
