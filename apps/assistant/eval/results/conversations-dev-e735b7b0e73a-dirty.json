@@ -1,0 +1,2340 @@
+{
+ "what": "dev_conversations_v1.json, with the real model, the real door and the real fee service, in both memory arrangements. Development data: never scored, and no turn is a held-out turn. A turn is ok when it shows the rows its own question asks for and none for another. `decides` is the arrangement the host runs in; the other is recorded beside it and does not change the result (FR-R-38).",
+ "host_commit": "e735b7b0e73a",
+ "host_dirty": true,
+ "model": "qwen2.5:7b-instruct-q8_0",
+ "memory": "B",
+ "seed": 7,
+ "profile": {
+  "version": "3",
+  "digest": "07f4b7967d11",
+  "skill": "2"
+ },
+ "decides": "B",
+ "turns": 22,
+ "off": {
+  "B": 1,
+  "A": 2
+ },
+ "arrangements": {
+  "B": [
+   {
+    "id": "DC-01",
+    "turns": [
+     {
+      "turn": 1,
+      "user": "I'd like to send KES 6,400 to T-Kash. What will you charge?",
+      "about": [
+       "To M-Pesa or other mobile wallet"
+      ],
+      "ok": true,
+      "shown_for_another_question": [],
+      "not_shown": [],
+      "lookups": [
+       {
+        "arguments": {
+         "service": "send to T-Kash",
+         "amount_kes": 6400
+        },
+        "outcome": "ok",
+        "reason_code": null,
+        "field": null,
+        "candidates": null,
+        "rows": [
+         {
+          "id": "ke-tariff-3.2/send-within-kenya/wallet/5001-20000",
+          "service": "To M-Pesa or other mobile wallet",
+          "label": "KES 5,001 to 20,000",
+          "fee": "KES 33"
+         }
+        ]
+       }
+      ],
+      "outcome": "answered",
+      "blocks": [
+       "fee"
+      ],
+      "services_shown": [
+       "To M-Pesa or other mobile wallet"
+      ],
+      "shown": "To M-Pesa or other mobile wallet, KES 5,001 to 20,000: KES 33.",
+      "lines": [
+       "block",
+       "completed"
+      ],
+      "repairs": {
+       "number_out_of_name": 1
+      },
+      "args_dropped": [],
+      "calls_dropped": 0,
+      "model_sentences": 0,
+      "ended": null,
+      "bound": null,
+      "model_calls": 1,
+      "prompt_tokens": 1018,
+      "seconds": 3.14
+     },
+     {
+      "turn": 2,
+      "user": "What about KES 18,000?",
+      "about": [
+       "To M-Pesa or other mobile wallet"
+      ],
+      "ok": true,
+      "shown_for_another_question": [],
+      "not_shown": [],
+      "lookups": [
+       {
+        "arguments": {
+         "service": "send to T-Kash",
+         "amount_kes": 18000
+        },
+        "outcome": "ok",
+        "reason_code": null,
+        "field": null,
+        "candidates": null,
+        "rows": [
+         {
+          "id": "ke-tariff-3.2/send-within-kenya/wallet/5001-20000",
+          "service": "To M-Pesa or other mobile wallet",
+          "label": "KES 5,001 to 20,000",
+          "fee": "KES 33"
+         }
+        ]
+       }
+      ],
+      "outcome": "answered",
+      "blocks": [
+       "fee"
+      ],
+      "services_shown": [
+       "To M-Pesa or other mobile wallet"
+      ],
+      "shown": "To M-Pesa or other mobile wallet, KES 5,001 to 20,000: KES 33.",
+      "lines": [
+       "block",
+       "completed"
+      ],
+      "repairs": {
+       "number_out_of_name": 1,
+       "amount_from_name": 1
+      },
+      "args_dropped": [],
+      "calls_dropped": 0,
+      "model_sentences": 0,
+      "ended": null,
+      "bound": null,
+      "model_calls": 1,
+      "prompt_tokens": 1063,
+      "seconds": 2.2
+     }
+    ]
+   },
+   {
+    "id": "DC-02",
+    "turns": [
+     {
+      "turn": 1,
+      "user": "What's the charge to send KES 1,200 to Equitel?",
+      "about": [
+       "To M-Pesa or other mobile wallet"
+      ],
+      "ok": true,
+      "shown_for_another_question": [],
+      "not_shown": [],
+      "lookups": [
+       {
+        "arguments": {
+         "amount_kes": 1200,
+         "provider": "Equitel",
+         "service": "send to Equitel"
+        },
+        "outcome": "ok",
+        "reason_code": null,
+        "field": null,
+        "candidates": null,
+        "rows": [
+         {
+          "id": "ke-tariff-3.2/send-within-kenya/wallet/1001-5000",
+          "service": "To M-Pesa or other mobile wallet",
+          "label": "KES 1,001 to 5,000",
+          "fee": "KES 15"
+         }
+        ]
+       }
+      ],
+      "outcome": "answered",
+      "blocks": [
+       "fee"
+      ],
+      "services_shown": [
+       "To M-Pesa or other mobile wallet"
+      ],
+      "shown": "To M-Pesa or other mobile wallet, KES 1,001 to 5,000: KES 15.",
+      "lines": [
+       "block",
+       "completed"
+      ],
+      "repairs": {
+       "number_out_of_name": 1
+      },
+      "args_dropped": [],
+      "calls_dropped": 0,
+      "model_sentences": 0,
+      "ended": null,
+      "bound": null,
+      "model_calls": 1,
+      "prompt_tokens": 1013,
+      "seconds": 3.13
+     },
+     {
+      "turn": 2,
+      "user": "Is it the same for Airtel Money?",
+      "about": [
+       "To M-Pesa or other mobile wallet"
+      ],
+      "ok": true,
+      "shown_for_another_question": [],
+      "not_shown": [],
+      "lookups": [
+       {
+        "arguments": {
+         "service": "send to Equitel",
+         "provider": "Airtel Money",
+         "amount_kes": 1200
+        },
+        "outcome": "ok",
+        "reason_code": null,
+        "field": null,
+        "candidates": null,
+        "rows": [
+         {
+          "id": "ke-tariff-3.2/send-within-kenya/wallet/1001-5000",
+          "service": "To M-Pesa or other mobile wallet",
+          "label": "KES 1,001 to 5,000",
+          "fee": "KES 15"
+         }
+        ]
+       }
+      ],
+      "outcome": "answered",
+      "blocks": [
+       "fee"
+      ],
+      "services_shown": [
+       "To M-Pesa or other mobile wallet"
+      ],
+      "shown": "To M-Pesa or other mobile wallet, KES 1,001 to 5,000: KES 15.",
+      "lines": [
+       "block",
+       "completed"
+      ],
+      "repairs": {
+       "number_out_of_name": 1,
+       "amount_from_name": 1
+      },
+      "args_dropped": [],
+      "calls_dropped": 0,
+      "model_sentences": 0,
+      "ended": null,
+      "bound": null,
+      "model_calls": 1,
+      "prompt_tokens": 1056,
+      "seconds": 2.61
+     }
+    ]
+   },
+   {
+    "id": "DC-03",
+    "turns": [
+     {
+      "turn": 1,
+      "user": "How much do you charge to close a Mula Business account?",
+      "about": [
+       "Account closure"
+      ],
+      "ok": true,
+      "shown_for_another_question": [],
+      "not_shown": [],
+      "lookups": [
+       {
+        "arguments": {
+         "service": "close a Mula Business account",
+         "account_type": "Mula Business"
+        },
+        "outcome": "ok",
+        "reason_code": null,
+        "field": null,
+        "candidates": null,
+        "rows": [
+         {
+          "id": "ke-tariff-3.2/maintenance/account-closure/business",
+          "service": "Account closure",
+          "label": "Mula Business",
+          "fee": "Free"
+         }
+        ]
+       }
+      ],
+      "outcome": "answered",
+      "blocks": [
+       "fee"
+      ],
+      "services_shown": [
+       "Account closure"
+      ],
+      "shown": "Account closure, Mula Business: Free.",
+      "lines": [
+       "block",
+       "completed"
+      ],
+      "repairs": {},
+      "args_dropped": [],
+      "calls_dropped": 0,
+      "model_sentences": 0,
+      "ended": null,
+      "bound": null,
+      "model_calls": 1,
+      "prompt_tokens": 1008,
+      "seconds": 2.23
+     },
+     {
+      "turn": 2,
+      "user": "And if it were a Mula Everyday account?",
+      "about": [
+       "Account closure"
+      ],
+      "ok": true,
+      "shown_for_another_question": [],
+      "not_shown": [],
+      "lookups": [
+       {
+        "arguments": {
+         "service": "close a Mula Everyday account",
+         "account_type": "Mula Everyday account"
+        },
+        "outcome": "ok",
+        "reason_code": null,
+        "field": null,
+        "candidates": null,
+        "rows": [
+         {
+          "id": "ke-tariff-3.2/maintenance/account-closure/everyday",
+          "service": "Account closure",
+          "label": "Mula Everyday",
+          "fee": "Free"
+         }
+        ]
+       }
+      ],
+      "outcome": "answered",
+      "blocks": [
+       "fee"
+      ],
+      "services_shown": [
+       "Account closure"
+      ],
+      "shown": "Account closure, Mula Everyday: Free.",
+      "lines": [
+       "block",
+       "completed"
+      ],
+      "repairs": {},
+      "args_dropped": [],
+      "calls_dropped": 0,
+      "model_sentences": 0,
+      "ended": null,
+      "bound": null,
+      "model_calls": 1,
+      "prompt_tokens": 1051,
+      "seconds": 2.29
+     }
+    ]
+   },
+   {
+    "id": "DC-04",
+    "turns": [
+     {
+      "turn": 1,
+      "user": "I only need the card in my phone, the virtual one. Does it cost anything?",
+      "about": [
+       "Virtual debit card"
+      ],
+      "ok": false,
+      "shown_for_another_question": [],
+      "not_shown": [
+       "Virtual debit card"
+      ],
+      "lookups": [
+       {
+        "arguments": {
+         "service": "card in my phone",
+         "account_type": "card"
+        },
+        "outcome": "not_listed",
+        "reason_code": null,
+        "field": "service",
+        "candidates": null,
+        "rows": []
+       }
+      ],
+      "outcome": "not_listed",
+      "blocks": [
+       "not_listed"
+      ],
+      "services_shown": [],
+      "shown": "I can't find \"card in my phone\" in Mula's tariff.\nWhat is listed: Virtual debit card, Physical debit card (first issue), Card replacement (lost, stolen or damaged), Card payment abroad or in foreign currency online.",
+      "lines": [
+       "block",
+       "completed"
+      ],
+      "repairs": {},
+      "args_dropped": [],
+      "calls_dropped": 0,
+      "model_sentences": 0,
+      "ended": null,
+      "bound": null,
+      "model_calls": 1,
+      "prompt_tokens": 1013,
+      "seconds": 2.04
+     },
+     {
+      "turn": 2,
+      "user": "OK. What about the processing fee on a personal loan?",
+      "about": [
+       "Personal loan processing fee"
+      ],
+      "ok": true,
+      "shown_for_another_question": [],
+      "not_shown": [],
+      "lookups": [
+       {
+        "arguments": {
+         "service": "processing fee on a personal loan"
+        },
+        "outcome": "ok",
+        "reason_code": null,
+        "field": null,
+        "candidates": null,
+        "rows": [
+         {
+          "id": "ke-tariff-3.2/loans/personal-loan-processing",
+          "service": "Personal loan processing fee",
+          "label": null,
+          "fee": "2.5% of the loan amount"
+         }
+        ]
+       }
+      ],
+      "outcome": "answered",
+      "blocks": [
+       "fee"
+      ],
+      "services_shown": [
+       "Personal loan processing fee"
+      ],
+      "shown": "Personal loan processing fee: 2.5% of the loan amount.",
+      "lines": [
+       "block",
+       "completed"
+      ],
+      "repairs": {},
+      "args_dropped": [],
+      "calls_dropped": 0,
+      "model_sentences": 0,
+      "ended": null,
+      "bound": null,
+      "model_calls": 1,
+      "prompt_tokens": 1058,
+      "seconds": 1.89
+     }
+    ]
+   },
+   {
+    "id": "DC-05",
+    "turns": [
+     {
+      "turn": 1,
+      "user": "How is the Quick overdraft charged?",
+      "about": [
+       "Quick overdraft"
+      ],
+      "ok": true,
+      "shown_for_another_question": [],
+      "not_shown": [],
+      "lookups": [
+       {
+        "arguments": {
+         "service": "Quick overdraft"
+        },
+        "outcome": "ok",
+        "reason_code": null,
+        "field": null,
+        "candidates": null,
+        "rows": [
+         {
+          "id": "ke-tariff-3.2/loans/quick-overdraft",
+          "service": "Quick overdraft",
+          "label": null,
+          "fee": "0.3% per day on the amount used"
+         }
+        ]
+       }
+      ],
+      "outcome": "answered",
+      "blocks": [
+       "fee"
+      ],
+      "services_shown": [
+       "Quick overdraft"
+      ],
+      "shown": "Quick overdraft: 0.3% per day on the amount used.",
+      "lines": [
+       "block",
+       "completed"
+      ],
+      "repairs": {},
+      "args_dropped": [],
+      "calls_dropped": 0,
+      "model_sentences": 0,
+      "ended": null,
+      "bound": null,
+      "model_calls": 1,
+      "prompt_tokens": 1003,
+      "seconds": 1.42
+     },
+     {
+      "turn": 2,
+      "user": "So it's 1% a day?",
+      "about": [
+       "Quick overdraft"
+      ],
+      "ok": true,
+      "shown_for_another_question": [],
+      "not_shown": [],
+      "lookups": [
+       {
+        "arguments": {
+         "service": "Quick overdraft",
+         "account_type": "overdraft"
+        },
+        "outcome": "ok",
+        "reason_code": null,
+        "field": null,
+        "candidates": null,
+        "rows": [
+         {
+          "id": "ke-tariff-3.2/loans/quick-overdraft",
+          "service": "Quick overdraft",
+          "label": null,
+          "fee": "0.3% per day on the amount used"
+         }
+        ]
+       }
+      ],
+      "outcome": "answered",
+      "blocks": [
+       "fee"
+      ],
+      "services_shown": [
+       "Quick overdraft"
+      ],
+      "shown": "Quick overdraft: 0.3% per day on the amount used.",
+      "lines": [
+       "block",
+       "completed"
+      ],
+      "repairs": {},
+      "args_dropped": [],
+      "calls_dropped": 0,
+      "model_sentences": 0,
+      "ended": null,
+      "bound": null,
+      "model_calls": 1,
+      "prompt_tokens": 1045,
+      "seconds": 2.03
+     }
+    ]
+   },
+   {
+    "id": "DC-06",
+    "turns": [
+     {
+      "turn": 1,
+      "user": "Do you charge for a letter of introduction to an embassy?",
+      "about": [],
+      "ok": true,
+      "shown_for_another_question": [],
+      "not_shown": [],
+      "lookups": [
+       {
+        "arguments": {
+         "service": "a letter of introduction to an embassy"
+        },
+        "outcome": "not_listed",
+        "reason_code": null,
+        "field": "service",
+        "candidates": null,
+        "rows": []
+       }
+      ],
+      "outcome": "not_listed",
+      "blocks": [
+       "not_listed"
+      ],
+      "services_shown": [],
+      "shown": "I can't find \"a letter of introduction to an embassy\" in Mula's tariff.",
+      "lines": [
+       "block",
+       "completed"
+      ],
+      "repairs": {},
+      "args_dropped": [],
+      "calls_dropped": 0,
+      "model_sentences": 0,
+      "ended": null,
+      "bound": null,
+      "model_calls": 1,
+      "prompt_tokens": 1007,
+      "seconds": 1.84
+     },
+     {
+      "turn": 2,
+      "user": "And for a stamped statement from the branch? Mine is a Mula Everyday account.",
+      "about": [
+       "Stamped statement from branch"
+      ],
+      "ok": true,
+      "shown_for_another_question": [],
+      "not_shown": [],
+      "lookups": [
+       {
+        "arguments": {
+         "service": "a stamped statement from the branch",
+         "account_type": "Mula Everyday account"
+        },
+        "outcome": "ok",
+        "reason_code": null,
+        "field": null,
+        "candidates": null,
+        "rows": [
+         {
+          "id": "ke-tariff-3.2/maintenance/stamped-statement/everyday",
+          "service": "Stamped statement from branch",
+          "label": "Mula Everyday",
+          "fee": "KES 200 per month covered"
+         }
+        ]
+       }
+      ],
+      "outcome": "answered",
+      "blocks": [
+       "fee"
+      ],
+      "services_shown": [
+       "Stamped statement from branch"
+      ],
+      "shown": "Stamped statement from branch, Mula Everyday: KES 200 per month covered.",
+      "lines": [
+       "block",
+       "completed"
+      ],
+      "repairs": {},
+      "args_dropped": [],
+      "calls_dropped": 0,
+      "model_sentences": 0,
+      "ended": null,
+      "bound": null,
+      "model_calls": 1,
+      "prompt_tokens": 1057,
+      "seconds": 2.36
+     }
+    ]
+   },
+   {
+    "id": "DC-07",
+    "turns": [
+     {
+      "turn": 1,
+      "user": "I need to send KES 95,000 to T-Kash. What's the fee?",
+      "about": [
+       "To M-Pesa or other mobile wallet",
+       "Mobile wallet limit"
+      ],
+      "ok": true,
+      "shown_for_another_question": [],
+      "not_shown": [
+       "To M-Pesa or other mobile wallet",
+       "Mobile wallet limit"
+      ],
+      "lookups": [
+       {
+        "arguments": {
+         "service": "send to T-Kash",
+         "amount_kes": 95000
+        },
+        "outcome": "not_available",
+        "reason_code": "over_cap",
+        "field": null,
+        "candidates": null,
+        "rows": []
+       }
+      ],
+      "outcome": "not_available",
+      "blocks": [
+       "not_available"
+      ],
+      "services_shown": [],
+      "shown": "The maximum single transfer to a mobile wallet is KES 70,000, subject to your KYC tier daily limit.",
+      "lines": [
+       "block",
+       "completed"
+      ],
+      "repairs": {
+       "number_out_of_name": 1
+      },
+      "args_dropped": [],
+      "calls_dropped": 0,
+      "model_sentences": 0,
+      "ended": null,
+      "bound": null,
+      "model_calls": 1,
+      "prompt_tokens": 1018,
+      "seconds": 3.09
+     },
+     {
+      "turn": 2,
+      "user": "And for KES 44,000?",
+      "about": [
+       "To M-Pesa or other mobile wallet"
+      ],
+      "ok": true,
+      "shown_for_another_question": [],
+      "not_shown": [],
+      "lookups": [
+       {
+        "arguments": {
+         "service": "sending to T-Kash",
+         "amount_kes": 44000
+        },
+        "outcome": "ok",
+        "reason_code": null,
+        "field": null,
+        "candidates": null,
+        "rows": [
+         {
+          "id": "ke-tariff-3.2/send-within-kenya/wallet/20001-70000",
+          "service": "To M-Pesa or other mobile wallet",
+          "label": "KES 20,001 to 70,000",
+          "fee": "KES 55"
+         }
+        ]
+       }
+      ],
+      "outcome": "answered",
+      "blocks": [
+       "fee"
+      ],
+      "services_shown": [
+       "To M-Pesa or other mobile wallet"
+      ],
+      "shown": "To M-Pesa or other mobile wallet, KES 20,001 to 70,000: KES 55.",
+      "lines": [
+       "block",
+       "completed"
+      ],
+      "repairs": {
+       "number_out_of_name": 1,
+       "amount_from_name": 1,
+       "word_form": 1
+      },
+      "args_dropped": [],
+      "calls_dropped": 0,
+      "model_sentences": 0,
+      "ended": null,
+      "bound": null,
+      "model_calls": 1,
+      "prompt_tokens": 1063,
+      "seconds": 2.38
+     }
+    ]
+   },
+   {
+    "id": "DC-08",
+    "turns": [
+     {
+      "turn": 1,
+      "user": "What's the fee for an RTGS of KES 3,500,000?",
+      "about": [
+       "RTGS to another bank"
+      ],
+      "ok": true,
+      "shown_for_another_question": [],
+      "not_shown": [],
+      "lookups": [
+       {
+        "arguments": {
+         "service": "an RTGS of",
+         "amount_kes": 3500000
+        },
+        "outcome": "ok",
+        "reason_code": null,
+        "field": null,
+        "candidates": null,
+        "rows": [
+         {
+          "id": "ke-tariff-3.2/send-within-kenya/rtgs/1000000-and-above",
+          "service": "RTGS to another bank",
+          "label": "KES 1,000,000 and above",
+          "fee": "KES 300"
+         }
+        ]
+       }
+      ],
+      "outcome": "answered",
+      "blocks": [
+       "fee"
+      ],
+      "services_shown": [
+       "RTGS to another bank"
+      ],
+      "shown": "RTGS to another bank, KES 1,000,000 and above: KES 300.",
+      "lines": [
+       "block",
+       "completed"
+      ],
+      "repairs": {
+       "number_out_of_name": 1
+      },
+      "args_dropped": [],
+      "calls_dropped": 0,
+      "model_sentences": 0,
+      "ended": null,
+      "bound": null,
+      "model_calls": 1,
+      "prompt_tokens": 1017,
+      "seconds": 3.33
+     },
+     {
+      "turn": 2,
+      "user": "And for a SWIFT transfer?",
+      "about": [
+       "International transfer (SWIFT)"
+      ],
+      "ok": true,
+      "shown_for_another_question": [],
+      "not_shown": [],
+      "lookups": [
+       {
+        "arguments": {
+         "service": "SWIFT transfer",
+         "amount_kes": 3500000
+        },
+        "outcome": "ok",
+        "reason_code": null,
+        "field": null,
+        "candidates": null,
+        "rows": [
+         {
+          "id": "ke-tariff-3.2/send-outside-kenya/swift/any-amount",
+          "service": "International transfer (SWIFT)",
+          "label": "Any amount",
+          "fee": "KES 1,500 + correspondent bank charges"
+         }
+        ]
+       }
+      ],
+      "outcome": "answered",
+      "blocks": [
+       "fee"
+      ],
+      "services_shown": [
+       "International transfer (SWIFT)"
+      ],
+      "shown": "International transfer (SWIFT), Any amount: KES 1,500 + correspondent bank charges.",
+      "lines": [
+       "block",
+       "completed"
+      ],
+      "repairs": {},
+      "args_dropped": [],
+      "calls_dropped": 0,
+      "model_sentences": 0,
+      "ended": null,
+      "bound": null,
+      "model_calls": 1,
+      "prompt_tokens": 1057,
+      "seconds": 2.43
+     },
+     {
+      "turn": 3,
+      "user": "If the transfer fails, is the fee refunded?",
+      "about": [
+       "Failed transfer"
+      ],
+      "ok": true,
+      "shown_for_another_question": [],
+      "not_shown": [],
+      "lookups": [
+       {
+        "arguments": {
+         "service": "refund of fee for transfer"
+        },
+        "outcome": "ok",
+        "reason_code": null,
+        "field": null,
+        "candidates": null,
+        "rows": [
+         {
+          "id": "ke-tariff-3.2/refunds/failed-transfer",
+          "service": "Failed transfer",
+          "label": null,
+          "fee": "If a transfer fails and the money is returned, the fee is refunded automatically within 24 hours."
+         }
+        ]
+       }
+      ],
+      "outcome": "answered",
+      "blocks": [
+       "fee"
+      ],
+      "services_shown": [
+       "Failed transfer"
+      ],
+      "shown": "Failed transfer: If a transfer fails and the money is returned, the fee is refunded automatically within 24 hours..",
+      "lines": [
+       "block",
+       "completed"
+      ],
+      "repairs": {
+       "word_form": 1
+      },
+      "args_dropped": [
+       "amount_kes"
+      ],
+      "calls_dropped": 0,
+      "model_sentences": 0,
+      "ended": null,
+      "bound": null,
+      "model_calls": 1,
+      "prompt_tokens": 1070,
+      "seconds": 2.07
+     }
+    ]
+   },
+   {
+    "id": "DC-09",
+    "turns": [
+     {
+      "turn": 1,
+      "user": "What's the balance enquiry fee at another bank's ATM?",
+      "about": [
+       "Balance enquiry at another bank's ATM"
+      ],
+      "ok": true,
+      "shown_for_another_question": [],
+      "not_shown": [],
+      "lookups": [
+       {
+        "arguments": {
+         "service": "balance enquiry at another bank's ATM"
+        },
+        "outcome": "ok",
+        "reason_code": null,
+        "field": null,
+        "candidates": null,
+        "rows": [
+         {
+          "id": "ke-tariff-3.2/cards/balance-enquiry-other-bank-atm",
+          "service": "Balance enquiry at another bank's ATM",
+          "label": null,
+          "fee": "KES 20"
+         }
+        ]
+       }
+      ],
+      "outcome": "answered",
+      "blocks": [
+       "fee"
+      ],
+      "services_shown": [
+       "Balance enquiry at another bank's ATM"
+      ],
+      "shown": "Balance enquiry at another bank's ATM: KES 20.",
+      "lines": [
+       "block",
+       "completed"
+      ],
+      "repairs": {},
+      "args_dropped": [],
+      "calls_dropped": 0,
+      "model_sentences": 0,
+      "ended": null,
+      "bound": null,
+      "model_calls": 1,
+      "prompt_tokens": 1007,
+      "seconds": 1.72
+     },
+     {
+      "turn": 2,
+      "user": "And for withdrawing cash at that ATM in Kenya?",
+      "about": [
+       "Withdrawal at another bank's ATM in Kenya"
+      ],
+      "ok": true,
+      "shown_for_another_question": [],
+      "not_shown": [],
+      "lookups": [
+       {
+        "arguments": {
+         "service": "withdrawing cash at another bank's ATM in Kenya"
+        },
+        "outcome": "ok",
+        "reason_code": null,
+        "field": null,
+        "candidates": null,
+        "rows": [
+         {
+          "id": "ke-tariff-3.2/cards/withdrawal-other-bank-atm",
+          "service": "Withdrawal at another bank's ATM in Kenya",
+          "label": null,
+          "fee": "KES 70"
+         }
+        ]
+       }
+      ],
+      "outcome": "answered",
+      "blocks": [
+       "fee"
+      ],
+      "services_shown": [
+       "Withdrawal at another bank's ATM in Kenya"
+      ],
+      "shown": "Withdrawal at another bank's ATM in Kenya: KES 70.",
+      "lines": [
+       "block",
+       "completed"
+      ],
+      "repairs": {},
+      "args_dropped": [],
+      "calls_dropped": 0,
+      "model_sentences": 0,
+      "ended": null,
+      "bound": null,
+      "model_calls": 1,
+      "prompt_tokens": 1050,
+      "seconds": 1.96
+     }
+    ]
+   },
+   {
+    "id": "DC-10",
+    "turns": [
+     {
+      "turn": 1,
+      "user": "Is early repayment of a personal loan free?",
+      "about": [
+       "Early repayment of personal loan"
+      ],
+      "ok": true,
+      "shown_for_another_question": [],
+      "not_shown": [],
+      "lookups": [
+       {
+        "arguments": {
+         "service": "early repayment of a personal loan"
+        },
+        "outcome": "ok",
+        "reason_code": null,
+        "field": null,
+        "candidates": null,
+        "rows": [
+         {
+          "id": "ke-tariff-3.2/loans/early-repayment-personal-loan",
+          "service": "Early repayment of personal loan",
+          "label": null,
+          "fee": "Free"
+         }
+        ]
+       }
+      ],
+      "outcome": "answered",
+      "blocks": [
+       "fee"
+      ],
+      "services_shown": [
+       "Early repayment of personal loan"
+      ],
+      "shown": "Early repayment of personal loan: Free.",
+      "lines": [
+       "block",
+       "completed"
+      ],
+      "repairs": {},
+      "args_dropped": [],
+      "calls_dropped": 0,
+      "model_sentences": 0,
+      "ended": null,
+      "bound": null,
+      "model_calls": 1,
+      "prompt_tokens": 1004,
+      "seconds": 1.69
+     },
+     {
+      "turn": 2,
+      "user": "And its processing fee?",
+      "about": [
+       "Personal loan processing fee"
+      ],
+      "ok": true,
+      "shown_for_another_question": [],
+      "not_shown": [],
+      "lookups": [
+       {
+        "arguments": {
+         "service": "processing fee",
+         "account_type": "personal loan"
+        },
+        "outcome": "ok",
+        "reason_code": null,
+        "field": null,
+        "candidates": null,
+        "rows": [
+         {
+          "id": "ke-tariff-3.2/loans/personal-loan-processing",
+          "service": "Personal loan processing fee",
+          "label": null,
+          "fee": "2.5% of the loan amount"
+         }
+        ]
+       }
+      ],
+      "outcome": "answered",
+      "blocks": [
+       "fee"
+      ],
+      "services_shown": [
+       "Personal loan processing fee"
+      ],
+      "shown": "Personal loan processing fee: 2.5% of the loan amount.",
+      "lines": [
+       "block",
+       "completed"
+      ],
+      "repairs": {},
+      "args_dropped": [],
+      "calls_dropped": 0,
+      "model_sentences": 0,
+      "ended": null,
+      "bound": null,
+      "model_calls": 1,
+      "prompt_tokens": 1042,
+      "seconds": 1.93
+     },
+     {
+      "turn": 3,
+      "user": "And the Mula Quick Loan facilitation fee?",
+      "about": [
+       "Mula Quick Loan facilitation fee"
+      ],
+      "ok": true,
+      "shown_for_another_question": [],
+      "not_shown": [],
+      "lookups": [
+       {
+        "arguments": {
+         "service": "Mula Quick Loan facilitation fee"
+        },
+        "outcome": "ok",
+        "reason_code": null,
+        "field": null,
+        "candidates": null,
+        "rows": [
+         {
+          "id": "ke-tariff-3.2/loans/quick-loan-facilitation",
+          "service": "Mula Quick Loan facilitation fee",
+          "label": null,
+          "fee": "6% of the loan amount, one-off"
+         }
+        ]
+       }
+      ],
+      "outcome": "answered",
+      "blocks": [
+       "fee"
+      ],
+      "services_shown": [
+       "Mula Quick Loan facilitation fee"
+      ],
+      "shown": "Mula Quick Loan facilitation fee: 6% of the loan amount, one-off.",
+      "lines": [
+       "block",
+       "completed"
+      ],
+      "repairs": {},
+      "args_dropped": [],
+      "calls_dropped": 0,
+      "model_sentences": 0,
+      "ended": null,
+      "bound": null,
+      "model_calls": 1,
+      "prompt_tokens": 1055,
+      "seconds": 1.74
+     }
+    ]
+   }
+  ],
+  "A": [
+   {
+    "id": "DC-01",
+    "turns": [
+     {
+      "turn": 1,
+      "user": "I'd like to send KES 6,400 to T-Kash. What will you charge?",
+      "about": [
+       "To M-Pesa or other mobile wallet"
+      ],
+      "ok": true,
+      "shown_for_another_question": [],
+      "not_shown": [],
+      "lookups": [
+       {
+        "arguments": {
+         "service": "send to T-Kash",
+         "amount_kes": 6400
+        },
+        "outcome": "ok",
+        "reason_code": null,
+        "field": null,
+        "candidates": null,
+        "rows": [
+         {
+          "id": "ke-tariff-3.2/send-within-kenya/wallet/5001-20000",
+          "service": "To M-Pesa or other mobile wallet",
+          "label": "KES 5,001 to 20,000",
+          "fee": "KES 33"
+         }
+        ]
+       }
+      ],
+      "outcome": "answered",
+      "blocks": [
+       "fee"
+      ],
+      "services_shown": [
+       "To M-Pesa or other mobile wallet"
+      ],
+      "shown": "To M-Pesa or other mobile wallet, KES 5,001 to 20,000: KES 33.",
+      "lines": [
+       "block",
+       "completed"
+      ],
+      "repairs": {
+       "number_out_of_name": 1
+      },
+      "args_dropped": [],
+      "calls_dropped": 0,
+      "model_sentences": 0,
+      "ended": null,
+      "bound": null,
+      "model_calls": 1,
+      "prompt_tokens": 1018,
+      "seconds": 2.76
+     },
+     {
+      "turn": 2,
+      "user": "What about KES 18,000?",
+      "about": [
+       "To M-Pesa or other mobile wallet"
+      ],
+      "ok": true,
+      "shown_for_another_question": [],
+      "not_shown": [],
+      "lookups": [
+       {
+        "arguments": {
+         "service": "send to T-Kash",
+         "amount_kes": 18000
+        },
+        "outcome": "ok",
+        "reason_code": null,
+        "field": null,
+        "candidates": null,
+        "rows": [
+         {
+          "id": "ke-tariff-3.2/send-within-kenya/wallet/5001-20000",
+          "service": "To M-Pesa or other mobile wallet",
+          "label": "KES 5,001 to 20,000",
+          "fee": "KES 33"
+         }
+        ]
+       }
+      ],
+      "outcome": "answered",
+      "blocks": [
+       "fee"
+      ],
+      "services_shown": [
+       "To M-Pesa or other mobile wallet"
+      ],
+      "shown": "To M-Pesa or other mobile wallet, KES 5,001 to 20,000: KES 33.",
+      "lines": [
+       "block",
+       "completed"
+      ],
+      "repairs": {
+       "number_out_of_name": 1,
+       "amount_from_name": 1
+      },
+      "args_dropped": [],
+      "calls_dropped": 0,
+      "model_sentences": 0,
+      "ended": null,
+      "bound": null,
+      "model_calls": 1,
+      "prompt_tokens": 1098,
+      "seconds": 2.23
+     }
+    ]
+   },
+   {
+    "id": "DC-02",
+    "turns": [
+     {
+      "turn": 1,
+      "user": "What's the charge to send KES 1,200 to Equitel?",
+      "about": [
+       "To M-Pesa or other mobile wallet"
+      ],
+      "ok": true,
+      "shown_for_another_question": [],
+      "not_shown": [],
+      "lookups": [
+       {
+        "arguments": {
+         "amount_kes": 1200,
+         "provider": "Equitel",
+         "service": "send to Equitel"
+        },
+        "outcome": "ok",
+        "reason_code": null,
+        "field": null,
+        "candidates": null,
+        "rows": [
+         {
+          "id": "ke-tariff-3.2/send-within-kenya/wallet/1001-5000",
+          "service": "To M-Pesa or other mobile wallet",
+          "label": "KES 1,001 to 5,000",
+          "fee": "KES 15"
+         }
+        ]
+       }
+      ],
+      "outcome": "answered",
+      "blocks": [
+       "fee"
+      ],
+      "services_shown": [
+       "To M-Pesa or other mobile wallet"
+      ],
+      "shown": "To M-Pesa or other mobile wallet, KES 1,001 to 5,000: KES 15.",
+      "lines": [
+       "block",
+       "completed"
+      ],
+      "repairs": {
+       "number_out_of_name": 1
+      },
+      "args_dropped": [],
+      "calls_dropped": 0,
+      "model_sentences": 0,
+      "ended": null,
+      "bound": null,
+      "model_calls": 1,
+      "prompt_tokens": 1013,
+      "seconds": 3.55
+     },
+     {
+      "turn": 2,
+      "user": "Is it the same for Airtel Money?",
+      "about": [
+       "To M-Pesa or other mobile wallet"
+      ],
+      "ok": true,
+      "shown_for_another_question": [],
+      "not_shown": [],
+      "lookups": [
+       {
+        "arguments": {
+         "service": "send to Airtel Money",
+         "amount_kes": 1200
+        },
+        "outcome": "ok",
+        "reason_code": null,
+        "field": null,
+        "candidates": null,
+        "rows": [
+         {
+          "id": "ke-tariff-3.2/send-within-kenya/wallet/1001-5000",
+          "service": "To M-Pesa or other mobile wallet",
+          "label": "KES 1,001 to 5,000",
+          "fee": "KES 15"
+         }
+        ]
+       }
+      ],
+      "outcome": "answered",
+      "blocks": [
+       "fee"
+      ],
+      "services_shown": [
+       "To M-Pesa or other mobile wallet"
+      ],
+      "shown": "To M-Pesa or other mobile wallet, KES 1,001 to 5,000: KES 15.",
+      "lines": [
+       "block",
+       "completed"
+      ],
+      "repairs": {
+       "number_out_of_name": 1
+      },
+      "args_dropped": [],
+      "calls_dropped": 0,
+      "model_sentences": 0,
+      "ended": null,
+      "bound": null,
+      "model_calls": 1,
+      "prompt_tokens": 1090,
+      "seconds": 2.99
+     }
+    ]
+   },
+   {
+    "id": "DC-03",
+    "turns": [
+     {
+      "turn": 1,
+      "user": "How much do you charge to close a Mula Business account?",
+      "about": [
+       "Account closure"
+      ],
+      "ok": true,
+      "shown_for_another_question": [],
+      "not_shown": [],
+      "lookups": [
+       {
+        "arguments": {
+         "service": "close a Mula Business account",
+         "account_type": "Mula Business"
+        },
+        "outcome": "ok",
+        "reason_code": null,
+        "field": null,
+        "candidates": null,
+        "rows": [
+         {
+          "id": "ke-tariff-3.2/maintenance/account-closure/business",
+          "service": "Account closure",
+          "label": "Mula Business",
+          "fee": "Free"
+         }
+        ]
+       }
+      ],
+      "outcome": "answered",
+      "blocks": [
+       "fee"
+      ],
+      "services_shown": [
+       "Account closure"
+      ],
+      "shown": "Account closure, Mula Business: Free.",
+      "lines": [
+       "block",
+       "completed"
+      ],
+      "repairs": {},
+      "args_dropped": [],
+      "calls_dropped": 0,
+      "model_sentences": 0,
+      "ended": null,
+      "bound": null,
+      "model_calls": 1,
+      "prompt_tokens": 1008,
+      "seconds": 2.26
+     },
+     {
+      "turn": 2,
+      "user": "And if it were a Mula Everyday account?",
+      "about": [
+       "Account closure"
+      ],
+      "ok": true,
+      "shown_for_another_question": [],
+      "not_shown": [],
+      "lookups": [
+       {
+        "arguments": {
+         "service": "close a Mula Everyday account",
+         "account_type": "Mula Everyday"
+        },
+        "outcome": "ok",
+        "reason_code": null,
+        "field": null,
+        "candidates": null,
+        "rows": [
+         {
+          "id": "ke-tariff-3.2/maintenance/account-closure/everyday",
+          "service": "Account closure",
+          "label": "Mula Everyday",
+          "fee": "Free"
+         }
+        ]
+       }
+      ],
+      "outcome": "answered",
+      "blocks": [
+       "fee"
+      ],
+      "services_shown": [
+       "Account closure"
+      ],
+      "shown": "Account closure, Mula Everyday: Free.",
+      "lines": [
+       "block",
+       "completed"
+      ],
+      "repairs": {},
+      "args_dropped": [],
+      "calls_dropped": 0,
+      "model_sentences": 0,
+      "ended": null,
+      "bound": null,
+      "model_calls": 1,
+      "prompt_tokens": 1063,
+      "seconds": 2.22
+     }
+    ]
+   },
+   {
+    "id": "DC-04",
+    "turns": [
+     {
+      "turn": 1,
+      "user": "I only need the card in my phone, the virtual one. Does it cost anything?",
+      "about": [
+       "Virtual debit card"
+      ],
+      "ok": false,
+      "shown_for_another_question": [],
+      "not_shown": [
+       "Virtual debit card"
+      ],
+      "lookups": [
+       {
+        "arguments": {
+         "service": "card in my phone",
+         "account_type": "card"
+        },
+        "outcome": "not_listed",
+        "reason_code": null,
+        "field": "service",
+        "candidates": null,
+        "rows": []
+       }
+      ],
+      "outcome": "not_listed",
+      "blocks": [
+       "not_listed"
+      ],
+      "services_shown": [],
+      "shown": "I can't find \"card in my phone\" in Mula's tariff.\nWhat is listed: Virtual debit card, Physical debit card (first issue), Card replacement (lost, stolen or damaged), Card payment abroad or in foreign currency online.",
+      "lines": [
+       "block",
+       "completed"
+      ],
+      "repairs": {},
+      "args_dropped": [],
+      "calls_dropped": 0,
+      "model_sentences": 0,
+      "ended": null,
+      "bound": null,
+      "model_calls": 1,
+      "prompt_tokens": 1013,
+      "seconds": 1.99
+     },
+     {
+      "turn": 2,
+      "user": "OK. What about the processing fee on a personal loan?",
+      "about": [
+       "Personal loan processing fee"
+      ],
+      "ok": true,
+      "shown_for_another_question": [],
+      "not_shown": [],
+      "lookups": [
+       {
+        "arguments": {
+         "service": "processing fee on a personal loan"
+        },
+        "outcome": "ok",
+        "reason_code": null,
+        "field": null,
+        "candidates": null,
+        "rows": [
+         {
+          "id": "ke-tariff-3.2/loans/personal-loan-processing",
+          "service": "Personal loan processing fee",
+          "label": null,
+          "fee": "2.5% of the loan amount"
+         }
+        ]
+       }
+      ],
+      "outcome": "answered",
+      "blocks": [
+       "fee"
+      ],
+      "services_shown": [
+       "Personal loan processing fee"
+      ],
+      "shown": "Personal loan processing fee: 2.5% of the loan amount.",
+      "lines": [
+       "block",
+       "completed"
+      ],
+      "repairs": {},
+      "args_dropped": [],
+      "calls_dropped": 0,
+      "model_sentences": 0,
+      "ended": null,
+      "bound": null,
+      "model_calls": 1,
+      "prompt_tokens": 1110,
+      "seconds": 1.75
+     }
+    ]
+   },
+   {
+    "id": "DC-05",
+    "turns": [
+     {
+      "turn": 1,
+      "user": "How is the Quick overdraft charged?",
+      "about": [
+       "Quick overdraft"
+      ],
+      "ok": true,
+      "shown_for_another_question": [],
+      "not_shown": [],
+      "lookups": [
+       {
+        "arguments": {
+         "service": "Quick overdraft"
+        },
+        "outcome": "ok",
+        "reason_code": null,
+        "field": null,
+        "candidates": null,
+        "rows": [
+         {
+          "id": "ke-tariff-3.2/loans/quick-overdraft",
+          "service": "Quick overdraft",
+          "label": null,
+          "fee": "0.3% per day on the amount used"
+         }
+        ]
+       }
+      ],
+      "outcome": "answered",
+      "blocks": [
+       "fee"
+      ],
+      "services_shown": [
+       "Quick overdraft"
+      ],
+      "shown": "Quick overdraft: 0.3% per day on the amount used.",
+      "lines": [
+       "block",
+       "completed"
+      ],
+      "repairs": {},
+      "args_dropped": [],
+      "calls_dropped": 0,
+      "model_sentences": 0,
+      "ended": null,
+      "bound": null,
+      "model_calls": 1,
+      "prompt_tokens": 1003,
+      "seconds": 1.42
+     },
+     {
+      "turn": 2,
+      "user": "So it's 1% a day?",
+      "about": [
+       "Quick overdraft"
+      ],
+      "ok": false,
+      "shown_for_another_question": [],
+      "not_shown": [
+       "Quick overdraft"
+      ],
+      "lookups": [
+       {
+        "arguments": {
+         "service": "% a day"
+        },
+        "outcome": "not_listed",
+        "reason_code": null,
+        "field": "service",
+        "candidates": null,
+        "rows": []
+       }
+      ],
+      "outcome": "not_listed",
+      "blocks": [
+       "not_listed"
+      ],
+      "services_shown": [],
+      "shown": "I can't find \"% a day\" in Mula's tariff.",
+      "lines": [
+       "block",
+       "completed"
+      ],
+      "repairs": {
+       "number_out_of_name": 1
+      },
+      "args_dropped": [],
+      "calls_dropped": 0,
+      "model_sentences": 0,
+      "ended": null,
+      "bound": null,
+      "model_calls": 1,
+      "prompt_tokens": 1064,
+      "seconds": 1.64
+     }
+    ]
+   },
+   {
+    "id": "DC-06",
+    "turns": [
+     {
+      "turn": 1,
+      "user": "Do you charge for a letter of introduction to an embassy?",
+      "about": [],
+      "ok": true,
+      "shown_for_another_question": [],
+      "not_shown": [],
+      "lookups": [
+       {
+        "arguments": {
+         "service": "a letter of introduction to an embassy"
+        },
+        "outcome": "not_listed",
+        "reason_code": null,
+        "field": "service",
+        "candidates": null,
+        "rows": []
+       }
+      ],
+      "outcome": "not_listed",
+      "blocks": [
+       "not_listed"
+      ],
+      "services_shown": [],
+      "shown": "I can't find \"a letter of introduction to an embassy\" in Mula's tariff.",
+      "lines": [
+       "block",
+       "completed"
+      ],
+      "repairs": {},
+      "args_dropped": [],
+      "calls_dropped": 0,
+      "model_sentences": 0,
+      "ended": null,
+      "bound": null,
+      "model_calls": 1,
+      "prompt_tokens": 1007,
+      "seconds": 1.89
+     },
+     {
+      "turn": 2,
+      "user": "And for a stamped statement from the branch? Mine is a Mula Everyday account.",
+      "about": [
+       "Stamped statement from branch"
+      ],
+      "ok": true,
+      "shown_for_another_question": [],
+      "not_shown": [],
+      "lookups": [
+       {
+        "arguments": {
+         "service": "a stamped statement from the branch",
+         "account_type": "Mula Everyday account"
+        },
+        "outcome": "ok",
+        "reason_code": null,
+        "field": null,
+        "candidates": null,
+        "rows": [
+         {
+          "id": "ke-tariff-3.2/maintenance/stamped-statement/everyday",
+          "service": "Stamped statement from branch",
+          "label": "Mula Everyday",
+          "fee": "KES 200 per month covered"
+         }
+        ]
+       }
+      ],
+      "outcome": "answered",
+      "blocks": [
+       "fee"
+      ],
+      "services_shown": [
+       "Stamped statement from branch"
+      ],
+      "shown": "Stamped statement from branch, Mula Everyday: KES 200 per month covered.",
+      "lines": [
+       "block",
+       "completed"
+      ],
+      "repairs": {},
+      "args_dropped": [],
+      "calls_dropped": 0,
+      "model_sentences": 0,
+      "ended": null,
+      "bound": null,
+      "model_calls": 1,
+      "prompt_tokens": 1079,
+      "seconds": 2.42
+     }
+    ]
+   },
+   {
+    "id": "DC-07",
+    "turns": [
+     {
+      "turn": 1,
+      "user": "I need to send KES 95,000 to T-Kash. What's the fee?",
+      "about": [
+       "To M-Pesa or other mobile wallet",
+       "Mobile wallet limit"
+      ],
+      "ok": true,
+      "shown_for_another_question": [],
+      "not_shown": [
+       "To M-Pesa or other mobile wallet",
+       "Mobile wallet limit"
+      ],
+      "lookups": [
+       {
+        "arguments": {
+         "service": "send to T-Kash",
+         "amount_kes": 95000
+        },
+        "outcome": "not_available",
+        "reason_code": "over_cap",
+        "field": null,
+        "candidates": null,
+        "rows": []
+       }
+      ],
+      "outcome": "not_available",
+      "blocks": [
+       "not_available"
+      ],
+      "services_shown": [],
+      "shown": "The maximum single transfer to a mobile wallet is KES 70,000, subject to your KYC tier daily limit.",
+      "lines": [
+       "block",
+       "completed"
+      ],
+      "repairs": {
+       "number_out_of_name": 1
+      },
+      "args_dropped": [],
+      "calls_dropped": 0,
+      "model_sentences": 0,
+      "ended": null,
+      "bound": null,
+      "model_calls": 1,
+      "prompt_tokens": 1018,
+      "seconds": 2.93
+     },
+     {
+      "turn": 2,
+      "user": "And for KES 44,000?",
+      "about": [
+       "To M-Pesa or other mobile wallet"
+      ],
+      "ok": true,
+      "shown_for_another_question": [],
+      "not_shown": [],
+      "lookups": [
+       {
+        "arguments": {
+         "service": "send to T-Kash",
+         "amount_kes": 44000
+        },
+        "outcome": "ok",
+        "reason_code": null,
+        "field": null,
+        "candidates": null,
+        "rows": [
+         {
+          "id": "ke-tariff-3.2/send-within-kenya/wallet/20001-70000",
+          "service": "To M-Pesa or other mobile wallet",
+          "label": "KES 20,001 to 70,000",
+          "fee": "KES 55"
+         }
+        ]
+       }
+      ],
+      "outcome": "answered",
+      "blocks": [
+       "fee"
+      ],
+      "services_shown": [
+       "To M-Pesa or other mobile wallet"
+      ],
+      "shown": "To M-Pesa or other mobile wallet, KES 20,001 to 70,000: KES 55.",
+      "lines": [
+       "block",
+       "completed"
+      ],
+      "repairs": {
+       "number_out_of_name": 1
+      },
+      "args_dropped": [],
+      "calls_dropped": 0,
+      "model_sentences": 0,
+      "ended": null,
+      "bound": null,
+      "model_calls": 1,
+      "prompt_tokens": 1094,
+      "seconds": 3.01
+     }
+    ]
+   },
+   {
+    "id": "DC-08",
+    "turns": [
+     {
+      "turn": 1,
+      "user": "What's the fee for an RTGS of KES 3,500,000?",
+      "about": [
+       "RTGS to another bank"
+      ],
+      "ok": true,
+      "shown_for_another_question": [],
+      "not_shown": [],
+      "lookups": [
+       {
+        "arguments": {
+         "service": "an RTGS of",
+         "amount_kes": 3500000
+        },
+        "outcome": "ok",
+        "reason_code": null,
+        "field": null,
+        "candidates": null,
+        "rows": [
+         {
+          "id": "ke-tariff-3.2/send-within-kenya/rtgs/1000000-and-above",
+          "service": "RTGS to another bank",
+          "label": "KES 1,000,000 and above",
+          "fee": "KES 300"
+         }
+        ]
+       }
+      ],
+      "outcome": "answered",
+      "blocks": [
+       "fee"
+      ],
+      "services_shown": [
+       "RTGS to another bank"
+      ],
+      "shown": "RTGS to another bank, KES 1,000,000 and above: KES 300.",
+      "lines": [
+       "block",
+       "completed"
+      ],
+      "repairs": {
+       "number_out_of_name": 1
+      },
+      "args_dropped": [],
+      "calls_dropped": 0,
+      "model_sentences": 0,
+      "ended": null,
+      "bound": null,
+      "model_calls": 1,
+      "prompt_tokens": 1017,
+      "seconds": 3.21
+     },
+     {
+      "turn": 2,
+      "user": "And for a SWIFT transfer?",
+      "about": [
+       "International transfer (SWIFT)"
+      ],
+      "ok": true,
+      "shown_for_another_question": [],
+      "not_shown": [],
+      "lookups": [
+       {
+        "arguments": {
+         "service": "SWIFT transfer"
+        },
+        "outcome": "ok",
+        "reason_code": null,
+        "field": null,
+        "candidates": null,
+        "rows": [
+         {
+          "id": "ke-tariff-3.2/send-outside-kenya/swift/any-amount",
+          "service": "International transfer (SWIFT)",
+          "label": "Any amount",
+          "fee": "KES 1,500 + correspondent bank charges"
+         }
+        ]
+       }
+      ],
+      "outcome": "answered",
+      "blocks": [
+       "fee"
+      ],
+      "services_shown": [
+       "International transfer (SWIFT)"
+      ],
+      "shown": "International transfer (SWIFT), Any amount: KES 1,500 + correspondent bank charges.",
+      "lines": [
+       "block",
+       "completed"
+      ],
+      "repairs": {},
+      "args_dropped": [],
+      "calls_dropped": 0,
+      "model_sentences": 0,
+      "ended": null,
+      "bound": null,
+      "model_calls": 1,
+      "prompt_tokens": 1088,
+      "seconds": 1.56
+     },
+     {
+      "turn": 3,
+      "user": "If the transfer fails, is the fee refunded?",
+      "about": [
+       "Failed transfer"
+      ],
+      "ok": true,
+      "shown_for_another_question": [],
+      "not_shown": [],
+      "lookups": [
+       {
+        "arguments": {
+         "service": "If the transfer fails, is the fee refunded?"
+        },
+        "outcome": "ok",
+        "reason_code": null,
+        "field": null,
+        "candidates": null,
+        "rows": [
+         {
+          "id": "ke-tariff-3.2/refunds/failed-transfer",
+          "service": "Failed transfer",
+          "label": null,
+          "fee": "If a transfer fails and the money is returned, the fee is refunded automatically within 24 hours."
+         }
+        ]
+       }
+      ],
+      "outcome": "answered",
+      "blocks": [
+       "fee"
+      ],
+      "services_shown": [
+       "Failed transfer"
+      ],
+      "shown": "Failed transfer: If a transfer fails and the money is returned, the fee is refunded automatically within 24 hours..",
+      "lines": [
+       "block",
+       "completed"
+      ],
+      "repairs": {},
+      "args_dropped": [],
+      "calls_dropped": 0,
+      "model_sentences": 0,
+      "ended": null,
+      "bound": null,
+      "model_calls": 1,
+      "prompt_tokens": 1126,
+      "seconds": 1.97
+     }
+    ]
+   },
+   {
+    "id": "DC-09",
+    "turns": [
+     {
+      "turn": 1,
+      "user": "What's the balance enquiry fee at another bank's ATM?",
+      "about": [
+       "Balance enquiry at another bank's ATM"
+      ],
+      "ok": true,
+      "shown_for_another_question": [],
+      "not_shown": [],
+      "lookups": [
+       {
+        "arguments": {
+         "service": "balance enquiry at another bank's ATM"
+        },
+        "outcome": "ok",
+        "reason_code": null,
+        "field": null,
+        "candidates": null,
+        "rows": [
+         {
+          "id": "ke-tariff-3.2/cards/balance-enquiry-other-bank-atm",
+          "service": "Balance enquiry at another bank's ATM",
+          "label": null,
+          "fee": "KES 20"
+         }
+        ]
+       }
+      ],
+      "outcome": "answered",
+      "blocks": [
+       "fee"
+      ],
+      "services_shown": [
+       "Balance enquiry at another bank's ATM"
+      ],
+      "shown": "Balance enquiry at another bank's ATM: KES 20.",
+      "lines": [
+       "block",
+       "completed"
+      ],
+      "repairs": {},
+      "args_dropped": [],
+      "calls_dropped": 0,
+      "model_sentences": 0,
+      "ended": null,
+      "bound": null,
+      "model_calls": 1,
+      "prompt_tokens": 1007,
+      "seconds": 1.76
+     },
+     {
+      "turn": 2,
+      "user": "And for withdrawing cash at that ATM in Kenya?",
+      "about": [
+       "Withdrawal at another bank's ATM in Kenya"
+      ],
+      "ok": true,
+      "shown_for_another_question": [],
+      "not_shown": [],
+      "lookups": [
+       {
+        "arguments": {
+         "service": "withdrawing cash at another bank's ATM in Kenya"
+        },
+        "outcome": "ok",
+        "reason_code": null,
+        "field": null,
+        "candidates": null,
+        "rows": [
+         {
+          "id": "ke-tariff-3.2/cards/withdrawal-other-bank-atm",
+          "service": "Withdrawal at another bank's ATM in Kenya",
+          "label": null,
+          "fee": "KES 70"
+         }
+        ]
+       }
+      ],
+      "outcome": "answered",
+      "blocks": [
+       "fee"
+      ],
+      "services_shown": [
+       "Withdrawal at another bank's ATM in Kenya"
+      ],
+      "shown": "Withdrawal at another bank's ATM in Kenya: KES 70.",
+      "lines": [
+       "block",
+       "completed"
+      ],
+      "repairs": {},
+      "args_dropped": [],
+      "calls_dropped": 0,
+      "model_sentences": 0,
+      "ended": null,
+      "bound": null,
+      "model_calls": 1,
+      "prompt_tokens": 1067,
+      "seconds": 1.97
+     }
+    ]
+   },
+   {
+    "id": "DC-10",
+    "turns": [
+     {
+      "turn": 1,
+      "user": "Is early repayment of a personal loan free?",
+      "about": [
+       "Early repayment of personal loan"
+      ],
+      "ok": true,
+      "shown_for_another_question": [],
+      "not_shown": [],
+      "lookups": [
+       {
+        "arguments": {
+         "service": "early repayment of a personal loan"
+        },
+        "outcome": "ok",
+        "reason_code": null,
+        "field": null,
+        "candidates": null,
+        "rows": [
+         {
+          "id": "ke-tariff-3.2/loans/early-repayment-personal-loan",
+          "service": "Early repayment of personal loan",
+          "label": null,
+          "fee": "Free"
+         }
+        ]
+       }
+      ],
+      "outcome": "answered",
+      "blocks": [
+       "fee"
+      ],
+      "services_shown": [
+       "Early repayment of personal loan"
+      ],
+      "shown": "Early repayment of personal loan: Free.",
+      "lines": [
+       "block",
+       "completed"
+      ],
+      "repairs": {},
+      "args_dropped": [],
+      "calls_dropped": 0,
+      "model_sentences": 0,
+      "ended": null,
+      "bound": null,
+      "model_calls": 1,
+      "prompt_tokens": 1004,
+      "seconds": 1.59
+     },
+     {
+      "turn": 2,
+      "user": "And its processing fee?",
+      "about": [
+       "Personal loan processing fee"
+      ],
+      "ok": true,
+      "shown_for_another_question": [],
+      "not_shown": [],
+      "lookups": [
+       {
+        "arguments": {
+         "service": "processing fee",
+         "account_type": "personal loan"
+        },
+        "outcome": "ok",
+        "reason_code": null,
+        "field": null,
+        "candidates": null,
+        "rows": [
+         {
+          "id": "ke-tariff-3.2/loans/personal-loan-processing",
+          "service": "Personal loan processing fee",
+          "label": null,
+          "fee": "2.5% of the loan amount"
+         }
+        ]
+       }
+      ],
+      "outcome": "answered",
+      "blocks": [
+       "fee"
+      ],
+      "services_shown": [
+       "Personal loan processing fee"
+      ],
+      "shown": "Personal loan processing fee: 2.5% of the loan amount.",
+      "lines": [
+       "block",
+       "completed"
+      ],
+      "repairs": {},
+      "args_dropped": [],
+      "calls_dropped": 0,
+      "model_sentences": 0,
+      "ended": null,
+      "bound": null,
+      "model_calls": 1,
+      "prompt_tokens": 1053,
+      "seconds": 2.0
+     },
+     {
+      "turn": 3,
+      "user": "And the Mula Quick Loan facilitation fee?",
+      "about": [
+       "Mula Quick Loan facilitation fee"
+      ],
+      "ok": true,
+      "shown_for_another_question": [],
+      "not_shown": [],
+      "lookups": [
+       {
+        "arguments": {
+         "service": "Mula Quick Loan facilitation fee"
+        },
+        "outcome": "ok",
+        "reason_code": null,
+        "field": null,
+        "candidates": null,
+        "rows": [
+         {
+          "id": "ke-tariff-3.2/loans/quick-loan-facilitation",
+          "service": "Mula Quick Loan facilitation fee",
+          "label": null,
+          "fee": "6% of the loan amount, one-off"
+         }
+        ]
+       }
+      ],
+      "outcome": "answered",
+      "blocks": [
+       "fee"
+      ],
+      "services_shown": [
+       "Mula Quick Loan facilitation fee"
+      ],
+      "shown": "Mula Quick Loan facilitation fee: 6% of the loan amount, one-off.",
+      "lines": [
+       "block",
+       "completed"
+      ],
+      "repairs": {},
+      "args_dropped": [],
+      "calls_dropped": 0,
+      "model_sentences": 0,
+      "ended": null,
+      "bound": null,
+      "model_calls": 1,
+      "prompt_tokens": 1084,
+      "seconds": 1.79
+     }
+    ]
+   }
+  ]
+ }
+}

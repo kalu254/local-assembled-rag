@@ -104,9 +104,12 @@ No turn on the day gave the other five.
 | `That took too long to look up. Please ask again.` | The turn ran out of time |
 | `I couldn't finish looking that up. Please ask again in a shorter question.` | The turn ran out of steps |
 
-> Is there a maintenance charge every month on my Mula Everyday account?
+> My card was cancelled after a transaction I didn't recognise. Do I pay for the new one?
 >
 > I couldn't look that up from how it was worded. Could you say what you want to do or pay for?
+
+This one is a turn of 3 December 2026, with the host at `e735b7b`. The question that stood here
+is now looked up and answered: "monthly" counts for the customer's "every month".
 
 A greeting does not get the first sentence today. Told to look up before saying anything, the
 model looks up "hello":
