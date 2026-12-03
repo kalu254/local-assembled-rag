@@ -2,7 +2,7 @@
 
 **The steps.** [spec.md](spec.md) says what; [plan.md](plan.md) says how.
 
-**Date:** 2026-12-01 · **Status:** approved by the user, 2026-12-02 · Phases 0 and 1 done and merged · Phase 2: R-020 to R-034 done at `7dbd295` on `platform/m1b-tool-door`, verified by the coordinator on 2026-12-02; R-032 run on the real services the same day, 41 of 41 identical, so **M1b is met**; pushed by the session on the user's word to it, and merged by the user at 20:38 on 2026-12-02 (PR #2, `main` at `2db2bc5`: the same files as the verified `7dbd295`) · Phase 3 handed over on 2026-12-02, on the user's word: R-040 to R-052, to the build checkpoint; the user's three rulings on the run are in · the build checkpoint reported at `f65e1b5` on `platform/m2a-host`, and verified by the coordinator the same day: **built as reported, and not ready for the run** (see "M2a-build, as verified" under Phase 3); `make check-assistant` passes on the real services and R-052 has run, 12 of its 37 turns failing; not pushed · the user's five rulings on the checkpoint are in, and R-055 to R-065 follow from them, to **Checkpoint M2a-ready**; they are handed over when the user says
+**Date:** 2026-12-01 · **Status:** approved by the user, 2026-12-02 · Phases 0 and 1 done and merged · Phase 2: R-020 to R-034 done at `7dbd295` on `platform/m1b-tool-door`, verified by the coordinator on 2026-12-02; R-032 run on the real services the same day, 41 of 41 identical, so **M1b is met**; pushed by the session on the user's word to it, and merged by the user at 20:38 on 2026-12-02 (PR #2, `main` at `2db2bc5`: the same files as the verified `7dbd295`) · Phase 3 handed over on 2026-12-02, on the user's word: R-040 to R-052, to the build checkpoint; the user's three rulings on the run are in · the build checkpoint reported at `f65e1b5` on `platform/m2a-host`, and verified by the coordinator the same day: **built as reported, and not ready for the run** (see "M2a-build, as verified" under Phase 3); `make check-assistant` passes on the real services and R-052 has run, 12 of its 37 turns failing; not pushed · the user's five rulings on the checkpoint are in, and R-055 to R-065 follow from them, to **Checkpoint M2a-ready**; handed over on 2026-12-02 at 21:06, on the user's word · **R-063 checked by the coordinator on 2026-12-02: five of the ten development conversations were too near a held-out item and were reworded at `2507041`; go for all ten at 21:27** · R-055 to R-065 reported done at `9af27db` (local only): 245 and 104 tests pass from a clean export, both calibration records are genuine, and **the mark is not met: 57 of 118 on the current profile against 107**, **97 with the backend branch's words, measured end to end in the coordinator's own rehearsal** (the replay gave the same) · the rest of the checkpoint is verified as reported: tests first holds; scenarios 7 of 8, all four with the customer's messages only, scenario 12 failing with the assistant's answers shown too; development conversations 21 of 22 turns and 19 of 22; the two rendering changes hold against all 44 rows; no log holds a question · **the check before the run (FR-R-38) is not passed in any of its three parts** · one example question in SENTENCES.md is 0.95 alike to a held-out item and is to be replaced · with the user: the fourth repair, the change to how the conversation is shown, whether the check needs the second arrangement, whether any sentence of the model's is sent in this first version, and the sentences' wording (see progress/LOG.md) · **merged by the user on 2026-12-03 at 05:06 (PR #3, `main` at `af7995f`: the same files as the verified `9af27db`)**; the real fee service was rebuilt with the new words the same day at 05:33, on the user's word · **the user's six rulings of 2026-12-03 are in (9 to 14 under Phase 3), and R-068 to R-076 follow from them, on a new branch, to Checkpoint M2a-ready again; the mark stays at 107.** Not yet handed over
 
 `[P]` can run alongside its neighbours. `FR-R-nn` is the requirement a task serves. Tests marked
 **first** are written and seen to fail before the code they test. Every checkpoint ends the same
@@ -346,6 +346,24 @@ points 1 to 5".** Numbered on from the three above.
 8. **The host's code may repair what the model passes** (FR-R-19): a number inside a name,
    another form of a word the customer wrote, and a lookup asked twice.
 
+**Ruled by the user on 3 December 2026, after both branches were merged: "go with your
+recommendations on points 4 to 6".** Numbered on from the eight above. R-068 to R-076 follow
+from them.
+
+9. **The host drops a lookup only for what FR-R-19 lists.** The rule that dropped a lookup
+   carrying no word of the customer's last message is taken out.
+10. **The conversation is shown to the model as one message**, as built at `44fc68a`, and its
+    two instructing sentences move into the versioned profile (FR-R-18, FR-R-23).
+11. **The check before the run is required in the arrangement the host runs in**: the
+    customer's messages only. The other is run and recorded (FR-R-38).
+12. **No sentence of the model's is sent in the first version** (FR-R-21; contract §11.26).
+13. **A reply that only repeats a lookup the host dropped ends the turn** (FR-R-16).
+14. **The host's own sentences are approved**, as `sentences.json` and `SENTENCES.md` hold them
+    at `9af27db`, with one example in `SENTENCES.md` replaced.
+
+The mark stays at 107. The fee service's words get a further round in `mula-backend`, its
+B-050 to B-053, on what the current profile passes.
+
 **After the build checkpoint.** Every fix has its test first, and the test passes what the real
 model was seen to pass, not a tidy argument. `calibration-lookups-f65e1b5.json`, beside these
 specs in the Documentation folder, holds what it passed for each calibration question. Nothing
@@ -434,29 +452,139 @@ The mark is the user's to move, and not the session's.
 
 Stop: no design, no run, no push.
 
+**Checkpoint M2a-ready, as verified by the coordinator at `9af27db`, 2 December 2026.** Built as
+reported, and the check is not passed in any of its three parts. With the fee service's new
+words: 97 of the 118, against 107; scenarios 7 of 8, all four passing with the customer's
+messages only; development conversations 21 of 22 turns with the customer's messages only, and
+19 of 22 with the assistant's answers shown too. Merged by the user on 3 December 2026 as
+PR #3. The user's rulings 9 to 14 followed, and the tasks below are from them.
+
+**After Checkpoint M2a-ready — the six rulings of 3 December 2026.** Every fix has its test
+first, as before. Nothing held out is run, and nothing held out is read for a fix.
+
+**The model's prompt does not change in this round.** `mula-backend` is growing the fee
+service's words, at the same time, on what the current profile makes the model pass
+(`calibration-lookups-9af27db.json`, beside these specs). The same prompt gives the same
+lookups. So the profile's and the skill's wording stay as they are, and R-070 moves two
+sentences without changing a letter of what the model is shown. What only a change of wording
+could fix is listed under R-076 and waits.
+
+- [ ] **R-068** Branch `platform/m2a-rulings` from `main` (`af7995f`). Copy spec.md, plan.md
+  and tasks.md again: all three changed, and so did the contract's §11 (24 to 26; 26 is
+  yours).
+- [ ] **R-069** **First:** tests, each seen to fail.
+  - *Scenario 9, as it now reads.* The scripted model writes a sentence beside its lookup:
+    once with a figure in it, once without. In both no `prose` line is sent, the answer is the
+    block, and `stats` counts the sentence.
+  - *Scenario 19.* The scripted model asks for a lookup in words the customer did not write,
+    and asks for the same again. Two model calls, the sentence the host already says when it
+    could make no lookup, and `stats` says why the turn ended. A second reply that asks for
+    something new beside the repeat goes on, and the new lookup is made.
+  - *Scenario 20, and three more forms.* "monthly" for "month", "getting" for "get", "paying"
+    for "pay", "running" for "run": each counts as written. A different word still does not:
+    keep the cases there are, and add the pairs your new rule comes nearest to joining.
+  - *The profile holds every sentence the model is shown.* The digest changes when either of
+    the two sentences changes. And for a conversation of two turns, everything the model is
+    shown, the system prompt and the message, is byte for byte what `9af27db` builds.
+  - *The rule that is taken out.* `test_12_the_earlier_question_is_not_answered_again` counts
+    on it. Rewrite it for what is true now: when the model asks again for an earlier
+    question's lookup beside the new one, both are made. What keeps the model from asking is
+    how the conversation is shown (ruling 10), and the check of it is the real model, in
+    `make scenarios-live` and `make conversations-dev`.
+- [ ] **R-070** The two sentences leave `memory.py`. They are read from the profile, or from a
+  file beside it that the digest covers: say which. Word for word, so that the model is shown
+  what it was shown before. The profile's version goes up, and `/health` shows the new version
+  and digest. FR-R-18, FR-R-23
+- [ ] **R-071** Take out the rule about the customer's last message: its code in the loop,
+  `uses_latest`, its name in the list of repairs, its count in `stats`. If a development
+  conversation then shows an earlier question's rows again, report it. Do not put a rule
+  back. FR-R-19
+- [ ] **R-072** No sentence of the model's is sent. No `prose` line; `text` is the blocks'
+  text, or the host's sentence where there is no block. What the model wrote is still scanned
+  and counted in `stats`: that it wrote one, and whether it held a figure, a price word or a
+  bare number. Nothing of it is logged. FR-R-21, contract §11.26
+- [ ] **R-073** A reply that asks only for lookups already dropped in this turn ends the turn.
+  FR-R-16
+- [ ] **R-074** The four forms of R-069. Each is "another form of the same word", which ruling
+  8 already allows, so no new ruling is needed. The stem stays crude, and must still never
+  make two different words the same. FR-R-19
+- [ ] **R-075** `make scenarios-live` and `make conversations-dev` decide on the arrangement
+  the host runs in, `ASSIST_MEMORY`. The other is run and printed under its own heading, and
+  does not change the result. Each writes a record under `eval/results/`, as `make calibrate`
+  does: ids, what was looked up, what came back, what was shown. `make calibrate` counts any
+  `prose` line for the mark's last part, which is now that there is none. FR-R-38
+- [ ] **R-076** `SENTENCES.md`, and what is left.
+  - Take out the one example that is your own question: the fifth under "A fee", which shows
+    the `Condition:` line. It is very near a held-out item. Put no question of your own in its
+    place. The only row with a condition is the monthly fee on Mula Plus, and the calibration
+    question about it, WC-002, is not answered by the fee service yet: it is one of the
+    backend's. Say in the file that the example follows, and add WC-002's turn when the fee
+    service answers it.
+  - "Not the host's words" says the model's sentence follows the blocks. It is not sent now.
+  - Change no sentence in `sentences.json`. The wording is approved as it stands, and a
+    changed sentence is approved again.
+  - Report, and do not fix: what on the calibration set and the development conversations
+    only a change of wording could fix. As measured at `9af27db`: WC-091 and WC-092, where
+    the model shortens the request to "personal loan"; WC-047, where it leaves out "How much
+    can I"; WC-065, where it uses words the customer did not write; six lookups that pass
+    something that is not an account as `account_type`; and the first turn of DC-04, where it
+    leaves out "virtual". The backend may come to answer what it passes there, "card in my
+    phone", and is asked to judge it.
+
+**The mark needs the backend's second round.** R-068 to R-076 do not wait for it. `make
+calibrate` on the fee service as it is today should show 98: the 97 measured, and WC-004, once
+"monthly" counts for "month". WC-093's lookup will reach the fee service too, and be told it is
+not in the tariff. The coordinator says when the fee service has been rebuilt with the second
+round's words, and the checkpoint's last `make calibrate` is run after that. If the mark is
+still not met then, report the count and what is left. No wording is changed to meet it: the
+coordinator puts the next step to the user. The mark is the user's to move, and not the
+session's.
+
+**Checkpoint M2a-ready, again.** Report:
+
+- each new test seen failing first, and the count passing after (245 before); the door's 104
+  unchanged;
+- the profile's new version and digest, and that the model is shown what it was shown at
+  `9af27db`;
+- `make calibrate` on the real services: the table, the mark, how many were shown exactly the
+  gold rows, which build of the fee service it ran against, how often each repair fired, and
+  each question whose result differs from the record of `9af27db`;
+- `make scenarios-live` and `make conversations-dev`: the arrangement that decides, and the
+  other beside it;
+- how many turns ended on a repeated lookup, and model calls and seconds for each;
+- `SENTENCES.md` as changed, and the list of R-076.
+
+Stop: no design, no run, no push.
+
 - [ ] **R-053** `eval/M2A_DESIGN.md`, committed before the run, after Checkpoint M2a-ready and
   after the wording is approved: the arms — memory A, memory B, and today's `/query` as baseline
   on both builds; the four sets; the gates; the scorer as ruling 6 has it, how the baseline's
-  answers are held to the same rule, and the price words the scorer flags.
+  answers are held to the same rule, and the price words the scorer flags. Added on
+  3 December 2026: the scorer matches rows by the fee service's row id, through a table made
+  from the tariff and from no result, and never by the text of a name or a label (plan.md,
+  *Registered runs*); and it checks that no output of the host's holds a `prose` line.
 - [ ] **R-054** The run, once. Outputs and judgements under `eval/results/`.
 
 **Checkpoint M2a.** Report per arm: wrong figures; answerable questions answered, against the
 baseline; model calls, tokens and seconds a turn; every transcript in which a hook fired. **Fails
-if** a currency amount or percentage appears in model prose in any transcript. Stop.
+if** any answer of the host's holds a sentence of the model's. Stop.
 
 ## Phase 4 — R4, knowledge · M2c
 
-- [ ] **R-060** Branch `platform/m2c-knowledge`. **First:** tests for spec scenarios 16 to 18.
-- [ ] **R-061** `POST /search` in `apps/rag`: retrieval, floor, entity check, audience. FR-R-27
-- [ ] **R-062** The audience field: the column, `customer` by default at ingest, the filter in
+Renumbered on 3 December 2026. These eight were R-060 to R-067, and Phase 3 came to use R-060
+to R-065 for other tasks. They are R-100 to R-107 now. Nothing in them is changed.
+
+- [ ] **R-100** Branch `platform/m2c-knowledge`. **First:** tests for spec scenarios 16 to 18.
+- [ ] **R-101** `POST /search` in `apps/rag`: retrieval, floor, entity check, audience. FR-R-27
+- [ ] **R-102** The audience field: the column, `customer` by default at ingest, the filter in
   `/search`, and a test passage tagged `staff` that a `customer` request never receives. Tag
   nothing in the corpus: staff content is a shell in this iteration. FR-R-28
-- [ ] **R-063** [P] `query_entities` and `missing_entities` out of the log; counts stay. FR-R-30
-- [ ] **R-064** [P] `intake/figure_lint.py` and its report. FR-R-29
-- [ ] **R-065** `search_knowledge` in the door; the explaining skill in the host. FR-R-31
-- [ ] **R-066** `eval/M2C_DESIGN.md`, committed first: the short-circuit against "always ask
+- [ ] **R-103** [P] `query_entities` and `missing_entities` out of the log; counts stay. FR-R-30
+- [ ] **R-104** [P] `intake/figure_lint.py` and its report. FR-R-29
+- [ ] **R-105** `search_knowledge` in the door; the explaining skill in the host. FR-R-31
+- [ ] **R-106** `eval/M2C_DESIGN.md`, committed first: the short-circuit against "always ask
   again"; the two-part set and the full set.
-- [ ] **R-067** The run, once.
+- [ ] **R-107** The run, once.
 
 **Checkpoint M2c.** Report as at M2a, plus explanations against the current stack on the prose
 questions. **Fails if** the old generator is still on the answer path. Stop.

@@ -21,5 +21,8 @@ def served_commit() -> tuple[str, bool | None]:
     head = _git("rev-parse", "HEAD")
     if not head or not head.strip():
         return "unknown", None
-    changed = _git("status", "--porcelain", "--", str(_HERE.parents[1]))
+    # A record a live command wrote is not a change to what is served: left in, the second
+    # command of a row would call a clean commit dirty because of the first one's record.
+    app = _HERE.parents[1]
+    changed = _git("status", "--porcelain", "--", str(app), f":(exclude){app / 'eval' / 'results'}")
     return head.strip()[:12], None if changed is None else bool(changed.strip())

@@ -2,12 +2,13 @@
 
     said  = the customer's messages                  # the only trusted words
     for each model call, up to the bound:
-        reply = model(profile + skill + conversation, tools)
+        reply = model(profile + skill + the conversation as one message, tools)
         no tool calls -> stop
-        for each call: drop what was not said, call the door, build and emit the block
-        one lookup, and it rendered -> stop          # the short-circuit: no second model call
+        only lookups the host already dropped this turn -> stop   # the model was told nothing new
         for each call: repair it, drop what was not said, call the door, build the block
-    prose = the model's sentence: only with a lookup behind it, and dropped whole if it holds a figure
+        one lookup, and it rendered -> stop          # the short-circuit: no second model call
+    the model's sentence is counted, and none of it is sent      # the first version: contract §11.26
+    no block -> the host's own sentence
     receipts: every figure going out is in a tool result of this turn, or the turn fails closed
     only then is anything sent
 """
@@ -28,6 +29,11 @@ from assistant.skill import Profile
 _OUTCOME_ORDER = ("handoff", "answered", "clarify", "not_available", "not_listed")
 
 
+def _key(name: str, arguments: Any) -> str:
+    """One lookup, as a string to compare: the tool and what was passed."""
+    return json.dumps([name, arguments], sort_keys=True, ensure_ascii=False, default=str)
+
+
 def _failed(reason: str) -> dict[str, Any]:
     return {"type": "failed", "reason": reason}
 
@@ -40,16 +46,15 @@ async def run_turn(messages: list[dict[str, Any]], *, profile: Profile, country:
                "country": country or settings.default_country}
     stats: dict[str, Any] = {"model_calls": 0, "tool_calls": 0, "ms": 0, "prompt_tokens": 0,
                              "completion_tokens": 0, "args_dropped": [], "args_dropped_unlisted": 0,
-                             "calls_dropped": 0, "repairs": {}, "prose_dropped": False,
-                             "prose_dropped_no_lookup": False, "price_words": [], "bare_numbers": 0,
-                             "bound": None}
+                             "calls_dropped": 0, "repairs": {}, "model_sentences": 0,
+                             "model_sentence_figure": False, "price_words": [], "bare_numbers": 0,
+                             "bound": None, "ended": None}
     said = memory.said(messages)
-    latest, earlier = hooks.Said.of(said[-1:]), hooks.Said.of(said[:-1])
     results: list[dict[str, Any]] = []
     outcomes: set[str] = set()
     events: list[dict[str, Any]] = []
     made: set[str] = set()                  # the lookups already made this turn
-    prose = ""
+    dropped: set[str] = set()               # what the model asked for and the host could not look up
 
     def repaired(name: str, count: int = 1) -> None:
         stats["repairs"][name] = stats["repairs"].get(name, 0) + count
@@ -68,7 +73,7 @@ async def run_turn(messages: list[dict[str, Any]], *, profile: Profile, country:
             shown = [{"type": "function", "function": {"name": t.name, "description": t.description,
                                                        "parameters": t.input_schema}} for t in listed.values()]
             conversation = [{"role": "system", "content": profile.system_prompt()},
-                            *memory.conversation(messages, settings.memory, settings.max_messages)]
+                            *memory.conversation(messages, profile, settings.memory, settings.max_messages)]
             while True:
                 if stats["model_calls"] >= settings.max_model_calls:
                     stats["bound"] = "model_calls"
@@ -77,8 +82,23 @@ async def run_turn(messages: list[dict[str, Any]], *, profile: Profile, country:
                 stats["model_calls"] += 1
                 stats["prompt_tokens"] += reply.prompt_tokens
                 stats["completion_tokens"] += reply.completion_tokens
-                prose = reply.text.strip()
+                wrote = reply.text.strip()
+                if wrote:
+                    # No sentence of the model's is sent (contract §11.26). It is scanned for the
+                    # counts, and nothing of it is kept or logged.
+                    scan = hooks.scan_prose(wrote, skill.price_words)
+                    stats["model_sentences"] += 1
+                    stats["model_sentence_figure"] = stats["model_sentence_figure"] or scan.has_figure
+                    stats["price_words"] += [word for word in scan.price_words if word not in stats["price_words"]]
+                    stats["bare_numbers"] += scan.bare_numbers
                 if not reply.tool_calls:
+                    break
+                # A dropped lookup is answered with an empty result, so the model learns nothing
+                # from it and asks the same again. A reply that asks for nothing else ends the
+                # turn here (FR-R-16), and not at the bound.
+                asked = [_key(call.name, call.arguments) for call in reply.tool_calls]
+                if all(key in dropped for key in asked):
+                    stats["ended"] = "repeated_lookup"
                     break
 
                 conversation.append({"role": "assistant", "content": reply.text,
@@ -86,9 +106,10 @@ async def run_turn(messages: list[dict[str, Any]], *, profile: Profile, country:
                                                     for c in reply.tool_calls]})
                 # What the model asked for, checked and repaired, before anything is looked up.
                 wanted: list[tuple[str, dict[str, Any]] | None] = []
-                for call in reply.tool_calls:
+                for call, as_asked in zip(reply.tool_calls, asked):
                     if call.name not in listed:
                         stats["calls_dropped"] += 1         # a tool that was not listed is not called
+                        dropped.add(as_asked)
                         wanted.append(None)
                         continue
                     checked = hooks.words_said(call.arguments, listed[call.name].input_schema, said,
@@ -102,20 +123,10 @@ async def run_turn(messages: list[dict[str, Any]], *, profile: Profile, country:
                         # Without what the tool requires there is nothing to look up. The door
                         # would refuse the call, so it is not made.
                         stats["calls_dropped"] += 1
+                        dropped.add(as_asked)
                         wanted.append(None)
                         continue
                     wanted.append((call.name, checked.arguments))
-
-                # A lookup that carries nothing the customer wrote in their last message is about
-                # an earlier question. It is not made when another lookup of this reply is about
-                # the last one: the earlier answer is not shown again.
-                about_latest = [w is not None and hooks.uses_latest(w[1], latest, earlier, skill.stop_words)
-                                for w in wanted]
-                if any(about_latest):
-                    for index, lookup in enumerate(wanted):
-                        if lookup is not None and not about_latest[index]:
-                            wanted[index] = None
-                            repaired("earlier_question")
 
                 asked_for = sum(1 for lookup in wanted if lookup is not None)
                 rendered = 0
@@ -124,7 +135,7 @@ async def run_turn(messages: list[dict[str, Any]], *, profile: Profile, country:
                         conversation.append({"role": "tool", "tool_name": "-", "content": "{}"})
                         continue
                     name, arguments = lookup
-                    key = json.dumps([name, arguments], sort_keys=True, ensure_ascii=False)
+                    key = _key(name, arguments)
                     if key in made:
                         # The same lookup twice in a turn is made once and shown once.
                         repaired("duplicate_lookup")
@@ -158,7 +169,6 @@ async def run_turn(messages: list[dict[str, Any]], *, profile: Profile, country:
             failure = "door_malformed"
     if scope.cancelled_caught:
         stats["bound"] = "seconds"
-        prose = ""                          # whatever the model was writing never arrived
 
     # A failed lookup ends the turn with one line and a code (R-047), and nothing before it.
     if failure is not None:
@@ -167,24 +177,11 @@ async def run_turn(messages: list[dict[str, Any]], *, profile: Profile, country:
 
     sentences = skill.sentences
     texts = [event["block"]["text"] for event in events]
-    if prose and not results:
-        # The model's sentence needs a lookup behind it (contract §11.22). The model knows nothing
-        # of the tariff unless a lookup returned it, so the host says a sentence of its own.
-        stats["prose_dropped_no_lookup"] = True
-        prose = ""
-    if prose:
-        # Prose that holds a currency amount or a percentage is dropped whole (ADR 0010). A price
-        # word and a bare number are counted, not dropped.
-        scan = hooks.scan_prose(prose, skill.price_words)
-        stats["price_words"] = scan.price_words
-        stats["bare_numbers"] = scan.bare_numbers
-        if scan.has_figure:
-            stats["prose_dropped"] = True
-            prose = ""
-
+    # The answer is the blocks, or the host's own sentence where there is none (contract §11.22,
+    # §11.26). Nothing the model wrote is in it.
     outcome = next((name for name in _OUTCOME_ORDER if name in outcomes), "refused")
-    if texts or prose:
-        text = "\n\n".join([*texts, *([prose] if prose else [])])
+    if texts:
+        text = "\n\n".join(texts)
     elif stats["bound"] == "seconds":
         text = sentences["out_of_time"]
     elif stats["calls_dropped"]:
@@ -202,6 +199,4 @@ async def run_turn(messages: list[dict[str, Any]], *, profile: Profile, country:
 
     for event in events:
         yield event
-    if prose:
-        yield {"type": "prose", "text": prose}
     yield done({"type": "completed", "outcome": outcome, "text": text, "stats": stats})

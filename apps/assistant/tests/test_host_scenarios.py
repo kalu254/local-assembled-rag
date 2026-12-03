@@ -82,24 +82,33 @@ async def test_8_an_amount_the_customer_never_wrote_is_dropped_too():
 # --- 9 ------------------------------------------------------------------------------------------
 
 
-async def test_9_a_figure_in_the_models_sentence_drops_the_sentence_and_the_block_stands():
-    model = ScriptedModel([reply("The fee is KES 15.", call(**MPESA_3000))])
+@pytest.mark.parametrize("sentence,figure", [("The fee is KES 15.", True),
+                                             ("Here is what the tariff says.", False)])
+async def test_9_a_sentence_of_the_models_is_not_sent_with_a_figure_or_without(sentence, figure):
+    model = ScriptedModel([reply(sentence, call(**MPESA_3000))])
     events = await run(Q7, model, mpesa_door())
 
     assert [e["type"] for e in events] == ["block", "completed"], "no prose line"
     done = completed(events)
-    assert done["text"] == events[0]["block"]["text"]
-    assert done["stats"]["prose_dropped"] is True
+    assert done["text"] == events[0]["block"]["text"], "the answer is the block"
+    assert sentence not in json.dumps(events)
+    assert done["stats"]["model_sentences"] == 1
+    assert done["stats"]["model_sentence_figure"] is figure
+    assert "prose_dropped" not in done["stats"]
 
 
-async def test_9_a_sentence_without_a_figure_is_kept_after_the_block():
-    model = ScriptedModel([reply("Here is what the tariff says.", call(**MPESA_3000))])
-    events = await run(Q7, model, mpesa_door())
+async def test_9_what_the_model_wrote_is_still_scanned_for_the_counts():
+    wrote = "That one is free. It takes 3 days."
+    events = await run(Q7, ScriptedModel([reply(wrote, call(**MPESA_3000))]), mpesa_door())
 
-    assert [e["type"] for e in events] == ["block", "prose", "completed"]
-    assert of(events, "prose")[0]["text"] == "Here is what the tariff says."
-    assert completed(events)["text"].endswith("Here is what the tariff says.")
-    assert completed(events)["stats"]["prose_dropped"] is False
+    stats = completed(events)["stats"]
+    assert (stats["model_sentences"], stats["model_sentence_figure"]) == (1, False)
+    assert stats["price_words"] == ["free"] and stats["bare_numbers"] == 1
+
+
+async def test_9_a_turn_where_the_model_wrote_nothing_counts_none():
+    stats = completed(await run(Q7, ScriptedModel([reply("", call(**MPESA_3000))]), mpesa_door()))["stats"]
+    assert (stats["model_sentences"], stats["model_sentence_figure"]) == (0, False)
 
 
 # --- 10 -----------------------------------------------------------------------------------------
@@ -236,3 +245,63 @@ async def test_15_a_unit_test_cannot_open_a_connection():
 
     with pytest.raises(AssertionError, match="network connection"):
         socket.create_connection(("127.0.0.1", 11434), timeout=1)
+
+
+# --- 19 (FR-R-16; the user, 3 December 2026) ------------------------------------------------------
+
+NEW_CARD = "My card was cancelled. Do I pay for the new one?"
+
+
+async def test_19_a_dropped_lookup_asked_for_again_ends_the_turn_after_two_model_calls():
+    # "replacement card" for "a new one": a different word, so no lookup can be made. Told
+    # nothing new, the model asks for the same again, every time it is asked.
+    model, door = ScriptedModel([reply("", call(service="replacement card"))]), FakeDoor()
+    events = await run(NEW_CARD, model, door)
+
+    done = completed(events)
+    assert [e["type"] for e in events] == ["completed"] and door.calls == []
+    assert len(model.seen) == 2 and done["stats"]["model_calls"] == 2, "two model calls, not four"
+    assert done["stats"]["ended"] == "repeated_lookup" and done["stats"]["bound"] is None
+    from assistant.skill import load_profile
+    assert done["text"] == load_profile("customer-app").skill.sentences["lookup_not_made"]
+    assert done["outcome"] == "refused"
+
+
+async def test_19_a_reply_that_asks_for_something_new_beside_the_repeat_goes_on():
+    question = "My card was cancelled. Do I pay for the new one? And to send KES 3,000 to M-Pesa?"
+    model = ScriptedModel([reply("", call(service="replacement card")),
+                           reply("", call(service="replacement card"), call(**MPESA_3000))])
+    door = mpesa_door()
+    events = await run(question, model, door)
+
+    done = completed(events)
+    assert [c["arguments"] for c in door.calls] == [MPESA_3000], "the new lookup is made"
+    assert done["outcome"] == "answered" and done["stats"]["ended"] is None
+    assert done["stats"]["model_calls"] == 2
+
+
+async def test_19_a_turn_that_ends_in_the_ordinary_way_says_no_such_thing():
+    events = await run(Q7, ScriptedModel([reply("", call(**MPESA_3000))]), mpesa_door())
+    assert completed(events)["stats"]["ended"] is None
+
+
+async def test_19_a_tool_that_was_not_listed_asked_for_again_ends_the_turn_too():
+    model = ScriptedModel([reply("", call("made_up_tool", service="send to M-Pesa"))])
+    events = await run(Q7, model, mpesa_door())
+
+    done = completed(events)
+    assert done["stats"]["model_calls"] == 2 and done["stats"]["ended"] == "repeated_lookup"
+    assert done["stats"]["calls_dropped"] == 1
+
+
+# --- 20 (FR-R-19) ---------------------------------------------------------------------------------
+
+
+async def test_20_monthly_for_every_month_is_another_form_of_the_word_and_the_lookup_is_made():
+    model = ScriptedModel([reply("", call(service="monthly charge", account_type="Mula Plus"))])
+    door = FakeDoor(default="ok_with_condition")
+    events = await run("What do you charge every month on Mula Plus?", model, door)
+
+    assert [c["arguments"] for c in door.calls] == [{"service": "monthly charge", "account_type": "Mula Plus"}]
+    done = completed(events)
+    assert done["outcome"] == "answered" and done["stats"]["repairs"] == {"word_form": 1}

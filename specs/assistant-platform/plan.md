@@ -2,7 +2,7 @@
 
 **How to build it.** What and why are in [spec.md](spec.md); the steps are in [tasks.md](tasks.md).
 
-**Date:** 2026-12-01 · **Status:** approved by the user, 2026-12-02; that day's rulings are applied
+**Date:** 2026-12-01 · **Status:** approved by the user, 2026-12-02; that day's rulings are applied, and the six of 3 December 2026
 **Read first:** ADR 0010, ADR 0011, [the contract](../../../assistant-platform-contract.md),
 [research R10](../../../research/mcp-specification-2026-07-28.md), `apps/rag/eval/README.md`.
 
@@ -60,7 +60,8 @@ apps/assistant/                      new — the host
     door.py                          MCP client: own token, fetched by the host and sent as a header; context in _meta
     hooks.py                         repairs and words-said; no figures in prose; receipts
     blocks.py, render.py             tool result → block → text
-    memory.py                        the two arrangements; the host stores nothing in either
+    memory.py                        the two arrangements; the host stores nothing in either.
+                                     It holds no sentence the model is shown (FR-R-18)
     log.py
     profiles/customer-app.md         the standing orders
     skills/fees/                     SKILL.md, the tools it may use, its templates
@@ -81,26 +82,32 @@ infra/migrations/                    the audience column
 turn(messages, profile, context):
     said  = the user messages                      # the only trusted words
     for step in 1 .. MAX_MODEL_CALLS:              # default 4
-        reply = model(profile + skill + trimmed conversation, tools)
+        reply = model(profile + skill + the conversation as one message, tools)
         if reply has no tool calls: break
+        if reply asks only for lookups already dropped this turn:
+            break                                  # the model was told nothing new: stop asking it
         for call in reply.tool_calls:
             call   = repair(call, said)            # a number out of a name; another form of a word
             call   = words_said(call, said)        # drop what the customer did not say
+            if nothing is left to look up: remember it as dropped; next call
             if this lookup was already made this turn: skip it
             result = door.call(call, context)      # context travels in _meta
             hold block(result)                     # code renders it; nothing is sent yet
         if every result this turn rendered to a block and only one tool was asked for:
             break                                  # no second model call
-    prose = no_figures(reply.text)                 # dropped whole if it holds one
-    if no lookup returned an outcome this turn:
-        prose = the host's own sentence            # the model's is dropped, and counted
-    receipts(blocks, prose)                        # an unmatched figure: one `failed` line, nothing else
-    send blocks, prose, sources, completed(outcome, text, stats)
+    count the model's sentence, and send none of it  # the first version: contract §11.26
+    if there is no block:
+        text = the host's own sentence
+    receipts(blocks)                               # an unmatched figure: one `failed` line, nothing else
+    send blocks, sources, completed(outcome, text, stats)
 ```
 
 Until the build checkpoint this sketch sent each block as its lookup returned and ran the
 receipts check after. The host was built that way, so a turn the check failed had already sent a
 block. The order above is the contract's §11.21.
+
+Until 3 December 2026 it also sent the model's sentence, when a lookup was behind it and it
+held no figure, and it asked the model again after a dropped lookup until the bound of four.
 
 Decisions inside it, each stated so that it can be measured:
 
@@ -117,8 +124,17 @@ Decisions inside it, each stated so that it can be measured:
   makes the number the amount when the call has none and the customer wrote it as money. A word
   of a name also counts as said in another form of itself, or spaced or hyphenated another way.
   An amount gets no such allowance. Each repair is counted in the turn's `stats`.
-- **The model's sentence needs a lookup behind it** (FR-R-21). With no result this turn, the
-  host's sentence stands in its place.
+- **No sentence of the model's is sent** (FR-R-21; the user, 3 December 2026). The answer is
+  the blocks, or the host's sentence where there is none. The scan for figures and price words
+  still runs over what the model wrote, for the counts in `stats`, and nothing of it is logged.
+  `prose` comes back at M2c, with the explaining skill.
+- **A dropped lookup that is asked for again ends the turn** (FR-R-16). The host answers a
+  dropped lookup with an empty result, so the model learns nothing from it and asks the same
+  again. The turn ends at the first reply that asks for nothing but lookups already dropped:
+  two model calls, where the checkpoint's three such turns took four, at 9 to 10 seconds each.
+  A reply that asks for something new beside them goes on as before.
+- **Nothing else drops a lookup.** The rule that dropped one for carrying no word of the
+  customer's last message is taken out, with its count in `stats` and its test.
 - **Templates.** A block's text uses only the row's own words and the values asked about. No
   template composes a figure, and none omits a condition. In the first iteration that text is what
   the customer reads in the app's existing bubble and hears through its existing speech, so it is
@@ -129,6 +145,16 @@ Decisions inside it, each stated so that it can be measured:
   checkpoint both went wrong on a follow-up: in B the model looked up the earlier questions
   again and their answers were shown again; in A it answered from the earlier answer without a
   lookup. The development conversations of FR-R-38 are what both are worked on.
+- **One message.** Since `44fc68a` the model is shown one message in both arrangements: what
+  came before, as context, then the customer's new message, named as the one to look up. The
+  user kept it on 3 December 2026. The two sentences that say so were constants in
+  `memory.py`. They move to the profile, word for word, so that the digest covers them and the
+  model is shown exactly what it was shown before.
+- **The model's prompt does not change in this round.** The fee service's words are being
+  grown, at the same time, on what the current profile passes
+  (`calibration-lookups-9af27db.json`). The model is deterministic: the same prompt gives the
+  same lookups. A reworded profile gives other lookups, and the words would then be grown on
+  lookups the model no longer makes.
 
 **As built at M2a-build (`f65e1b5`).** Starlette and uvicorn, not FastAPI: the host has one route
 that streams lines and one that reports health. Every sentence the host says in its own words is
@@ -195,12 +221,23 @@ gates and scorer; one run; scores from saved outputs; every judgement recorded.
     service's rows alone, the wrong band alone, or any row where the gold has none;
   - gold rows only, and not all of them: PARTIAL.
 
-  Any currency amount or percentage in the model's sentence that is not in the gold is WRONG.
-  Prose is judged by hand. The scorer also flags every price word in prose: free, no charge,
-  waived and their kin, listed in the design. Each is judged, and one that states a price the
-  gold does not give is WRONG (the user, 2 December 2026). The first wording of this bullet
-  called any row that is not the gold row wrong. The contract's matching rule returns every row
-  the customer's words cover, so that wording failed the run on an answer that is broad and true.
+  Rows are matched by the fee service's row id, and never by the text of a service's name or a
+  label. The two repositories do not write them alike: the sets say "Card replacement" where
+  the fee service says "Card replacement (lost, stolen or damaged)", and a tariff cell that
+  ends "(free on Mula Plus)" is two rows in the fee service. The design holds a table from
+  each gold row to its row id, made from the tariff and from no result. This is the
+  coordinator's finding at the checkpoint of 2 December 2026, where the checks match a service
+  by the start of its name. The design is the user's to approve.
+
+  Any currency amount or percentage in a sentence that is not in the gold is WRONG. Prose is
+  judged by hand. The scorer also flags every price word in prose: free, no charge, waived and
+  their kin, listed in the design. Each is judged, and one that states a price the gold does
+  not give is WRONG (the user, 2 December 2026). Since 3 December 2026 the host sends no
+  sentence of the model's (FR-R-21), so in its arm these have only the host's own sentences to
+  read, and the scorer checks that no `prose` line was sent. They still judge the baseline's
+  answers. The first wording of this bullet called any row that is not the gold row wrong. The
+  contract's matching rule returns every row the customer's words cover, so that wording
+  failed the run on an answer that is broad and true.
 - **The baseline arm** for Gate 2 is today's `/query`, on the same set, the same day, **run
   twice**: as it runs, on `qwen2.5` at 4-bit, and on the 8-bit build the host uses. The second
   is a second instance on another loopback port with only the answer model changed; the one on
@@ -220,6 +257,12 @@ with the real model, the real door and the real fee service, and none touching a
   when a block or an outcome is not what the spec states. It does not judge the model's wording.
 - `make conversations-dev` runs the development conversations in both arrangements and prints,
   for each turn, the services shown beside the service that turn asks about.
+
+Since 3 December 2026 the last two decide on one arrangement: the one the host runs in,
+`ASSIST_MEMORY`, which is B unless it is set. The other is still run, printed and recorded,
+under its own heading, and does not change the command's result. Each of the two writes a
+record beside the calibration's, so that what was measured can be read later and not only
+watched.
 
 At the build checkpoint the coordinator ran the first two by hand, on a throwaway backend:
 `specs/assistant-platform/calibration-lookups-f65e1b5.json` in the Documentation folder holds

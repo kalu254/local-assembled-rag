@@ -2,8 +2,8 @@
 
 The caller is a service, `experience-service`, presenting a static token, as it does to the
 knowledge service today (contract §9). The answer is NDJSON, one object a line: `block` lines,
-then `prose` and `sources` if there are any, then `completed`. A failure is one `failed` line
-whose reason is a code and never the question.
+then `sources` if there are any, then `completed`. The first version sends no `prose` line
+(contract §11.26). A failure is one `failed` line whose reason is a code and never the question.
 """
 import json
 import secrets

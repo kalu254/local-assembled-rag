@@ -33,12 +33,11 @@ async def test_the_answer_is_ndjson_in_the_contracts_order():
     assert response.status_code == 200
     assert response.headers["content-type"].startswith("application/x-ndjson")
     lines = [json.loads(line) for line in response.text.splitlines()]
-    assert [line["type"] for line in lines] == ["block", "prose", "completed"]
+    assert [line["type"] for line in lines] == ["block", "completed"], "no sentence of the model's is sent"
     assert lines[0]["block"]["type"] == "fee"
-    assert lines[1] == {"type": "prose", "text": "Here it is."}
-    done = lines[2]
+    done = lines[1]
     assert done["outcome"] == "answered"
-    assert done["text"] == lines[0]["block"]["text"] + "\n\nHere it is."
+    assert done["text"] == lines[0]["block"]["text"] and "Here it is." not in response.text
     assert {"model_calls", "tool_calls", "ms"} <= set(done["stats"])
     assert all(line.endswith("}") for line in response.text.splitlines())
 
@@ -120,7 +119,7 @@ async def test_health_says_what_is_served_and_carries_no_secret():
     assert shown["model"] == "qwen2.5:7b-instruct-q8_0" and shown["num_ctx"] == 4096
     assert {"max_model_calls", "max_tool_calls", "turn_seconds"} <= set(shown)
     profile = health["profiles"]["customer-app"]
-    assert profile["version"] == "2" and profile["skills"] == {"fees": "2"}
+    assert profile["version"] == "3" and profile["skills"] == {"fees": "2"}
     assert re.fullmatch(r"[0-9a-f]{12}", profile["digest"])
     assert API_TOKEN not in response.text and "host-secret-for-tests" not in response.text
     assert "secret" not in response.text.lower()

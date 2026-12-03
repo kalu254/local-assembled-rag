@@ -3,6 +3,11 @@
 A profile is one short file a channel: who the customer is to this channel, and the standing
 orders the model is given. A skill is a folder: its instructions, the tools it may use, its
 sentences, and its settings. Neither holds a figure.
+
+Every sentence of instruction the model is shown is in one of these files, under the version
+and the digest `/health` reports, and no module of code holds one. The profile's body is the
+system prompt. Its `earlier` and `latest` lines are the two sentences that set the customer's
+new message apart from what came before it; `memory.py` arranges the conversation with them.
 """
 import hashlib
 import json
@@ -16,6 +21,10 @@ _HERE = Path(__file__).resolve().parent
 
 class UnknownProfile(Exception):
     pass
+
+
+class BadProfile(Exception):
+    """A profile file that lacks something the host cannot run without. It names the field."""
 
 
 def _front_matter(text: str) -> tuple[dict[str, str], str]:
@@ -51,6 +60,8 @@ class Profile:
     audience: str
     channel: str
     instructions: str
+    earlier: str              # said before the earlier messages, when there are any
+    latest: str               # said before the customer's new message
     skills: tuple[Skill, ...]
     digest: str
 
@@ -88,6 +99,9 @@ def load_profile(name: str) -> Profile:
     for skill in skills:
         for part in ("SKILL.md", "skill.json", "sentences.json"):
             hashed.update((_HERE / "skills" / skill.name / part).read_bytes())
+    for field in ("earlier", "latest"):
+        if not fields.get(field):
+            raise BadProfile(f"the profile {name} has no `{field}` line")
     return Profile(name=name, version=fields.get("version", "0"), audience=fields.get("audience", "customer"),
-                   channel=fields.get("channel", name), instructions=body, skills=skills,
-                   digest=hashed.hexdigest()[:12])
+                   channel=fields.get("channel", name), instructions=body, earlier=fields["earlier"],
+                   latest=fields["latest"], skills=skills, digest=hashed.hexdigest()[:12])

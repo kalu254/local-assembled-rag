@@ -99,11 +99,12 @@ calibrate:
 	@$(LIVE) calibrate
 
 # Scenarios 7, 10, 11 and 12 in both memory arrangements. Fails when a block or an outcome is not
-# what the spec states.
+# what the spec states in the arrangement the host runs in, ASSIST_MEMORY. The other is printed
+# and recorded beside it. Writes a record under apps/assistant/eval/results/.
 scenarios-live:
 	@$(LIVE) scenarios
 
 # The development conversations in both arrangements: for each turn, the services shown beside
-# the service it asks about.
+# the service it asks about. Decides on the arrangement the host runs in, as scenarios-live does.
 conversations-dev:
 	@$(LIVE) conversations

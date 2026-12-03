@@ -63,22 +63,44 @@ async def test_10_the_customers_figure_is_not_repeated_and_the_turn_does_not_fai
 # --- scenario 12, as the model words it in arrangement B ------------------------------------------
 
 
-async def test_12_the_earlier_question_is_not_answered_again():
+async def test_12_an_earlier_questions_lookup_asked_for_beside_the_new_one_is_made_as_well():
+    """The host drops a lookup only for what FR-R-19 lists (the user, 3 December 2026). A rule
+    that dropped the earlier question's lookup here was taken out. What keeps the model from
+    asking for it is how the conversation is shown, and the check of that is the real model, in
+    `make scenarios-live` and `make conversations-dev`."""
     conversation = [{"role": "user", "content": Q7}, {"role": "assistant", "content": A7},
                     {"role": "user", "content": "and if I send 80,000?"}]
-    # Shown the customer's messages only, the model asks for both lookups.
     model = ScriptedModel([reply("", call(service="send KES 3,000 to M-Pesa", amount_kes=3000),
                                  call(service="send KES 80,000 to M-Pesa", amount_kes=80000))])
     door = door_after_repair()
     events = await run(conversation, model, door, memory="B")
 
-    assert [c["arguments"] for c in door.calls] == [{"service": "send to M-Pesa", "amount_kes": 80000}]
-    blocks = [e["block"] for e in of(events, "block")]
-    assert [b["type"] for b in blocks] == ["not_available"] and blocks[0]["reason_code"] == "over_cap"
+    assert [c["arguments"] for c in door.calls] == [{"service": "send to M-Pesa", "amount_kes": 3000},
+                                                    {"service": "send to M-Pesa", "amount_kes": 80000}]
+    assert [e["block"]["type"] for e in of(events, "block")] == ["fee", "not_available"]
     done = completed(events)
-    assert done["outcome"] == "not_available"
-    assert done["stats"]["repairs"]["earlier_question"] == 1
-    assert done["stats"]["model_calls"] == 1, "one lookup was left, and it rendered: no second model call"
+    assert "earlier_question" not in done["stats"]["repairs"]
+    assert set(done["stats"]["repairs"]) <= {"number_out_of_name", "duplicate_lookup"}
+
+
+def test_the_rule_about_the_customers_last_message_is_gone():
+    from assistant import hooks
+
+    assert "earlier_question" not in hooks.REPAIRS and not hasattr(hooks, "uses_latest")
+    assert hooks.REPAIRS == ("number_out_of_name", "amount_from_name", "word_form", "duplicate_lookup")
+
+
+async def test_a_lookup_the_customer_asks_for_again_by_name_is_made():
+    # The rule that was taken out dropped this one: it carries no word that is new in the last message.
+    conversation = [{"role": "user", "content": "How much to send KES 3,000 to M-Pesa?"},
+                    {"role": "assistant", "content": A7},
+                    {"role": "user", "content": "And to send KES 80,000 to M-Pesa? And again for KES 3,000 to M-Pesa?"}]
+    model = ScriptedModel([reply("", call(service="send to M-Pesa", amount_kes=80000),
+                                 call(service="send to M-Pesa", amount_kes=3000))])
+    door = door_after_repair()
+    await run(conversation, model, door, memory="B")
+
+    assert [c["arguments"]["amount_kes"] for c in door.calls] == [80000, 3000]
 
 
 async def test_the_same_lookup_asked_twice_is_made_once_and_shown_once():
@@ -145,7 +167,7 @@ async def test_a_sentence_with_no_lookup_behind_it_is_not_sent():
     done = completed(events)
     assert [e["type"] for e in events] == ["completed"]
     assert false not in json.dumps(events)
-    assert done["outcome"] == "refused" and done["stats"]["prose_dropped_no_lookup"] is True
+    assert done["outcome"] == "refused" and done["stats"]["model_sentences"] == 1
     from assistant.skill import load_profile
     assert done["text"] == load_profile("customer-app").skill.sentences["no_lookup"]
 
@@ -174,13 +196,6 @@ async def test_the_model_is_asked_again_after_a_dropped_argument_and_can_recover
     events = await run(Q7, model, door_after_repair())
 
     assert completed(events)["outcome"] == "answered" and completed(events)["stats"]["model_calls"] == 2
-
-
-async def test_a_sentence_is_still_sent_when_a_lookup_is_behind_it():
-    model = ScriptedModel([reply("Here is what the tariff says.", call(service="send to M-Pesa", amount_kes=3000))])
-    events = await run(Q7, model, door_after_repair())
-
-    assert [e["type"] for e in events] == ["block", "prose", "completed"]
 
 
 # --- R-061: a turn that ends on a bound says so ------------------------------------------------------

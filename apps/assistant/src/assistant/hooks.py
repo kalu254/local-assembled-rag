@@ -5,9 +5,10 @@ customer said it. Every naming word of a string must be in the customer's own me
 conversation; a number must equal one the customer wrote. What fails is dropped, and the call
 goes ahead without it.
 
-Before the reply (FR-R-21, ADR 0010): prose that holds a currency amount or a percentage is
-dropped whole. And every figure in the outgoing answer must be in a tool result of this turn,
-or the turn fails closed.
+Before the reply (FR-R-21, contract §11.26): no sentence of the model's is sent in the first
+version. What it wrote is scanned for a currency amount, a percentage, a price word and a bare
+number, for the counts in a turn's stats. And every figure in the outgoing answer must be in a
+tool result of this turn, or the turn fails closed.
 """
 import re
 from collections.abc import Iterable
@@ -59,21 +60,39 @@ def numbers_said(texts: Iterable[str]) -> set[int]:
 
 # The repairs the host's code may make to what the model passes (FR-R-19; the user, 2 December
 # 2026). Each is counted in a turn's stats under one of these names, and under no other.
-REPAIRS = ("number_out_of_name", "amount_from_name", "word_form", "duplicate_lookup", "earlier_question")
+# The host drops a lookup, or a part of one, for nothing that is not in FR-R-19's list (the user,
+# 3 December 2026).
+REPAIRS = ("number_out_of_name", "amount_from_name", "word_form", "duplicate_lookup")
 
 # A suffix, and the shortest stem it may leave. The longer endings need a longer stem, so that
 # "withdrawal" is "withdraw" while "personal" is not "person" and "statement" is not "state".
-_SUFFIXES = (("ments", 6), ("ment", 6), ("ings", 4), ("ing", 4), ("als", 7), ("al", 7), ("ed", 4), ("es", 4),
-             ("s", 3))
+# "ly" needs four letters before it: "monthly" is "month", and "only" is not "on", "early" not
+# "ear", "apply" not "app".
+_SUFFIXES = (("ments", 6), ("ment", 6), ("ings", 4), ("ing", 4), ("als", 7), ("al", 7), ("ly", 4), ("ed", 4),
+             ("es", 4), ("s", 3))
+# The endings in front of which a short verb doubles its last letter: "get", "getting".
+_DOUBLING = ("ings", "ing", "ed")
+# Letters a four-letter word ends in doubled without any ending: "bill", "pass", "staff", "buzz".
+_DOUBLED_ANYWAY = "lsfz"
 
 
 def stem(word: str) -> str:
     """A crude stem, so that another form of a word the customer wrote counts as that word:
-    "refund" and "refunded", "withdraw" and "withdrawal", "charge" and "charges". It never makes
-    two different words the same on meaning: "replacement" is not "new"."""
+    "refund" and "refunded", "withdraw" and "withdrawal", "charge" and "charges", "month" and
+    "monthly", "get" and "getting", "pay" and "paying", "run" and "running". It never makes two
+    different words the same on meaning: "replacement" is not "new"."""
     for suffix, shortest in _SUFFIXES:
-        if word.endswith(suffix) and len(word) - len(suffix) >= shortest:
-            word = word[: -len(suffix)]
+        if not word.endswith(suffix):
+            continue
+        left = word[: -len(suffix)]
+        # "paying" is "pay": three letters are enough before "ing" when the last is a y, which
+        # never doubles and is never dropped. "outing" is not "out", and "string" not "str".
+        short_y = suffix in ("ing", "ings") and len(left) == 3 and left.endswith("y")
+        if len(left) >= shortest or short_y:
+            word = left
+            if (suffix in _DOUBLING and len(word) == 4 and word[-1] == word[-2]
+                    and word[-1] not in "aeiou" + _DOUBLED_ANYWAY):
+                word = word[:-1]              # "gett(ing)" -> "get", "runn(ing)" -> "run"
             break
     if len(word) >= 5 and word[-1] == word[-2] and word[-1] not in "aeiou":
         word = word[:-1]                      # "transferr(ing)" -> "transfer"
@@ -215,19 +234,6 @@ def _was_said(value: Any, kind: str | None, heard: Said, stop_words: frozenset[s
     return other_form
 
 
-def uses_latest(arguments: dict[str, Any], latest: Said, earlier: Said, stop_words: frozenset[str]) -> bool:
-    """Whether a lookup carries a word or a number the customer wrote only in their last message.
-    A lookup that carries none is about an earlier question."""
-    new_words = {stem(w) for w in latest.words - earlier.words - stop_words}
-    new_numbers = latest.numbers - earlier.numbers
-    for value in arguments.values():
-        if isinstance(value, int) and not isinstance(value, bool) and value in new_numbers:
-            return True
-        if isinstance(value, str) and any(stem(token) in new_words for token in tokens(value)):
-            return True
-    return False
-
-
 # --- the reply side ----------------------------------------------------------------------------
 
 
@@ -250,8 +256,9 @@ class ProseScan:
 
 
 def scan_prose(text: str, price_words: Iterable[str]) -> ProseScan:
-    """ADR 0010's scan: currency amounts and percentages. A price word ("free", "waived") and a
-    bare number are not dropped; they are counted, so that a run can report each one (§10.5)."""
+    """ADR 0010's scan: currency amounts and percentages, and beside them the price words
+    ("free", "waived") and the bare numbers, so that a run can report each one (§10.5). In the
+    first version nothing the model writes is sent, whatever this finds (§11.26)."""
     lowered = text.lower()
     words = [word for word in price_words if re.search(rf"(?<![a-z]){re.escape(word)}(?![a-z])", lowered)]
     without_money = _PERCENT.sub(" ", _MONEY.sub(" ", text))

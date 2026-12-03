@@ -72,12 +72,13 @@ async def test_no_question_argument_or_prose_reaches_a_log_line(lines):
         assert word not in text, f"{word!r} is in a log line"
     assert ("turn correlation_id=corr-77 profile=customer-app outcome=answered model_calls=1 tool_calls=1 blocks=1 "
             "rows=1 row_ids=ke-tariff-3.2/send-within-kenya/wallet/1001-5000 args_dropped=2 calls_dropped=0 "
-            "prose=1 prose_dropped=0") in text
-    assert "prose=0 prose_dropped=1" in text
-    # A tool that was not listed is never called. The scripted model asks for it every time, so the
-    # turn ends at its bound; and a reply with no lookup is one model call and a refusal.
-    assert "outcome=refused model_calls=4 tool_calls=0 blocks=0 rows=0 row_ids=- args_dropped=0 calls_dropped=4" in text
-    assert "bound=model_calls" in text
+            "model_sentences=1 sentence_figure=0") in text
+    assert "model_sentences=1 sentence_figure=1" in text
+    assert "prose" not in text
+    # A tool that was not listed is never called. The scripted model asks for it again, and the
+    # turn ends there; and a reply with no lookup is one model call and a refusal.
+    assert ("outcome=refused model_calls=2 tool_calls=0 blocks=0 rows=0 row_ids=- args_dropped=0 calls_dropped=1 "
+            "model_sentences=2 sentence_figure=0 price_words=0 bound=- ended=repeated_lookup") in text
     assert "outcome=refused model_calls=1 tool_calls=0 blocks=0 rows=0 row_ids=- args_dropped=0 calls_dropped=0" in text
     assert "turn failed correlation_id=corr-77 profile=customer-app reason=facts_unreachable" in text
     assert "outcome=not_listed" in text
@@ -112,7 +113,7 @@ async def test_the_sdks_real_client_writes_no_argument_either(lines):
         response = await _post(ScriptedModel([reply(PROSE, lookup)]), door)
         token = harness.upstream.door_token
 
-    assert [json.loads(line)["type"] for line in response.text.splitlines()] == ["block", "prose", "completed"]
+    assert [json.loads(line)["type"] for line in response.text.splitlines()] == ["block", "completed"]
     text = "\n".join(lines)
     assert any(line.startswith("tools_door tool call") for line in lines), "the real door ran"
     assert any(line.startswith("mcp.") for line in lines), "the SDK logged something, and it was captured"
