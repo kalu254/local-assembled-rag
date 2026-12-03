@@ -1,0 +1,42 @@
+{
+ "outcome": "ok",
+ "rows": [
+  {
+   "id": "ke-tariff-3.2/account-maintenance/monthly-maintenance/mula-plus",
+   "section": "ACCOUNT MAINTENANCE: MULA EVERYDAY, MULA PLUS AND MULA BUSINESS ACCOUNTS ONLY (KES)",
+   "service": "Monthly maintenance",
+   "label": "Mula Plus",
+   "fee": "KES 150",
+   "figures": [
+    {
+     "kind": "money",
+     "currency": "KES",
+     "minor": 15000
+    },
+    {
+     "kind": "money",
+     "currency": "KES",
+     "minor": 2000000
+    }
+   ],
+   "conditions": [
+    "waived at KES 20,000 average balance"
+   ],
+   "effective_from": "2026-10-01",
+   "audience": "customer",
+   "owner": "Customer Experience",
+   "source": {
+    "title": "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE",
+    "version": "3.2"
+   }
+  }
+ ],
+ "matched": {
+  "account_type": {
+   "to": [
+    "Mula Plus"
+   ],
+   "how": "exact"
+  }
+ }
+}

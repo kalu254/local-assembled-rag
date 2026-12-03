@@ -1,0 +1,193 @@
+"""Settings, memory, the profile and skill files, and what the host must not hold or import."""
+import importlib.util
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+from assistant import memory
+from assistant.settings import REQUIRED, Settings
+from assistant.skill import UnknownProfile, load_profile, load_skill
+
+SRC = Path(__file__).resolve().parents[1] / "src"
+ENV = {"ASSIST_API_TOKEN": "api-t0ken-value", "ASSIST_DOOR_URL": "http://127.0.0.1:8002/mcp",
+       "ASSIST_TOKEN_URL": "http://localhost:8088/v1/token", "ASSIST_CLIENT_ID": "assistant-host",
+       "ASSIST_CLIENT_SECRET": "s3cr3t-value"}
+
+
+def test_settings_are_read_from_the_environment_with_the_plans_defaults():
+    settings = Settings.from_env(ENV)
+    assert settings.memory == "B" and settings.max_model_calls == 4 and settings.scope == "tools.public"
+    assert settings.model == "qwen2.5:7b-instruct-q8_0" and settings.temperature == 0.0
+    over = Settings.from_env({**ENV, "ASSIST_MEMORY": "A", "ASSIST_SEED": "3", "ASSIST_TURN_SECONDS": "20"})
+    assert (over.memory, over.seed, over.turn_seconds) == ("A", 3, 20.0)
+
+
+@pytest.mark.parametrize("name", REQUIRED)
+def test_a_missing_setting_refuses_to_start_and_names_it(name):
+    with pytest.raises(RuntimeError, match=name):
+        Settings.from_env({k: v for k, v in ENV.items() if k != name})
+
+
+@pytest.mark.parametrize("bad", [{"ASSIST_MEMORY": "C"}, {"ASSIST_MAX_MODEL_CALLS": "0"}, {"ASSIST_TURN_SECONDS": "0"}])
+def test_a_setting_that_makes_no_sense_refuses_to_start(bad):
+    with pytest.raises(RuntimeError):
+        Settings.from_env({**ENV, **bad})
+
+
+def test_public_settings_never_include_a_secret():
+    shown = json.dumps(Settings.from_env(ENV).public())
+    assert "s3cr3t-value" not in shown and "api-t0ken-value" not in shown
+
+
+def test_the_process_refuses_to_start_without_its_settings():
+    code = "import sys; sys.path.insert(0, %r); import assistant.main" % str(SRC)
+    done = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True,
+                          env={"PATH": "/usr/bin:/bin", "PYTHONDONTWRITEBYTECODE": "1"})
+    assert done.returncode != 0 and "Refusing to start" in done.stderr
+
+
+# --- memory (FR-R-22, FR-R-23) ---------------------------------------------------------------------
+
+TALK = [{"role": "user", "content": "one"}, {"role": "assistant", "content": "For 15,000 it is KES 33."},
+        {"role": "user", "content": "two"}]
+
+
+def test_only_user_messages_are_the_customers_words_in_both_arrangements():
+    assert memory.said(TALK) == ["one", "two"]
+
+
+def test_arrangement_b_shows_the_model_the_customers_messages_only():
+    [shown] = memory.conversation(TALK, "B", 12)
+    assert shown["role"] == "user"
+    assert shown["content"].splitlines() == [memory.EARLIER, "- Customer: one", "", memory.LATEST, "two"]
+    assert "KES 33" not in shown["content"]
+
+
+def test_arrangement_a_also_shows_the_assistants_earlier_answers():
+    [shown] = memory.conversation(TALK, "A", 12)
+    assert shown["content"].splitlines() == [memory.EARLIER, "- Customer: one", "- Assistant: For 15,000 it is KES 33.",
+                                             "", memory.LATEST, "two"]
+
+
+def test_a_first_message_is_shown_as_it_is():
+    assert memory.conversation(TALK[:1], "A", 12) == [{"role": "user", "content": "one"}]
+
+
+def test_the_new_message_is_always_last_and_set_apart():
+    for arrangement in ("A", "B"):
+        content = memory.conversation(TALK, arrangement, 12)[0]["content"]
+        assert content.endswith(f"{memory.LATEST}\ntwo")
+
+
+def test_the_conversation_is_trimmed_to_its_last_messages():
+    long = [{"role": "user", "content": str(i)} for i in range(30)]
+    content = memory.conversation(long, "B", 4)[0]["content"]
+    assert "- Customer: 26" in content and "- Customer: 25" not in content and content.endswith("\n29")
+
+
+# --- profile and skill (FR-R-18, FR-R-24) ----------------------------------------------------------
+
+
+def test_the_profile_is_a_versioned_file_that_loads_the_fees_skill():
+    profile = load_profile("customer-app")
+    assert (profile.version, profile.audience, profile.channel) == ("2", "customer", "app")
+    assert [skill.name for skill in profile.skills] == ["fees"]
+    assert "lookup_fee" in profile.system_prompt() and len(profile.system_prompt()) < 3500
+
+
+def test_a_skill_is_a_folder_with_its_instructions_tools_sentences_and_questions():
+    skill = load_skill("fees")
+    folder = SRC / "assistant" / "skills" / "fees"
+    assert skill.tools == ("lookup_fee",) and skill.version == "2"
+    assert {p.name for p in folder.iterdir()} >= {"SKILL.md", "skill.json", "sentences.json", "QUESTIONS.md"}
+    assert (skill.currency, skill.minor_units) == ("KES", 100)
+
+
+@pytest.mark.parametrize("name", ["care-console", "", "../customer-app", "customer app", "CUSTOMER-APP.md"])
+def test_an_unknown_profile_is_refused(name):
+    with pytest.raises(UnknownProfile):
+        load_profile(name)
+
+
+# --- nothing leaves the machine (FR-R-25, ADR 0009 and 0011) ---------------------------------------
+
+CLOUD_SDKS = ["openai", "anthropic", "google.generativeai", "google.genai", "vertexai", "cohere", "mistralai",
+              "boto3", "azure.ai.inference", "groq", "together", "replicate", "huggingface_hub", "litellm",
+              "langchain", "sentry_sdk", "datadog", "ddtrace", "ollama"]
+TELEMETRY_EXPORTERS = ["opentelemetry.sdk", "opentelemetry.exporter"]
+
+
+@pytest.mark.parametrize("module", CLOUD_SDKS + TELEMETRY_EXPORTERS)
+def test_no_cloud_sdk_and_no_telemetry_exporter_can_be_imported(module):
+    try:
+        found = importlib.util.find_spec(module)
+    except ModuleNotFoundError:
+        found = None
+    assert found is None, f"{module} is importable from the host's environment"
+
+
+def test_importing_the_host_imports_no_cloud_sdk():
+    code = ("import sys, os; sys.path.insert(0, %r); os.environ.update(%r); import assistant.main; "
+            "print(sorted(m for m in sys.modules if m.split('.')[0] in %r))"
+            % (str(SRC), ENV, sorted({m.split(".")[0] for m in CLOUD_SDKS})))
+    done = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True,
+                          env={"PATH": "/usr/bin:/bin", "PYTHONDONTWRITEBYTECODE": "1"})
+    assert done.stdout.strip() == "[]"
+
+
+def test_the_host_has_no_in_process_shortcut_to_the_facts_or_the_knowledge_service():
+    """FR-R-17: every tool is reached through the door. The host's code names neither service's
+    address or path, and imports neither app."""
+    text = "\n".join(path.read_text() for path in sorted((SRC / "assistant").rglob("*.py")))
+    for forbidden in ("/v1/facts", "8084", "8001", "/query", "/search", "tools_door", "import rag", "from rag"):
+        assert forbidden not in text, forbidden
+
+
+def test_mcp_is_pinned_exactly():
+    assert '"mcp (==2.3.0)"' in (SRC.parent / "pyproject.toml").read_text()
+
+
+# --- the live commands (R-062) ---------------------------------------------------------------------
+
+
+def test_the_live_commands_read_no_held_out_set():
+    from assistant import live
+
+    for name in live.HELD_OUT:
+        with pytest.raises(AssertionError, match="held-out"):
+            live._read(name)
+    text = (SRC / "assistant" / "live.py").read_text()
+    assert text.count("_read(") == 3                      # its definition, and the two sets it may read
+    assert '_read("words_calibration_v1.json")' in text and '_read("dev_conversations_v1.json")' in text
+
+
+def test_what_the_customer_got_is_told_from_the_services_shown():
+    from assistant import live
+
+    def fee(title):
+        return {"type": "block", "block": {"type": "fee", "title": title, "rows": [{"label": None, "fee": "Free"}]}}
+
+    done = {"type": "completed", "outcome": "answered", "stats": {}}
+    about = ["Card replacement"]
+    assert live.customer_got([fee("Card replacement (lost, stolen or damaged)"), done], about) == live.GOT[0]
+    assert live.customer_got([fee("Card replacement (lost, stolen or damaged)"), fee("Virtual debit card"), done],
+                             about) == live.GOT[1]
+    assert live.customer_got([fee("Virtual debit card"), done], about) == "rows of other services only"
+    assert live.customer_got([{"type": "completed", "outcome": "not_listed"}], about) == "told it is not in the tariff"
+    assert live.customer_got([{"type": "completed", "outcome": "refused"}], about) == "the host's sentence, no lookup"
+    assert live.customer_got([{"type": "failed", "reason": "receipts"}], about) == "the turn failed"
+
+
+def test_exactly_the_gold_rows_knows_a_split_cell():
+    from assistant import live
+
+    def shown(*rows):
+        return [{"type": "block", "block": {"type": "fee", "title": "PesaLink to another bank",
+                                            "rows": [{"label": "x", "fee": fee} for fee in rows]}}]
+
+    gold = [{"service": "PesaLink to another bank", "fee": "KES 50 (free on Mula Plus)"}]
+    assert live.exactly_gold(shown("KES 50", "Free"), gold)
+    assert not live.exactly_gold(shown("KES 50"), gold) and not live.exactly_gold(shown("KES 50", "Free", "KES 300"), gold)

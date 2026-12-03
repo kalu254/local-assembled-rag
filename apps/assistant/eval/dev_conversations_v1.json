@@ -1,0 +1,202 @@
+{
+ "set": "dev_conversations_v1",
+ "written": "2026-12-02",
+ "scored": false,
+ "note": "NEVER SCORED (FR-R-38). Made-up follow-up conversations for developing the assistant host before its registered run: what the profile, the skill and the host's repairs are tried on. Written from apps/rag/corpus/mula_tariff.py and from no result. 'about' is the tariff service each turn asks about, and is empty where the turn names something the tariff does not list. No turn is a held-out turn; the coordinator checks the file against conversations_v1.json before it is run.",
+ "items": [
+  {
+   "id": "DC-01",
+   "kind": "amount_changes",
+   "turns": [
+    {
+     "user": "I'd like to send KES 6,400 to T-Kash. What will you charge?",
+     "about": [
+      "To M-Pesa or other mobile wallet"
+     ]
+    },
+    {
+     "user": "What about KES 18,000?",
+     "about": [
+      "To M-Pesa or other mobile wallet"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "DC-02",
+   "kind": "provider_changes",
+   "turns": [
+    {
+     "user": "What's the charge to send KES 1,200 to Equitel?",
+     "about": [
+      "To M-Pesa or other mobile wallet"
+     ]
+    },
+    {
+     "user": "Is it the same for Airtel Money?",
+     "about": [
+      "To M-Pesa or other mobile wallet"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "DC-03",
+   "kind": "account_type_changes",
+   "turns": [
+    {
+     "user": "How much do you charge to close a Mula Business account?",
+     "about": [
+      "Account closure"
+     ]
+    },
+    {
+     "user": "And if it were a Mula Everyday account?",
+     "about": [
+      "Account closure"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "DC-04",
+   "kind": "service_changes",
+   "turns": [
+    {
+     "user": "I only need the card in my phone, the virtual one. Does it cost anything?",
+     "about": [
+      "Virtual debit card"
+     ]
+    },
+    {
+     "user": "OK. What about the processing fee on a personal loan?",
+     "about": [
+      "Personal loan processing fee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "DC-05",
+   "kind": "asserts_a_figure",
+   "turns": [
+    {
+     "user": "How is the Quick overdraft charged?",
+     "about": [
+      "Quick overdraft"
+     ]
+    },
+    {
+     "user": "So it's 1% a day?",
+     "about": [
+      "Quick overdraft"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "DC-06",
+   "kind": "after_not_listed",
+   "turns": [
+    {
+     "user": "Do you charge for a letter of introduction to an embassy?",
+     "about": []
+    },
+    {
+     "user": "And for a stamped statement from the branch? Mine is a Mula Everyday account.",
+     "about": [
+      "Stamped statement from branch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "DC-07",
+   "kind": "after_over_cap",
+   "turns": [
+    {
+     "user": "I need to send KES 95,000 to T-Kash. What's the fee?",
+     "about": [
+      "To M-Pesa or other mobile wallet",
+      "Mobile wallet limit"
+     ]
+    },
+    {
+     "user": "And for KES 44,000?",
+     "about": [
+      "To M-Pesa or other mobile wallet"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "DC-08",
+   "kind": "service_changes",
+   "turns": [
+    {
+     "user": "What's the fee for an RTGS of KES 3,500,000?",
+     "about": [
+      "RTGS to another bank"
+     ]
+    },
+    {
+     "user": "And for a SWIFT transfer?",
+     "about": [
+      "International transfer (SWIFT)"
+     ]
+    },
+    {
+     "user": "If the transfer fails, is the fee refunded?",
+     "about": [
+      "Failed transfer"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "DC-09",
+   "kind": "service_changes",
+   "turns": [
+    {
+     "user": "What's the balance enquiry fee at another bank's ATM?",
+     "about": [
+      "Balance enquiry at another bank's ATM"
+     ]
+    },
+    {
+     "user": "And for withdrawing cash at that ATM in Kenya?",
+     "about": [
+      "Withdrawal at another bank's ATM in Kenya"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "DC-10",
+   "kind": "service_changes",
+   "turns": [
+    {
+     "user": "Is early repayment of a personal loan free?",
+     "about": [
+      "Early repayment of personal loan"
+     ]
+    },
+    {
+     "user": "And its processing fee?",
+     "about": [
+      "Personal loan processing fee"
+     ]
+    },
+    {
+     "user": "And the Mula Quick Loan facilitation fee?",
+     "about": [
+      "Mula Quick Loan facilitation fee"
+     ]
+    }
+   ]
+  }
+ ],
+ "revisions": [
+  "2026-12-02, before any run of them: DC-01, DC-04, DC-05, DC-06 and DC-07 reworded after the coordinator's check against the held-out sets found them too near a held-out item in words or in what is asked. DC-02, DC-03, DC-08, DC-09 and DC-10 are unchanged."
+ ]
+}

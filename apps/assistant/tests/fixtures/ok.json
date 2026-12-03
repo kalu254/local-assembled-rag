@@ -1,0 +1,45 @@
+{
+ "outcome": "ok",
+ "rows": [
+  {
+   "id": "ke-tariff-3.2/send-within-kenya/wallet/1001-5000",
+   "section": "SEND MONEY WITHIN KENYA (KES)",
+   "service": "To M-Pesa or other mobile wallet",
+   "label": "KES 1,001 to 5,000",
+   "fee": "KES 15",
+   "figures": [
+    {
+     "kind": "money",
+     "currency": "KES",
+     "minor": 1500
+    }
+   ],
+   "conditions": [],
+   "effective_from": "2026-10-01",
+   "audience": "customer",
+   "owner": "Customer Experience",
+   "source": {
+    "title": "MULA BANK (KENYA) RETAIL PRODUCTS & SERVICES TARIFF GUIDE",
+    "version": "3.2"
+   }
+  }
+ ],
+ "matched": {
+  "service": {
+   "to": [
+    "To M-Pesa or other mobile wallet"
+   ],
+   "how": "alias"
+  },
+  "provider": {
+   "to": [
+    "M-Pesa"
+   ],
+   "how": "exact"
+  },
+  "amount": {
+   "value": 3000,
+   "ignored": false
+  }
+ }
+}

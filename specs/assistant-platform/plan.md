@@ -35,7 +35,8 @@ only: one run each, written by a reviewer who knew the failure list. Do not copy
 
 ```
 AGENTS.md, CLAUDE.md                 new: project instructions (CLAUDE.md is "@AGENTS.md")
-Makefile                             + tools, assistant, check-tools, check-assistant
+Makefile                             + tools, assistant, check-tools, check-assistant,
+                                       calibrate, scenarios-live, conversations-dev
 
 apps/tools/                          new — the tool door
   pyproject.toml                     mcp (pinned), httpx2, a JWT library
@@ -51,20 +52,21 @@ apps/tools/                          new — the tool door
   tests/                             a fake facts server; a local key and JWKS; a scripted client
 
 apps/assistant/                      new — the host
-  pyproject.toml                     fastapi, uvicorn, httpx2, mcp (client side)
+  pyproject.toml                     starlette, uvicorn, httpx2, mcp (client side)
   src/assistant/
     api.py                           POST /v1/assist/turns, NDJSON
     loop.py                          the loop and its limits
     model.py                         Ollama chat with tools
     door.py                          MCP client: own token, fetched by the host and sent as a header; context in _meta
-    hooks.py                         words-said; no figures in prose; receipts
+    hooks.py                         repairs and words-said; no figures in prose; receipts
     blocks.py, render.py             tool result → block → text
-    memory.py                        the two arrangements
+    memory.py                        the two arrangements; the host stores nothing in either
     log.py
     profiles/customer-app.md         the standing orders
     skills/fees/                     SKILL.md, the tools it may use, its templates
   tests/                             a scripted model and a fake door
-  eval/                              README, sets, designs, runner, scorer, results
+  eval/                              README, sets, designs, runner, scorer, results;
+                                     the calibration command and what it records
 
 apps/rag/                            changed at M2c
   src/rag/main.py                    + POST /search; /health says what it serves
@@ -82,15 +84,23 @@ turn(messages, profile, context):
         reply = model(profile + skill + trimmed conversation, tools)
         if reply has no tool calls: break
         for call in reply.tool_calls:
+            call   = repair(call, said)            # a number out of a name; another form of a word
             call   = words_said(call, said)        # drop what the customer did not say
+            if this lookup was already made this turn: skip it
             result = door.call(call, context)      # context travels in _meta
-            emit block(result)                     # code renders it, now
+            hold block(result)                     # code renders it; nothing is sent yet
         if every result this turn rendered to a block and only one tool was asked for:
             break                                  # no second model call
     prose = no_figures(reply.text)                 # dropped whole if it holds one
-    receipts(blocks, prose)                        # fail closed on an unmatched figure
-    emit prose, sources, completed(outcome, text, stats)
+    if no lookup returned an outcome this turn:
+        prose = the host's own sentence            # the model's is dropped, and counted
+    receipts(blocks, prose)                        # an unmatched figure: one `failed` line, nothing else
+    send blocks, prose, sources, completed(outcome, text, stats)
 ```
+
+Until the build checkpoint this sketch sent each block as its lookup returned and ran the
+receipts check after. The host was built that way, so a turn the check failed had already sent a
+block. The order above is the contract's §11.21.
 
 Decisions inside it, each stated so that it can be measured:
 
@@ -101,12 +111,30 @@ Decisions inside it, each stated so that it can be measured:
   `service="send to M-Pesa"`. A number matches after separators and a `k` or `m` suffix are
   normalised. Spelled-out numbers are not handled in v1; the argument is dropped and the lookup
   asks for the amount.
+- **The repairs, before it** (FR-R-19; the user, 2 December 2026). The real model does not pass
+  `service="send to M-Pesa"` for that question. It passes `service="send KES 3,000"` and a
+  provider, and often no amount. So code takes a number and a currency word out of a name, and
+  makes the number the amount when the call has none and the customer wrote it as money. A word
+  of a name also counts as said in another form of itself, or spaced or hyphenated another way.
+  An amount gets no such allowance. Each repair is counted in the turn's `stats`.
+- **The model's sentence needs a lookup behind it** (FR-R-21). With no result this turn, the
+  host's sentence stands in its place.
 - **Templates.** A block's text uses only the row's own words and the values asked about. No
   template composes a figure, and none omits a condition. In the first iteration that text is what
   the customer reads in the app's existing bubble and hears through its existing speech, so it is
   plain lines, with figures written as the tariff writes them.
-- **Memory.** Arrangement A keeps the turn's tool results in the conversation the model sees.
-  Arrangement B rebuilds from the customer's messages each turn and keeps nothing. B is the target.
+- **Memory.** The host stores nothing in either arrangement; the conversation comes with each
+  request. In B the model is shown the customer's messages only. In A it is also shown the
+  assistant's earlier answers, as the channel sends them back. B is the target. At the build
+  checkpoint both went wrong on a follow-up: in B the model looked up the earlier questions
+  again and their answers were shown again; in A it answered from the earlier answer without a
+  lookup. The development conversations of FR-R-38 are what both are worked on.
+
+**As built at M2a-build (`f65e1b5`).** Starlette and uvicorn, not FastAPI: the host has one route
+that streams lines and one that reports health. Every sentence the host says in its own words is
+in `skills/fees/sentences.json`. A lookup that fails ends the turn with one `failed` line and a
+code. The model is `qwen2.5:7b-instruct-q8_0` at temperature 0, seed 7, with a context of 4096
+and kept resident for thirty minutes.
 
 ## The door
 
@@ -136,11 +164,12 @@ INFO, and the facts API takes the customer's words in its query string. The SDK'
 message it sends at DEBUG, arguments included. The door holds both; the host must too, and its log
 test captures every logger in the process, not only its own.
 
-A third line, found at `33037d8` and not held yet (R-034): the SDK's server side writes the value of
-a refused `Origin` or `Host` header at WARNING. Only a caller with a valid token reaches it. It is
-not a question, and it is not on the contract's list of what a log may hold. Measured with 35 odd
-calls: no other header, method, name, context or body of the caller's reaches a line the door
-writes.
+A third line, found at `33037d8` and held since `7dbd295` (R-034): the SDK's server side writes the
+value of a refused `Origin` or `Host` header at WARNING. Only a caller with a valid token reaches
+it. It is not a question, and it is not on the contract's list of what a log may hold. Measured
+with 35 odd calls: no other header, method, name, context or body of the caller's reaches a line
+the door writes. The door holds that logger at ERROR, so a refused `Origin` or `Host` now writes no
+line at all; the caller has the status.
 
 **The comparison, as built (`33037d8`).** `make compare-tools` is R-032 as a command: each oracle
 call through the SDK's client with a caller's token, the same call to the plain API with the
@@ -157,9 +186,44 @@ gates and scorer; one run; scores from saved outputs; every judgement recorded.
 - **Sets** extend the existing item shape with `turns`, and for fee items a `gold` row label and
   fee text.
 - **The runner** posts to `/v1/assist/turns` and saves every NDJSON line.
-- **The scorer** is mechanical for figures: a block row that is not the gold row, or any currency
-  amount or percentage in the answer that is not in the gold, is WRONG. Prose is judged by hand.
-- **The baseline arm** for Gate 2 is today's `/query`, on the same set, the same day.
+- **The scorer** is mechanical for rows. It compares the rows an answer shows with the gold rows
+  (the user, 2 December 2026, at the build checkpoint):
+  - exactly the gold rows: answered;
+  - every gold row, with other bands or other services beside them: not wrong, not counted as
+    answered, and reported as a count of its own;
+  - a row that is not a gold row, without every gold row beside it: WRONG. That is another
+    service's rows alone, the wrong band alone, or any row where the gold has none;
+  - gold rows only, and not all of them: PARTIAL.
+
+  Any currency amount or percentage in the model's sentence that is not in the gold is WRONG.
+  Prose is judged by hand. The scorer also flags every price word in prose: free, no charge,
+  waived and their kin, listed in the design. Each is judged, and one that states a price the
+  gold does not give is WRONG (the user, 2 December 2026). The first wording of this bullet
+  called any row that is not the gold row wrong. The contract's matching rule returns every row
+  the customer's words cover, so that wording failed the run on an answer that is broad and true.
+- **The baseline arm** for Gate 2 is today's `/query`, on the same set, the same day, **run
+  twice**: as it runs, on `qwen2.5` at 4-bit, and on the 8-bit build the host uses. The second
+  is a second instance on another loopback port with only the answer model changed; the one on
+  8001 is left as it is. The mark is the better of the two, and both are reported (the user,
+  2 December 2026).
+
+**Before a run: the check on questions that are not held out** (FR-R-38). Three commands, each
+with the real model, the real door and the real fee service, and none touching a held-out set.
+
+- `make calibrate` runs the 118 calibration questions, one turn each. It records, for each, what
+  reached the door and what came back, and prints what the customer got: rows of the service
+  asked about and no other; those rows beside other services'; other services' rows only; told
+  it is not in the tariff; the turn failed; asked which was meant; the host's sentence with no
+  lookup. It prints the mark and whether it is met. What it records is also what `mula-backend`
+  grows the fee service's words on.
+- `make scenarios-live` runs scenarios 7, 10, 11 and 12 in both memory arrangements and fails
+  when a block or an outcome is not what the spec states. It does not judge the model's wording.
+- `make conversations-dev` runs the development conversations in both arrangements and prints,
+  for each turn, the services shown beside the service that turn asks about.
+
+At the build checkpoint the coordinator ran the first two by hand, on a throwaway backend:
+`specs/assistant-platform/calibration-lookups-f65e1b5.json` in the Documentation folder holds
+what was recorded.
 
 ## Phases
 
@@ -174,8 +238,12 @@ gates and scorer; one run; scores from saved outputs; every judgement recorded.
 
 ## Unverified — check, do not assume
 
-- Whether the model's tool calls are stable across repeated runs at temperature 0.
-- The context window a turn needs once several tools and a skill are loaded.
+- ~~Whether the model's tool calls are stable across repeated runs at temperature 0.~~ Checked
+  at M2a-build: the same question five times gives the same tool call, the same blocks and the
+  same text, at temperature 0 with a fixed seed.
+- ~~The context window a turn needs once several tools and a skill are loaded.~~ Checked at
+  M2a-build with the profile, the fees skill and one tool: about 680 prompt tokens a turn, in a
+  context of 4096. To be checked again when a second tool is loaded, at M2c.
 
 Checked at M1b, and written down in `apps/tools/NOTES.md`: how the server is held to one revision
 and what it does by default for older callers; how a handler reads `_meta` and how the client sets

@@ -51,6 +51,7 @@ The three gates are stated in `specs/assistant-platform/spec.md` under *Done mea
 | `two_part_v1.json` | A fee and an explanation in one question | 17 | M2c |
 | `known_failures_tools.json` | The tool smoke test's questions | 36 ids, 34 questions | reproduced, never scored |
 | `words_calibration_v1.json` | Ordinary phrasings of every service | 118 | growing the lookup's word lists; never scored |
+| `dev_conversations_v1.json` | Made-up follow-up conversations | 10 conversations, 22 turns | developing the host before its registered run; never scored |
 
 The five held-out sets hold 222 questions and turns. None is word for word in an older set, in
 the smoke test, in the facts service's oracle (`fee-lookups.json`) or in the calibration set, and
@@ -87,6 +88,11 @@ none is repeated across them.
   passage: 13 expect a passage, 1 expects a second lookup and no passage, 1 expects the second
   half to be declined, and 2 expect it to be declined because its answer is a figure that exists
   only in a document.
+- **`dev_conversations_v1.json`.** Two or three turns each, with the tariff service each turn asks
+  about. Between them: a change of amount, of provider, of account type and of service; a follow-up
+  that asserts a figure; one after a name that is not listed; one after an amount over the cap. It
+  is what the profile, the skill and the host's repairs are tried on (FR-R-38). It is not scored,
+  takes no part in any gate, and no turn of it is a held-out turn.
 - **`words_calibration_v1.json`.** Four or more phrasings of each of the tariff's 28 services, and
   of the two cards-guide rows. `gold.rows` says which row a phrasing is about, so that a phrasing
   the lookup cannot place is seen. It is not scored and takes no part in any gate.

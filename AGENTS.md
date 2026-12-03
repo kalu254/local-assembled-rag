@@ -37,6 +37,7 @@ public tariff poster with its provenance recorded.
 |---|---|
 | Language | Python 3.13. One Poetry project and one `.venv` per app |
 | Knowledge service | `apps/rag`: FastAPI, uvicorn, httpx, pdfplumber, PyMuPDF, psycopg2 |
+| Assistant host | `apps/assistant`: the `mcp` SDK's client pinned at 2.3.0, Starlette, uvicorn, httpx2. The model is `qwen2.5:7b-instruct-q8_0` through Ollama |
 | Tool door | `apps/tools`: the `mcp` SDK pinned at 2.3.0, Starlette, uvicorn, httpx2, PyJWT. Read [apps/tools/NOTES.md](apps/tools/NOTES.md) before changing it |
 | Models | Ollama on `127.0.0.1:11434`: `nomic-embed-text` (768 dimensions) for embedding, `qwen2.5:7b-instruct-q8_0` for generation, temperature 0 |
 | Storage | pgvector on Postgres 16, from `infra/docker-compose.yml`, on `127.0.0.1:5434` |
@@ -59,6 +60,9 @@ Run from the repository root.
 | `make tools` | Serves the tool door on `127.0.0.1:8002`, from `apps/tools/.env` |
 | `make check-tools` | Checks the door without calling a tool. Expect 200, 401, 401, 200; a step that cannot run says so |
 | `make compare-tools` | Every call in the backend's oracle, through the door and to the plain API, compared. Prints counts and ids |
+| `make assistant` | Serves the assistant host on `127.0.0.1:8003`, from `apps/assistant/.env` |
+| `make check-assistant` | Checks the host's auth without asking a question. Expect 200, 401, 401, 400 |
+| `cd apps/assistant && .venv/bin/python -m pytest -q` | Runs the host's tests. Scripted model, fake door, no socket |
 | `cd apps/tools && .venv/bin/python -m pytest -q` | Runs the tool door's tests. No network, no model |
 | `curl -s http://127.0.0.1:8001/health` | Says which commit and which settings are being served. The door's is on 8002 |
 

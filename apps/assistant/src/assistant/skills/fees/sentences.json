@@ -1,0 +1,32 @@
+{
+ "_about": "Every sentence the host can say that is not a row's own words. No figure and no digit is in this file, and a test checks that. The user approves the wording before a registered run.",
+ "fee_row": "{service}, {label}: {fee}.",
+ "fee_row_no_label": "{service}: {fee}.",
+ "fee_condition": "Condition: {condition}.",
+ "not_listed": "I can't find \"{said}\" in Mula's tariff.",
+ "not_listed_nothing_said": "I can't find that in Mula's tariff.",
+ "not_listed_listed": "What is listed: {listed}.",
+ "clarify": "Did you mean {candidates}?",
+ "clarify_join": " or ",
+ "needs_input": "I need the {field} to look that up.",
+ "fields": {
+  "service": "service",
+  "amount": "amount",
+  "account_type": "account type",
+  "provider": "wallet or bank",
+  "country": "country"
+ },
+ "not_available": {
+  "outside_scope": "Mula's tariff does not cover that.",
+  "amount_out_of_range": "That amount is outside what this service covers.",
+  "provider_not_supported": "That wallet or bank is not supported for this service.",
+  "over_cap": "That amount is over the limit for this service.",
+  "_other": "That is not available."
+ },
+ "not_available_rows": "What it does cover:",
+ "list_join": ", ",
+ "no_lookup": "I can look up Mula's fees, charges and transfer limits. What would you like to know the cost of?",
+ "lookup_not_made": "I couldn't look that up from how it was worded. Could you say what you want to do or pay for?",
+ "out_of_time": "That took too long to look up. Please ask again.",
+ "out_of_steps": "I couldn't finish looking that up. Please ask again in a shorter question."
+}
