@@ -1,6 +1,7 @@
 # What the host says in its own words
 
-For the user's approval before the M2a run (R-065). Every sentence here is in
+Approved by the user on 3 December 2026, as `sentences.json` holds them at `9af27db`. A sentence
+added or reworded after that is approved again. Every sentence here is in
 `src/assistant/skills/fees/sentences.json`, and the host says no other sentence of its own. A
 figure appears only inside a row's own words, which come from the fee service; no sentence
 below holds one, and a test checks that.
@@ -35,11 +36,10 @@ Examples, each the whole answer:
 >
 > Card replacement (lost, stolen or damaged): KES 700.
 
-> What is the monthly maintenance fee on a Mula Plus account? *(my own question; no calibration
-> question returned a row with a condition)*
->
-> Monthly maintenance, Mula Plus: KES 150.
-> Condition: waived at KES 20,000 average balance.
+An example of the `Condition:` line follows. The only row with a condition is the monthly fee
+on Mula Plus, and the calibration question about it, WC-002, is not answered by the fee service
+yet. Its turn is added here when it is. The example that stood here until 3 December 2026 was a
+question of the session's own, and was taken out.
 
 The amount the customer asked about is not said back. The band says which amounts the fee is for.
 
@@ -99,8 +99,8 @@ No turn on the day gave the other five.
 
 | Sentence | When |
 |---|---|
-| `I can look up Mula's fees, charges and transfer limits. What would you like to know the cost of?` | No lookup was asked for. The model's own sentence is never sent in such a turn |
-| `I couldn't look that up from how it was worded. Could you say what you want to do or pay for?` | The model asked for a lookup, and the host could make none: its words were not the customer's |
+| `I can look up Mula's fees, charges and transfer limits. What would you like to know the cost of?` | No lookup was asked for |
+| `I couldn't look that up from how it was worded. Could you say what you want to do or pay for?` | The model asked for a lookup, and the host could make none: its words were not the customer's. The turn ends when the model asks for the same again |
 | `That took too long to look up. Please ask again.` | The turn ran out of time |
 | `I couldn't finish looking that up. Please ask again in a shorter question.` | The turn ran out of steps |
 
@@ -120,7 +120,8 @@ follow-up scenarios worse, so it was not kept.
 
 ## Not the host's words
 
-- The model's own sentence, when a lookup is behind it and it holds no currency amount and no
-  percentage. It follows the blocks.
+- No sentence of the model's is sent in the first version (the user, 3 December 2026; contract
+  §11.26). An answer is the lines above and nothing else. What the model writes is counted and
+  never logged.
 - A failed turn has no sentence: it is one `failed` line with a code, and what the customer is
   told then is `experience-service`'s.

@@ -22,6 +22,7 @@ _CODE = re.compile(r"^[a-z_]{1,40}$")
 _ROW_ID = re.compile(r"^[A-Za-z0-9._/-]{1,120}$")
 _OUTCOMES = frozenset({"answered", "clarify", "not_available", "not_listed", "refused", "handoff"})
 _BOUNDS = frozenset({"model_calls", "tool_calls", "seconds"})
+_ENDED = frozenset({"repeated_lookup"})
 
 
 def configure() -> None:
@@ -64,16 +65,17 @@ def turn(*, correlation: str, profile: str, events: list[dict[str, Any]]) -> Non
     dropped = stats.get("args_dropped")
     log.info(
         "turn correlation_id=%s profile=%s outcome=%s model_calls=%d tool_calls=%d blocks=%d rows=%d row_ids=%s "
-        "args_dropped=%d calls_dropped=%d prose=%d prose_dropped=%d price_words=%d bound=%s "
+        "args_dropped=%d calls_dropped=%d model_sentences=%d sentence_figure=%d price_words=%d bound=%s ended=%s "
         "prompt_tokens=%d completion_tokens=%d ms=%d",
         correlation_id(correlation), profile, outcome if outcome in _OUTCOMES else "-",
         _int(stats.get("model_calls")), _int(stats.get("tool_calls")),
         sum(1 for event in events if event.get("type") == "block"), len(rows), ",".join(rows) or "-",
         (len(dropped) if isinstance(dropped, list) else 0) + _int(stats.get("args_dropped_unlisted")),
-        _int(stats.get("calls_dropped")), sum(1 for event in events if event.get("type") == "prose"),
-        int(bool(stats.get("prose_dropped"))),
+        _int(stats.get("calls_dropped")), _int(stats.get("model_sentences")),
+        int(stats.get("model_sentence_figure") is True),
         len(stats.get("price_words")) if isinstance(stats.get("price_words"), list) else 0,
         stats.get("bound") if stats.get("bound") in _BOUNDS else "-",
+        stats.get("ended") if stats.get("ended") in _ENDED else "-",
         _int(stats.get("prompt_tokens")), _int(stats.get("completion_tokens")), _int(stats.get("ms")),
     )
 

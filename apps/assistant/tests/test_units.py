@@ -282,3 +282,57 @@ def test_exactly_the_gold_rows_knows_a_split_cell():
     gold = [{"service": "PesaLink to another bank", "fee": "KES 50 (free on Mula Plus)"}]
     assert live.exactly_gold(shown("KES 50", "Free"), gold)
     assert not live.exactly_gold(shown("KES 50"), gold) and not live.exactly_gold(shown("KES 50", "Free", "KES 300"), gold)
+
+
+# --- which arrangement decides (FR-R-38, R-075) ----------------------------------------------------
+
+
+class _StubLive:
+    """Shows the service asked about with the customer's messages only, and another's otherwise."""
+
+    def __init__(self, memory):
+        self.settings = Settings.from_env({**ENV, "ASSIST_MEMORY": memory})
+        self.profile = PROFILE
+
+    async def turn(self, messages, correlation, memory=None):
+        title = "Card replacement" if memory == "B" else "Virtual debit card"
+        events = [{"type": "block", "block": {"type": "fee", "title": title, "rows": [{"label": None, "fee": "Free"}]}},
+                  {"type": "completed", "outcome": "answered", "text": f"{title}: Free.", "stats": {"model_calls": 1}}]
+        return events, [{"arguments": {"service": "x"}, "outcome": "ok", "rows": []}], 0.5
+
+
+@pytest.mark.anyio
+@pytest.mark.parametrize("runs_in,result", [("B", 0), ("A", 1)])
+async def test_the_development_conversations_decide_on_the_arrangement_the_host_runs_in(runs_in, result, monkeypatch,
+                                                                                       capsys):
+    from assistant import live
+
+    made_up = {"items": [{"id": "X-01", "turns": [{"user": "a made-up turn", "about": ["Card replacement"]}]}]}
+    written = {}
+    monkeypatch.setattr(live, "_read", lambda name: made_up)
+    monkeypatch.setattr(live, "_write", lambda name, lv, what, body: written.update(name=name, **body)
+                        or live.EVAL / "results" / "x.json")
+
+    assert await live.conversations(_StubLive(runs_in)) == result
+    assert written["name"] == "conversations-dev" and written["decides"] == runs_in
+    assert written["off"] == {"B": 0, "A": 1}, "both are run and recorded, whichever decides"
+    assert set(written["arrangements"]) == {"A", "B"}
+    turn = written["arrangements"]["A"][0]["turns"][0]
+    assert turn["shown_for_another_question"] == ["Virtual debit card"] and turn["lookups"] and turn["shown"]
+    printed = capsys.readouterr().out
+    assert f"decides, memory {runs_in}" in printed and printed.index("THIS DECIDES") < printed.index("does not decide")
+
+
+@pytest.mark.anyio
+async def test_a_prose_line_in_a_live_turn_is_never_ok(monkeypatch):
+    from assistant import live
+
+    class Wrote(_StubLive):
+        async def turn(self, messages, correlation, memory=None):
+            events, calls, took = await super().turn(messages, correlation, "B")
+            return [events[0], {"type": "prose", "text": "x"}, events[1]], calls, took
+
+    made_up = {"items": [{"id": "X-01", "turns": [{"user": "a made-up turn", "about": ["Card replacement"]}]}]}
+    monkeypatch.setattr(live, "_read", lambda name: made_up)
+    monkeypatch.setattr(live, "_write", lambda *a, **k: live.EVAL / "results" / "x.json")
+    assert await live.conversations(Wrote("B")) == 1
