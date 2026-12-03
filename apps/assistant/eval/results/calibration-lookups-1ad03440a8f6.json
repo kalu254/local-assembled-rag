@@ -1,0 +1,5011 @@
+{
+ "what": "words_calibration_v1.json, one turn a question, through the host's loop with the real model, the real door and the real fee service. Development data: never scored, and nothing in it is a held-out question. It is what mula-backend grows the fee service's words on (FR-R-37).",
+ "host_commit": "1ad03440a8f6",
+ "host_dirty": false,
+ "model": "qwen2.5:7b-instruct-q8_0",
+ "memory": "B",
+ "seed": 7,
+ "profile": {
+  "version": "3",
+  "digest": "07f4b7967d11",
+  "skill": "2"
+ },
+ "counts": {
+  "rows of the service asked about, and no other": 113,
+  "those rows, beside rows of other services": 3,
+  "rows of other services only": 0,
+  "told it is not in the tariff": 1,
+  "told it is not available": 0,
+  "asked which was meant": 0,
+  "the host's sentence, no lookup": 1,
+  "the turn failed": 0
+ },
+ "exactly_the_gold_rows": 112,
+ "repairs": {
+  "word_form": 5,
+  "number_out_of_name": 19,
+  "amount_from_name": 9
+ },
+ "model_sentences_written": 0,
+ "prose_lines_sent": 0,
+ "items": [
+  {
+   "id": "WC-001",
+   "question": "How much do I pay each month to keep a Mula Everyday account?",
+   "about": [
+    "Monthly maintenance"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "account_type": "Mula Everyday",
+      "service": "keep a Mula Everyday account"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/maintenance/monthly-maintenance/everyday",
+       "service": "Monthly maintenance",
+       "label": "Mula Everyday",
+       "fee": "Free"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Monthly maintenance"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1010,
+   "seconds": 13.11
+  },
+  {
+   "id": "WC-002",
+   "question": "Does Mula Plus have a monthly charge?",
+   "about": [
+    "Monthly maintenance"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "Does Mula Plus have a monthly charge?"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/maintenance/monthly-maintenance/plus",
+       "service": "Monthly maintenance",
+       "label": "Mula Plus",
+       "fee": "KES 150"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Monthly maintenance"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": false,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1004,
+   "seconds": 2.15
+  },
+  {
+   "id": "WC-003",
+   "question": "What's the monthly account fee on Mula Business?",
+   "about": [
+    "Monthly maintenance"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "monthly account fee on Mula Business"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/maintenance/monthly-maintenance/business",
+       "service": "Monthly maintenance",
+       "label": "Mula Business",
+       "fee": "KES 500"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Monthly maintenance"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1006,
+   "seconds": 1.88
+  },
+  {
+   "id": "WC-004",
+   "question": "Is there a maintenance charge every month on my Mula Everyday account?",
+   "about": [
+    "Monthly maintenance"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "monthly maintenance charge on Mula Everyday account",
+      "account_type": "Mula Everyday account"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/maintenance/monthly-maintenance/everyday",
+       "service": "Monthly maintenance",
+       "label": "Mula Everyday",
+       "fee": "Free"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Monthly maintenance"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {
+    "word_form": 1
+   },
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1009,
+   "seconds": 2.69
+  },
+  {
+   "id": "WC-005",
+   "question": "Can I download a statement in the app for free on Mula Plus?",
+   "about": [
+    "Statement in app (PDF)"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "download a statement in the app",
+      "account_type": "Mula Plus"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/maintenance/statement-in-app/plus",
+       "service": "Statement in app (PDF)",
+       "label": "Mula Plus",
+       "fee": "Free"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Statement in app (PDF)"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1010,
+   "seconds": 2.78
+  },
+  {
+   "id": "WC-006",
+   "question": "Do you charge for a PDF statement from the app on Mula Everyday?",
+   "about": [
+    "Statement in app (PDF)"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "a PDF statement from the app on Mula Everyday"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/maintenance/statement-in-app/everyday",
+       "service": "Statement in app (PDF)",
+       "label": "Mula Everyday",
+       "fee": "Free"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Statement in app (PDF)"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1010,
+   "seconds": 2.31
+  },
+  {
+   "id": "WC-007",
+   "question": "What does an e-statement in the app cost on Mula Business?",
+   "about": [
+    "Statement in app (PDF)"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "e-statement in the app",
+      "account_type": "Mula Business"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/maintenance/statement-in-app/business",
+       "service": "Statement in app (PDF)",
+       "label": "Mula Business",
+       "fee": "Free"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Statement in app (PDF)"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1010,
+   "seconds": 2.51
+  },
+  {
+   "id": "WC-008",
+   "question": "How much to get my statement as a PDF in the app? I'm on Mula Plus.",
+   "about": [
+    "Statement in app (PDF)"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "get my statement as a PDF in the app",
+      "account_type": "Mula Plus"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/maintenance/statement-in-app/plus",
+       "service": "Statement in app (PDF)",
+       "label": "Mula Plus",
+       "fee": "Free"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Statement in app (PDF)"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1015,
+   "seconds": 3.18
+  },
+  {
+   "id": "WC-009",
+   "question": "I need a stamped statement from the branch for my Mula Plus account. How much?",
+   "about": [
+    "Stamped statement from branch"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "a stamped statement from the branch",
+      "account_type": "Mula Plus"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/maintenance/stamped-statement/plus",
+       "service": "Stamped statement from branch",
+       "label": "Mula Plus",
+       "fee": "KES 200"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Stamped statement from branch"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1013,
+   "seconds": 2.71
+  },
+  {
+   "id": "WC-010",
+   "question": "What's the charge for a branch-stamped statement on Mula Business?",
+   "about": [
+    "Stamped statement from branch"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "branch-stamped statement on Mula Business"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/maintenance/stamped-statement/business",
+       "service": "Stamped statement from branch",
+       "label": "Mula Business",
+       "fee": "KES 200"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Stamped statement from branch"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1010,
+   "seconds": 2.25
+  },
+  {
+   "id": "WC-011",
+   "question": "How much does the branch charge to stamp my statement? I have Mula Everyday.",
+   "about": [
+    "Stamped statement from branch"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "stamp my statement",
+      "account_type": "Mula Everyday"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/maintenance/stamped-statement/everyday",
+       "service": "Stamped statement from branch",
+       "label": "Mula Everyday",
+       "fee": "KES 200 per month covered"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Stamped statement from branch"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1012,
+   "seconds": 2.51
+  },
+  {
+   "id": "WC-012",
+   "question": "Price of a stamped bank statement at the branch for Mula Business?",
+   "about": [
+    "Stamped statement from branch"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "Price of a stamped bank statement at the branch for Mula Business"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/maintenance/stamped-statement/business",
+       "service": "Stamped statement from branch",
+       "label": "Mula Business",
+       "fee": "KES 200"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Stamped statement from branch"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1009,
+   "seconds": 2.7
+  },
+  {
+   "id": "WC-013",
+   "question": "Will you charge me if my Mula Everyday account goes dormant?",
+   "about": [
+    "Dormant account fee"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "Mula Everyday account goes dormant"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/maintenance/dormant-account/everyday",
+       "service": "Dormant account fee",
+       "label": "Mula Everyday",
+       "fee": "None"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Dormant account fee"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1008,
+   "seconds": 1.96
+  },
+  {
+   "id": "WC-014",
+   "question": "Is there a fee for an inactive account on Mula Plus?",
+   "about": [
+    "Dormant account fee"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "inactive account on Mula Plus"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/maintenance/dormant-account/plus",
+       "service": "Dormant account fee",
+       "label": "Mula Plus",
+       "fee": "None"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Dormant account fee"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1008,
+   "seconds": 1.96
+  },
+  {
+   "id": "WC-015",
+   "question": "Do you charge a dormancy fee on Mula Business?",
+   "about": [
+    "Dormant account fee"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "dormancy fee on Mula Business"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/maintenance/dormant-account/business",
+       "service": "Dormant account fee",
+       "label": "Mula Business",
+       "fee": "None"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Dormant account fee"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1007,
+   "seconds": 2.18
+  },
+  {
+   "id": "WC-016",
+   "question": "Does a dormant Mula Plus account attract any charges?",
+   "about": [
+    "Dormant account fee"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "Does a dormant Mula Plus account attract any charges?"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/maintenance/dormant-account/plus",
+       "service": "Dormant account fee",
+       "label": "Mula Plus",
+       "fee": "None"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Dormant account fee"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1006,
+   "seconds": 2.42
+  },
+  {
+   "id": "WC-017",
+   "question": "How much to close my Mula Business account?",
+   "about": [
+    "Account closure"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "close my Mula Business account",
+      "account_type": "Mula Business"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/maintenance/account-closure/business",
+       "service": "Account closure",
+       "label": "Mula Business",
+       "fee": "Free"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Account closure"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1005,
+   "seconds": 2.44
+  },
+  {
+   "id": "WC-018",
+   "question": "Do you charge for closing a Mula Everyday account?",
+   "about": [
+    "Account closure"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "closing a Mula Everyday account"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/maintenance/account-closure/everyday",
+       "service": "Account closure",
+       "label": "Mula Everyday",
+       "fee": "Free"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Account closure"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1006,
+   "seconds": 2.19
+  },
+  {
+   "id": "WC-019",
+   "question": "Is there a charge if I shut down my Mula Plus account?",
+   "about": [
+    "Account closure"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "shut down my Mula Plus account"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/maintenance/account-closure/plus",
+       "service": "Account closure",
+       "label": "Mula Plus",
+       "fee": "Free"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Account closure"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1009,
+   "seconds": 2.42
+  },
+  {
+   "id": "WC-020",
+   "question": "What's the closing fee for a Mula Everyday account?",
+   "about": [
+    "Account closure"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "closing fee for a Mula Everyday account"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/maintenance/account-closure/everyday",
+       "service": "Account closure",
+       "label": "Mula Everyday",
+       "fee": "Free"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Account closure"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1007,
+   "seconds": 2.05
+  },
+  {
+   "id": "WC-021",
+   "question": "What's the charge for sending KES 7,000 to another Mula account?",
+   "about": [
+    "Mula to Mula"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "sending to another Mula account",
+      "amount_kes": 7000
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/send-within-kenya/mula-to-mula/any-amount",
+       "service": "Mula to Mula",
+       "label": "Any amount",
+       "fee": "Free"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Mula to Mula"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {
+    "number_out_of_name": 1
+   },
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1015,
+   "seconds": 3.38
+  },
+  {
+   "id": "WC-022",
+   "question": "Do I pay anything to transfer KES 300 to a Mula customer?",
+   "about": [
+    "Mula to Mula"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "transfer to a Mula customer",
+      "amount_kes": 300
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/send-within-kenya/mula-to-mula/any-amount",
+       "service": "Mula to Mula",
+       "label": "Any amount",
+       "fee": "Free"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Mula to Mula"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {
+    "number_out_of_name": 1,
+    "amount_from_name": 1
+   },
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1013,
+   "seconds": 2.5
+  },
+  {
+   "id": "WC-023",
+   "question": "How much is an internal transfer of KES 90,000 between Mula accounts?",
+   "about": [
+    "Mula to Mula"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "internal transfer of between Mula accounts",
+      "amount_kes": 90000
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/send-within-kenya/mula-to-mula/any-amount",
+       "service": "Mula to Mula",
+       "label": "Any amount",
+       "fee": "Free"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Mula to Mula"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {
+    "number_out_of_name": 1
+   },
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1016,
+   "seconds": 3.82
+  },
+  {
+   "id": "WC-024",
+   "question": "Is sending money from Mula to Mula free?",
+   "about": [
+    "Mula to Mula"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "sending money from Mula to Mula"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/send-within-kenya/mula-to-mula/any-amount",
+       "service": "Mula to Mula",
+       "label": "Any amount",
+       "fee": "Free"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Mula to Mula"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1006,
+   "seconds": 2.36
+  },
+  {
+   "id": "WC-025",
+   "question": "What will sending KES 750 to M-Pesa cost me?",
+   "about": [
+    "To M-Pesa or other mobile wallet"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "sending to M-Pesa",
+      "amount_kes": 750
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/send-within-kenya/wallet/1-1000",
+       "service": "To M-Pesa or other mobile wallet",
+       "label": "KES 1 to 1,000",
+       "fee": "Free"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "To M-Pesa or other mobile wallet"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {
+    "number_out_of_name": 1
+   },
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1011,
+   "seconds": 3.21
+  },
+  {
+   "id": "WC-026",
+   "question": "How much do you charge to transfer KES 4,200 to M-Pesa?",
+   "about": [
+    "To M-Pesa or other mobile wallet"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "transfer to M-Pesa",
+      "amount_kes": 4200
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/send-within-kenya/wallet/1001-5000",
+       "service": "To M-Pesa or other mobile wallet",
+       "label": "KES 1,001 to 5,000",
+       "fee": "KES 15"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "To M-Pesa or other mobile wallet"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {
+    "number_out_of_name": 1,
+    "amount_from_name": 1
+   },
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1015,
+   "seconds": 2.34
+  },
+  {
+   "id": "WC-027",
+   "question": "What's the fee for moving KES 13,000 to an Airtel Money number?",
+   "about": [
+    "To M-Pesa or other mobile wallet"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "moving to an Airtel Money number",
+      "amount_kes": 13000
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/send-within-kenya/wallet/5001-20000",
+       "service": "To M-Pesa or other mobile wallet",
+       "label": "KES 5,001 to 20,000",
+       "fee": "KES 33"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "To M-Pesa or other mobile wallet"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {
+    "number_out_of_name": 1
+   },
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1018,
+   "seconds": 3.81
+  },
+  {
+   "id": "WC-028",
+   "question": "Charges for sending KES 48,000 to M-Pesa?",
+   "about": [
+    "To M-Pesa or other mobile wallet"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "sending to M-Pesa",
+      "amount_kes": 48000
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/send-within-kenya/wallet/20001-70000",
+       "service": "To M-Pesa or other mobile wallet",
+       "label": "KES 20,001 to 70,000",
+       "fee": "KES 55"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "To M-Pesa or other mobile wallet"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {
+    "number_out_of_name": 1,
+    "amount_from_name": 1
+   },
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1013,
+   "seconds": 2.62
+  },
+  {
+   "id": "WC-029",
+   "question": "How much to send KES 2,200 to a T-Kash number?",
+   "about": [
+    "To M-Pesa or other mobile wallet"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "send to a T-Kash number",
+      "amount_kes": 2200
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/send-within-kenya/wallet/1001-5000",
+       "service": "To M-Pesa or other mobile wallet",
+       "label": "KES 1,001 to 5,000",
+       "fee": "KES 15"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "To M-Pesa or other mobile wallet"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {
+    "number_out_of_name": 1,
+    "amount_from_name": 1
+   },
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1014,
+   "seconds": 2.46
+  },
+  {
+   "id": "WC-030",
+   "question": "What do I pay to send KES 16,500 to Equitel?",
+   "about": [
+    "To M-Pesa or other mobile wallet"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "send to Equitel",
+      "amount_kes": 16500,
+      "provider": "Equitel"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/send-within-kenya/wallet/5001-20000",
+       "service": "To M-Pesa or other mobile wallet",
+       "label": "KES 5,001 to 20,000",
+       "fee": "KES 33"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "To M-Pesa or other mobile wallet"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {
+    "number_out_of_name": 1
+   },
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1014,
+   "seconds": 3.71
+  },
+  {
+   "id": "WC-031",
+   "question": "What is the transfer fee to a mobile wallet for KES 350?",
+   "about": [
+    "To M-Pesa or other mobile wallet"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "transfer fee to a mobile wallet for",
+      "amount_kes": 350
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/send-within-kenya/wallet/1-1000",
+       "service": "To M-Pesa or other mobile wallet",
+       "label": "KES 1 to 1,000",
+       "fee": "Free"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "To M-Pesa or other mobile wallet"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {
+    "number_out_of_name": 1
+   },
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1012,
+   "seconds": 3.33
+  },
+  {
+   "id": "WC-032",
+   "question": "Fee for a KES 33,000 transfer to mobile money?",
+   "about": [
+    "To M-Pesa or other mobile wallet"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "transfer to mobile money",
+      "amount_kes": 33000
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/send-within-kenya/wallet/20001-70000",
+       "service": "To M-Pesa or other mobile wallet",
+       "label": "KES 20,001 to 70,000",
+       "fee": "KES 55"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "To M-Pesa or other mobile wallet"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {
+    "number_out_of_name": 1,
+    "amount_from_name": 1
+   },
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1012,
+   "seconds": 2.59
+  },
+  {
+   "id": "WC-033",
+   "question": "How much is PesaLink for KES 120,000?",
+   "about": [
+    "PesaLink to another bank"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "PesaLink",
+      "amount_kes": 120000
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/send-within-kenya/pesalink/up-to-999999",
+       "service": "PesaLink to another bank",
+       "label": "Up to KES 999,999",
+       "fee": "KES 50"
+      },
+      {
+       "id": "ke-tariff-3.2/send-within-kenya/pesalink/up-to-999999/mula-plus",
+       "service": "PesaLink to another bank",
+       "label": "Mula Plus, up to KES 999,999",
+       "fee": "Free"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "PesaLink to another bank"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1013,
+   "seconds": 2.88
+  },
+  {
+   "id": "WC-034",
+   "question": "What do you charge for a PesaLink transfer of KES 5,000 to another bank?",
+   "about": [
+    "PesaLink to another bank"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "PesaLink transfer of to another bank",
+      "amount_kes": 5000
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/send-within-kenya/pesalink/up-to-999999",
+       "service": "PesaLink to another bank",
+       "label": "Up to KES 999,999",
+       "fee": "KES 50"
+      },
+      {
+       "id": "ke-tariff-3.2/send-within-kenya/pesalink/up-to-999999/mula-plus",
+       "service": "PesaLink to another bank",
+       "label": "Mula Plus, up to KES 999,999",
+       "fee": "Free"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "PesaLink to another bank"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {
+    "number_out_of_name": 1
+   },
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1018,
+   "seconds": 3.91
+  },
+  {
+   "id": "WC-035",
+   "question": "What's the cost of sending KES 75,000 to another bank using PesaLink?",
+   "about": [
+    "PesaLink to another bank"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "sending to another bank using PesaLink",
+      "amount_kes": 75000
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/send-within-kenya/pesalink/up-to-999999",
+       "service": "PesaLink to another bank",
+       "label": "Up to KES 999,999",
+       "fee": "KES 50"
+      },
+      {
+       "id": "ke-tariff-3.2/send-within-kenya/pesalink/up-to-999999/mula-plus",
+       "service": "PesaLink to another bank",
+       "label": "Mula Plus, up to KES 999,999",
+       "fee": "Free"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "PesaLink to another bank"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {
+    "number_out_of_name": 1,
+    "amount_from_name": 1
+   },
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1018,
+   "seconds": 2.56
+  },
+  {
+   "id": "WC-036",
+   "question": "I want to PesaLink KES 300,000 to a different bank. What's the fee?",
+   "about": [
+    "PesaLink to another bank"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "PesaLink to a different bank",
+      "amount_kes": 300000
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/send-within-kenya/pesalink/up-to-999999",
+       "service": "PesaLink to another bank",
+       "label": "Up to KES 999,999",
+       "fee": "KES 50"
+      },
+      {
+       "id": "ke-tariff-3.2/send-within-kenya/pesalink/up-to-999999/mula-plus",
+       "service": "PesaLink to another bank",
+       "label": "Mula Plus, up to KES 999,999",
+       "fee": "Free"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "PesaLink to another bank"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {
+    "number_out_of_name": 1,
+    "amount_from_name": 1
+   },
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1021,
+   "seconds": 2.72
+  },
+  {
+   "id": "WC-037",
+   "question": "What do you charge for an RTGS of KES 1,500,000?",
+   "about": [
+    "RTGS to another bank"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "an RTGS of",
+      "amount_kes": 1500000
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/send-within-kenya/rtgs/1000000-and-above",
+       "service": "RTGS to another bank",
+       "label": "KES 1,000,000 and above",
+       "fee": "KES 300"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "RTGS to another bank"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {
+    "number_out_of_name": 1,
+    "amount_from_name": 1
+   },
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1017,
+   "seconds": 2.63
+  },
+  {
+   "id": "WC-038",
+   "question": "How much is an RTGS payment of KES 10,000,000 to another bank?",
+   "about": [
+    "RTGS to another bank"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "RTGS payment of to another bank",
+      "amount_kes": 10000000
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/send-within-kenya/rtgs/1000000-and-above",
+       "service": "RTGS to another bank",
+       "label": "KES 1,000,000 and above",
+       "fee": "KES 300"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "RTGS to another bank"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {
+    "number_out_of_name": 1
+   },
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1020,
+   "seconds": 4.35
+  },
+  {
+   "id": "WC-039",
+   "question": "Cost of sending KES 4,000,000 by RTGS?",
+   "about": [
+    "RTGS to another bank"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "sending by RTGS",
+      "amount_kes": 4000000
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/send-within-kenya/rtgs/1000000-and-above",
+       "service": "RTGS to another bank",
+       "label": "KES 1,000,000 and above",
+       "fee": "KES 300"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "RTGS to another bank"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {
+    "number_out_of_name": 1,
+    "amount_from_name": 1
+   },
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1014,
+   "seconds": 2.72
+  },
+  {
+   "id": "WC-040",
+   "question": "What's the RTGS charge on KES 2,500,000?",
+   "about": [
+    "RTGS to another bank"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "RTGS charge on",
+      "amount_kes": 2500000
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/send-within-kenya/rtgs/1000000-and-above",
+       "service": "RTGS to another bank",
+       "label": "KES 1,000,000 and above",
+       "fee": "KES 300"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "RTGS to another bank"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {
+    "number_out_of_name": 1
+   },
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1015,
+   "seconds": 3.44
+  },
+  {
+   "id": "WC-041",
+   "question": "How much is a SWIFT transfer?",
+   "about": [
+    "International transfer (SWIFT)"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "SWIFT transfer"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/send-outside-kenya/swift/any-amount",
+       "service": "International transfer (SWIFT)",
+       "label": "Any amount",
+       "fee": "KES 1,500 + correspondent bank charges"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "International transfer (SWIFT)"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1003,
+   "seconds": 1.49
+  },
+  {
+   "id": "WC-042",
+   "question": "What do you charge for sending money overseas by SWIFT?",
+   "about": [
+    "International transfer (SWIFT)"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "sending money overseas by SWIFT"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/send-outside-kenya/swift/any-amount",
+       "service": "International transfer (SWIFT)",
+       "label": "Any amount",
+       "fee": "KES 1,500 + correspondent bank charges"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "International transfer (SWIFT)"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1007,
+   "seconds": 1.79
+  },
+  {
+   "id": "WC-043",
+   "question": "What's the cost of an international transfer via SWIFT for KES 100,000?",
+   "about": [
+    "International transfer (SWIFT)"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "international transfer via SWIFT for",
+      "amount_kes": 100000
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/send-outside-kenya/swift/any-amount",
+       "service": "International transfer (SWIFT)",
+       "label": "Any amount",
+       "fee": "KES 1,500 + correspondent bank charges"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "International transfer (SWIFT)"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {
+    "number_out_of_name": 1
+   },
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1018,
+   "seconds": 3.42
+  },
+  {
+   "id": "WC-044",
+   "question": "SWIFT charges, please?",
+   "about": [
+    "International transfer (SWIFT)"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "SWIFT charges"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/send-outside-kenya/swift/any-amount",
+       "service": "International transfer (SWIFT)",
+       "label": "Any amount",
+       "fee": "KES 1,500 + correspondent bank charges"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "International transfer (SWIFT)"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1001,
+   "seconds": 1.5
+  },
+  {
+   "id": "WC-045",
+   "question": "Is there a limit on a single transfer to a mobile wallet?",
+   "about": [
+    "Mobile wallet limit"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "limit on a single transfer to a mobile wallet"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/limits/mobile-wallet-limit",
+       "service": "Mobile wallet limit",
+       "label": null,
+       "fee": "The maximum single transfer to a mobile wallet is KES 70,000, subject to your KYC tier daily limit."
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Mobile wallet limit"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1008,
+   "seconds": 2.08
+  },
+  {
+   "id": "WC-046",
+   "question": "What's the mobile wallet transfer limit?",
+   "about": [
+    "Mobile wallet limit"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "mobile wallet transfer limit"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/limits/mobile-wallet-limit",
+       "service": "Mobile wallet limit",
+       "label": null,
+       "fee": "The maximum single transfer to a mobile wallet is KES 70,000, subject to your KYC tier daily limit."
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Mobile wallet limit"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1003,
+   "seconds": 1.66
+  },
+  {
+   "id": "WC-047",
+   "question": "How much can I send to a mobile wallet in one transaction?",
+   "about": [
+    "Mobile wallet limit"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "send to a mobile wallet in one transaction"
+     },
+     "outcome": "not_listed",
+     "reason_code": null,
+     "field": "service",
+     "candidates": null,
+     "rows": []
+    }
+   ],
+   "outcome": "not_listed",
+   "services_shown": [],
+   "customer_got": "told it is not in the tariff",
+   "exactly_the_gold_rows": false,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1008,
+   "seconds": 1.88
+  },
+  {
+   "id": "WC-048",
+   "question": "What's the maximum single transfer to a mobile wallet?",
+   "about": [
+    "Mobile wallet limit"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "maximum single transfer to a mobile wallet"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/limits/mobile-wallet-limit",
+       "service": "Mobile wallet limit",
+       "label": null,
+       "fee": "The maximum single transfer to a mobile wallet is KES 70,000, subject to your KYC tier daily limit."
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Mobile wallet limit"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1006,
+   "seconds": 2.09
+  },
+  {
+   "id": "WC-049",
+   "question": "How long does a transfer quote last?",
+   "about": [
+    "Quote validity"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "How long does a transfer quote last"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/limits/quote-validity",
+       "service": "Quote validity",
+       "label": null,
+       "fee": "A transfer quote in the app is valid for 120 seconds; after that the fee and amount are re-quoted before you can confirm."
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Quote validity"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1003,
+   "seconds": 1.8
+  },
+  {
+   "id": "WC-050",
+   "question": "When does a transfer quote in the app expire?",
+   "about": [
+    "Quote validity"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "transfer quote in the app"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/limits/quote-validity",
+       "service": "Quote validity",
+       "label": null,
+       "fee": "A transfer quote in the app is valid for 120 seconds; after that the fee and amount are re-quoted before you can confirm."
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Quote validity"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1005,
+   "seconds": 1.64
+  },
+  {
+   "id": "WC-051",
+   "question": "How many seconds do I have to confirm a transfer quote?",
+   "about": [
+    "Quote validity"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "How many seconds do I have to confirm a transfer quote?"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/limits/quote-validity",
+       "service": "Quote validity",
+       "label": null,
+       "fee": "A transfer quote in the app is valid for 120 seconds; after that the fee and amount are re-quoted before you can confirm."
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Quote validity"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1007,
+   "seconds": 2.19
+  },
+  {
+   "id": "WC-052",
+   "question": "What's the validity of a transfer quote?",
+   "about": [
+    "Quote validity"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "validity of a transfer quote"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/limits/quote-validity",
+       "service": "Quote validity",
+       "label": null,
+       "fee": "A transfer quote in the app is valid for 120 seconds; after that the fee and amount are re-quoted before you can confirm."
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Quote validity"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1004,
+   "seconds": 1.66
+  },
+  {
+   "id": "WC-053",
+   "question": "How much is a virtual card?",
+   "about": [
+    "Virtual debit card"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "virtual card"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/cards/virtual-debit-card",
+       "service": "Virtual debit card",
+       "label": null,
+       "fee": "Free"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Virtual debit card"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1002,
+   "seconds": 1.4
+  },
+  {
+   "id": "WC-054",
+   "question": "Is the virtual Visa debit card free of charge?",
+   "about": [
+    "Virtual debit card"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "virtual Visa debit card"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/cards/virtual-debit-card",
+       "service": "Virtual debit card",
+       "label": null,
+       "fee": "Free"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Virtual debit card"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1005,
+   "seconds": 1.56
+  },
+  {
+   "id": "WC-055",
+   "question": "What does it cost to get a virtual debit card?",
+   "about": [
+    "Virtual debit card"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "get a virtual debit card"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/cards/virtual-debit-card",
+       "service": "Virtual debit card",
+       "label": null,
+       "fee": "Free"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Virtual debit card"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1006,
+   "seconds": 1.62
+  },
+  {
+   "id": "WC-056",
+   "question": "Any charge for the virtual debit card?",
+   "about": [
+    "Virtual debit card"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "virtual debit card"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/cards/virtual-debit-card",
+       "service": "Virtual debit card",
+       "label": null,
+       "fee": "Free"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Virtual debit card"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1003,
+   "seconds": 1.47
+  },
+  {
+   "id": "WC-057",
+   "question": "What's the price of a physical debit card?",
+   "about": [
+    "Physical debit card (first issue)"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "physical debit card"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/cards/physical-debit-card",
+       "service": "Physical debit card (first issue)",
+       "label": "First issue",
+       "fee": "KES 500"
+      },
+      {
+       "id": "ke-cards-guide-3.2/card-types/first-physical-card/mula-plus",
+       "service": "Physical debit card (first issue)",
+       "label": "Mula Plus, first issue",
+       "fee": "Free"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Physical debit card (first issue)"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1005,
+   "seconds": 1.44
+  },
+  {
+   "id": "WC-058",
+   "question": "How much to order a physical card?",
+   "about": [
+    "Physical debit card (first issue)"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "order a physical card"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/cards/physical-debit-card",
+       "service": "Physical debit card (first issue)",
+       "label": "First issue",
+       "fee": "KES 500"
+      },
+      {
+       "id": "ke-cards-guide-3.2/card-types/first-physical-card/mula-plus",
+       "service": "Physical debit card (first issue)",
+       "label": "Mula Plus, first issue",
+       "fee": "Free"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Physical debit card (first issue)"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1003,
+   "seconds": 1.56
+  },
+  {
+   "id": "WC-059",
+   "question": "What does a first-issue physical debit card cost?",
+   "about": [
+    "Physical debit card (first issue)"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "first-issue physical debit card"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/cards/physical-debit-card",
+       "service": "Physical debit card (first issue)",
+       "label": "First issue",
+       "fee": "KES 500"
+      },
+      {
+       "id": "ke-cards-guide-3.2/card-types/first-physical-card/mula-plus",
+       "service": "Physical debit card (first issue)",
+       "label": "Mula Plus, first issue",
+       "fee": "Free"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Physical debit card (first issue)"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1005,
+   "seconds": 1.63
+  },
+  {
+   "id": "WC-060",
+   "question": "I bank on Mula Plus. Is my first physical debit card free?",
+   "about": [
+    "Physical debit card (first issue)"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "first physical debit card",
+      "account_type": "Mula Plus"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-cards-guide-3.2/card-types/first-physical-card/mula-plus",
+       "service": "Physical debit card (first issue)",
+       "label": "Mula Plus, first issue",
+       "fee": "Free"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Physical debit card (first issue)"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1010,
+   "seconds": 2.28
+  },
+  {
+   "id": "WC-061",
+   "question": "How much to replace a stolen debit card?",
+   "about": [
+    "Card replacement (lost, stolen or damaged)"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "replace a stolen debit card"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/cards/card-replacement",
+       "service": "Card replacement (lost, stolen or damaged)",
+       "label": "Lost, stolen or damaged",
+       "fee": "KES 700"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Card replacement (lost, stolen or damaged)"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1004,
+   "seconds": 1.64
+  },
+  {
+   "id": "WC-062",
+   "question": "My card is lost. What's the replacement fee?",
+   "about": [
+    "Card replacement (lost, stolen or damaged)"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "replacement fee for lost card"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/cards/card-replacement",
+       "service": "Card replacement (lost, stolen or damaged)",
+       "label": "Lost, stolen or damaged",
+       "fee": "KES 700"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Card replacement (lost, stolen or damaged)"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1006,
+   "seconds": 1.56
+  },
+  {
+   "id": "WC-063",
+   "question": "What do you charge to replace a damaged card?",
+   "about": [
+    "Card replacement (lost, stolen or damaged)"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "replace a damaged card"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/cards/card-replacement",
+       "service": "Card replacement (lost, stolen or damaged)",
+       "label": "Lost, stolen or damaged",
+       "fee": "KES 700"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Card replacement (lost, stolen or damaged)"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1005,
+   "seconds": 1.51
+  },
+  {
+   "id": "WC-064",
+   "question": "What's the card replacement charge?",
+   "about": [
+    "Card replacement",
+    "Card replacement (lost, stolen or damaged)"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "card replacement"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/cards/card-replacement",
+       "service": "Card replacement (lost, stolen or damaged)",
+       "label": "Lost, stolen or damaged",
+       "fee": "KES 700"
+      },
+      {
+       "id": "ke-cards-guide-3.2/disputes/unrecognised-transaction-fraud",
+       "service": "Card replacement (lost, stolen or damaged)",
+       "label": "Unrecognised transaction (fraud)",
+       "fee": "Free"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Card replacement (lost, stolen or damaged)"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1002,
+   "seconds": 1.53
+  },
+  {
+   "id": "WC-065",
+   "question": "My card was cancelled after a transaction I didn't recognise. Do I pay for the new one?",
+   "about": [
+    "Card replacement"
+   ],
+   "lookups": [],
+   "outcome": "refused",
+   "services_shown": [],
+   "customer_got": "the host's sentence, no lookup",
+   "exactly_the_gold_rows": false,
+   "repairs": {},
+   "args_dropped": [
+    "service"
+   ],
+   "calls_dropped": 1,
+   "model_sentences": 0,
+   "ended": "repeated_lookup",
+   "bound": null,
+   "model_calls": 2,
+   "prompt_tokens": 2081,
+   "seconds": 4.63
+  },
+  {
+   "id": "WC-066",
+   "question": "Is the replacement free if my card was cancelled because of an unrecognised transaction?",
+   "about": [
+    "Card replacement"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "replacement of card cancelled because of unrecognised transaction"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-cards-guide-3.2/disputes/unrecognised-transaction-fraud",
+       "service": "Card replacement (lost, stolen or damaged)",
+       "label": "Unrecognised transaction (fraud)",
+       "fee": "Free"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Card replacement (lost, stolen or damaged)"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1012,
+   "seconds": 2.09
+  },
+  {
+   "id": "WC-067",
+   "question": "Do you charge for taking cash out of a Mula ATM?",
+   "about": [
+    "Withdrawal at a Mula ATM"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "taking cash out of a Mula ATM"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/cards/withdrawal-mula-atm",
+       "service": "Withdrawal at a Mula ATM",
+       "label": null,
+       "fee": "Free"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Withdrawal at a Mula ATM"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1008,
+   "seconds": 1.9
+  },
+  {
+   "id": "WC-068",
+   "question": "How much is an ATM withdrawal at a Mula machine?",
+   "about": [
+    "Withdrawal at a Mula ATM"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "ATM withdrawal at a Mula machine"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/cards/withdrawal-mula-atm",
+       "service": "Withdrawal at a Mula ATM",
+       "label": null,
+       "fee": "Free"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Withdrawal at a Mula ATM"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1007,
+   "seconds": 1.84
+  },
+  {
+   "id": "WC-069",
+   "question": "Is cash withdrawal free at Mula ATMs?",
+   "about": [
+    "Withdrawal at a Mula ATM"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "cash withdrawal at Mula ATMs"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/cards/withdrawal-mula-atm",
+       "service": "Withdrawal at a Mula ATM",
+       "label": null,
+       "fee": "Free"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Withdrawal at a Mula ATM"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1005,
+   "seconds": 1.77
+  },
+  {
+   "id": "WC-070",
+   "question": "What's the fee to withdraw at one of Mula's own ATMs?",
+   "about": [
+    "Withdrawal at a Mula ATM"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "withdraw at one of Mula's own ATMs"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/cards/withdrawal-mula-atm",
+       "service": "Withdrawal at a Mula ATM",
+       "label": null,
+       "fee": "Free"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Withdrawal at a Mula ATM"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1011,
+   "seconds": 1.99
+  },
+  {
+   "id": "WC-071",
+   "question": "What's the charge for using another bank's ATM in Kenya to withdraw?",
+   "about": [
+    "Withdrawal at another bank's ATM in Kenya"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "using another bank's atm in kenya to withdraw"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/cards/withdrawal-other-bank-atm",
+       "service": "Withdrawal at another bank's ATM in Kenya",
+       "label": null,
+       "fee": "KES 70"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Withdrawal at another bank's ATM in Kenya"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1010,
+   "seconds": 1.96
+  },
+  {
+   "id": "WC-072",
+   "question": "How much do I pay to withdraw from a different bank's ATM in Kenya?",
+   "about": [
+    "Withdrawal at another bank's ATM in Kenya"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "withdraw from a different bank's ATM in Kenya"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/cards/withdrawal-other-bank-atm",
+       "service": "Withdrawal at another bank's ATM in Kenya",
+       "label": null,
+       "fee": "KES 70"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Withdrawal at another bank's ATM in Kenya"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1011,
+   "seconds": 1.93
+  },
+  {
+   "id": "WC-073",
+   "question": "Cash withdrawal at another bank's ATM in Kenya, how much?",
+   "about": [
+    "Withdrawal at another bank's ATM in Kenya"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "Cash withdrawal at another bank's ATM in Kenya"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/cards/withdrawal-other-bank-atm",
+       "service": "Withdrawal at another bank's ATM in Kenya",
+       "label": null,
+       "fee": "KES 70"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Withdrawal at another bank's ATM in Kenya"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1008,
+   "seconds": 1.9
+  },
+  {
+   "id": "WC-074",
+   "question": "If I withdraw at an ATM in Kenya that is not Mula's, what's the fee?",
+   "about": [
+    "Withdrawal at another bank's ATM in Kenya"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "withdraw at an ATM in Kenya that is not Mula's"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/cards/withdrawal-other-bank-atm",
+       "service": "Withdrawal at another bank's ATM in Kenya",
+       "label": null,
+       "fee": "KES 70"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Withdrawal at another bank's ATM in Kenya"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1015,
+   "seconds": 2.22
+  },
+  {
+   "id": "WC-075",
+   "question": "How much is an ATM withdrawal abroad?",
+   "about": [
+    "Withdrawal abroad"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "ATM withdrawal abroad"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/cards/withdrawal-abroad",
+       "service": "Withdrawal abroad",
+       "label": null,
+       "fee": "KES 300 + 3% foreign exchange fee"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Withdrawal abroad"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1003,
+   "seconds": 1.79
+  },
+  {
+   "id": "WC-076",
+   "question": "What do you charge when I withdraw cash outside Kenya?",
+   "about": [
+    "Withdrawal abroad"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "withdraw cash outside Kenya",
+      "country": "outside Kenya"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/cards/withdrawal-abroad",
+       "service": "Withdrawal abroad",
+       "label": null,
+       "fee": "KES 300 + 3% foreign exchange fee"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Withdrawal abroad"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1006,
+   "seconds": 2.07
+  },
+  {
+   "id": "WC-077",
+   "question": "What's the fee for taking out cash overseas?",
+   "about": [
+    "Withdrawal abroad"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "taking out cash overseas"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/cards/withdrawal-abroad",
+       "service": "Withdrawal abroad",
+       "label": null,
+       "fee": "KES 300 + 3% foreign exchange fee"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Withdrawal abroad"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1005,
+   "seconds": 1.84
+  },
+  {
+   "id": "WC-078",
+   "question": "Withdrawing abroad with my Mula card, what does it cost?",
+   "about": [
+    "Withdrawal abroad"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "Withdrawing abroad with my Mula card",
+      "account_type": "Mula card"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/cards/withdrawal-abroad",
+       "service": "Withdrawal abroad",
+       "label": null,
+       "fee": "KES 300 + 3% foreign exchange fee"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Withdrawal abroad"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1009,
+   "seconds": 2.45
+  },
+  {
+   "id": "WC-079",
+   "question": "What's the charge for paying with my card abroad?",
+   "about": [
+    "Card payment abroad or in foreign currency online"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "paying with my card abroad",
+      "account_type": "card"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/cards/card-payment-foreign",
+       "service": "Card payment abroad or in foreign currency online",
+       "label": null,
+       "fee": "3% foreign exchange fee"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Card payment abroad or in foreign currency online"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1006,
+   "seconds": 2.16
+  },
+  {
+   "id": "WC-080",
+   "question": "Is there a fee for card payments in foreign currency online?",
+   "about": [
+    "Card payment abroad or in foreign currency online"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "card payments in foreign currency online"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/cards/card-payment-foreign",
+       "service": "Card payment abroad or in foreign currency online",
+       "label": null,
+       "fee": "3% foreign exchange fee"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Card payment abroad or in foreign currency online"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1007,
+   "seconds": 1.74
+  },
+  {
+   "id": "WC-081",
+   "question": "What do I pay when I use my card to pay in a shop abroad?",
+   "about": [
+    "Card payment abroad or in foreign currency online"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "use my card to pay in a shop abroad",
+      "country": "abroad"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/cards/card-payment-foreign",
+       "service": "Card payment abroad or in foreign currency online",
+       "label": null,
+       "fee": "3% foreign exchange fee"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Card payment abroad or in foreign currency online"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1011,
+   "seconds": 2.34
+  },
+  {
+   "id": "WC-082",
+   "question": "How much is the foreign exchange fee on card payments abroad?",
+   "about": [
+    "Card payment abroad or in foreign currency online"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "foreign exchange fee on card payments abroad"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/cards/card-payment-foreign",
+       "service": "Card payment abroad or in foreign currency online",
+       "label": null,
+       "fee": "3% foreign exchange fee"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Card payment abroad or in foreign currency online"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1007,
+   "seconds": 1.88
+  },
+  {
+   "id": "WC-083",
+   "question": "What's the charge for checking my balance at another bank's ATM?",
+   "about": [
+    "Balance enquiry at another bank's ATM"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "checking my balance at another bank's ATM"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/cards/balance-enquiry-other-bank-atm",
+       "service": "Balance enquiry at another bank's ATM",
+       "label": null,
+       "fee": "KES 20"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Balance enquiry at another bank's ATM"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1009,
+   "seconds": 1.9
+  },
+  {
+   "id": "WC-084",
+   "question": "Do you charge for a balance check at another bank's ATM?",
+   "about": [
+    "Balance enquiry at another bank's ATM"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "balance check at another bank's ATM"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/cards/balance-enquiry-other-bank-atm",
+       "service": "Balance enquiry at another bank's ATM",
+       "label": null,
+       "fee": "KES 20"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Balance enquiry at another bank's ATM"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1008,
+   "seconds": 1.92
+  },
+  {
+   "id": "WC-085",
+   "question": "How much to see my balance on another bank's ATM?",
+   "about": [
+    "Balance enquiry at another bank's ATM"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "see my balance on another bank's ATM"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/cards/balance-enquiry-other-bank-atm",
+       "service": "Balance enquiry at another bank's ATM",
+       "label": null,
+       "fee": "KES 20"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Balance enquiry at another bank's ATM"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1007,
+   "seconds": 2.05
+  },
+  {
+   "id": "WC-086",
+   "question": "Balance enquiry fee at another bank's ATM?",
+   "about": [
+    "Balance enquiry at another bank's ATM"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "balance enquiry at another bank's ATM"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/cards/balance-enquiry-other-bank-atm",
+       "service": "Balance enquiry at another bank's ATM",
+       "label": null,
+       "fee": "KES 20"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Balance enquiry at another bank's ATM"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1004,
+   "seconds": 1.81
+  },
+  {
+   "id": "WC-087",
+   "question": "What's the one-off fee on a Mula Quick Loan?",
+   "about": [
+    "Mula Quick Loan facilitation fee"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "one-off fee on a Mula Quick Loan"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/loans/quick-loan-facilitation",
+       "service": "Mula Quick Loan facilitation fee",
+       "label": null,
+       "fee": "6% of the loan amount, one-off"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Mula Quick Loan facilitation fee"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1008,
+   "seconds": 1.98
+  },
+  {
+   "id": "WC-088",
+   "question": "How much do you charge to give me a Quick Loan?",
+   "about": [
+    "Mula Quick Loan facilitation fee"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "give me a Quick Loan"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/loans/quick-loan-facilitation",
+       "service": "Mula Quick Loan facilitation fee",
+       "label": null,
+       "fee": "6% of the loan amount, one-off"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Mula Quick Loan facilitation fee"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1007,
+   "seconds": 1.67
+  },
+  {
+   "id": "WC-089",
+   "question": "What does a Mula Quick Loan cost in fees?",
+   "about": [
+    "Mula Quick Loan facilitation fee"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "Mula Quick Loan"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/loans/quick-loan-facilitation",
+       "service": "Mula Quick Loan facilitation fee",
+       "label": null,
+       "fee": "6% of the loan amount, one-off"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Mula Quick Loan facilitation fee"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1006,
+   "seconds": 1.59
+  },
+  {
+   "id": "WC-090",
+   "question": "Quick Loan facilitation charge, how much is it?",
+   "about": [
+    "Mula Quick Loan facilitation fee"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "Quick Loan facilitation charge"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/loans/quick-loan-facilitation",
+       "service": "Mula Quick Loan facilitation fee",
+       "label": null,
+       "fee": "6% of the loan amount, one-off"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Mula Quick Loan facilitation fee"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1006,
+   "seconds": 1.68
+  },
+  {
+   "id": "WC-091",
+   "question": "What's the processing charge on a personal loan?",
+   "about": [
+    "Personal loan processing fee"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "personal loan"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/loans/personal-loan-processing",
+       "service": "Personal loan processing fee",
+       "label": null,
+       "fee": "2.5% of the loan amount"
+      },
+      {
+       "id": "ke-tariff-3.2/loans/early-repayment-personal-loan",
+       "service": "Early repayment of personal loan",
+       "label": null,
+       "fee": "Free"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Personal loan processing fee",
+    "Early repayment of personal loan"
+   ],
+   "customer_got": "those rows, beside rows of other services",
+   "exactly_the_gold_rows": false,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1005,
+   "seconds": 1.38
+  },
+  {
+   "id": "WC-092",
+   "question": "How much do you take as a processing fee on a personal loan?",
+   "about": [
+    "Personal loan processing fee"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "personal loan",
+      "account_type": "personal loan"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/loans/personal-loan-processing",
+       "service": "Personal loan processing fee",
+       "label": null,
+       "fee": "2.5% of the loan amount"
+      },
+      {
+       "id": "ke-tariff-3.2/loans/early-repayment-personal-loan",
+       "service": "Early repayment of personal loan",
+       "label": null,
+       "fee": "Free"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Personal loan processing fee",
+    "Early repayment of personal loan"
+   ],
+   "customer_got": "those rows, beside rows of other services",
+   "exactly_the_gold_rows": false,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1009,
+   "seconds": 1.96
+  },
+  {
+   "id": "WC-093",
+   "question": "Is there a processing fee when I get a personal loan?",
+   "about": [
+    "Personal loan processing fee"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "getting a personal loan"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/loans/personal-loan-processing",
+       "service": "Personal loan processing fee",
+       "label": null,
+       "fee": "2.5% of the loan amount"
+      },
+      {
+       "id": "ke-tariff-3.2/loans/early-repayment-personal-loan",
+       "service": "Early repayment of personal loan",
+       "label": null,
+       "fee": "Free"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Personal loan processing fee",
+    "Early repayment of personal loan"
+   ],
+   "customer_got": "those rows, beside rows of other services",
+   "exactly_the_gold_rows": false,
+   "repairs": {
+    "word_form": 1
+   },
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1007,
+   "seconds": 1.74
+  },
+  {
+   "id": "WC-094",
+   "question": "What percentage is the processing fee for a personal loan?",
+   "about": [
+    "Personal loan processing fee"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "processing fee for a personal loan"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/loans/personal-loan-processing",
+       "service": "Personal loan processing fee",
+       "label": null,
+       "fee": "2.5% of the loan amount"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Personal loan processing fee"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1006,
+   "seconds": 1.77
+  },
+  {
+   "id": "WC-095",
+   "question": "How much is the Quick overdraft?",
+   "about": [
+    "Quick overdraft"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "Quick overdraft"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/loans/quick-overdraft",
+       "service": "Quick overdraft",
+       "label": null,
+       "fee": "0.3% per day on the amount used"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Quick overdraft"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1003,
+   "seconds": 1.71
+  },
+  {
+   "id": "WC-096",
+   "question": "What's the daily charge on a Quick overdraft?",
+   "about": [
+    "Quick overdraft"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "daily charge on a Quick overdraft"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/loans/quick-overdraft",
+       "service": "Quick overdraft",
+       "label": null,
+       "fee": "0.3% per day on the amount used"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Quick overdraft"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1006,
+   "seconds": 1.83
+  },
+  {
+   "id": "WC-097",
+   "question": "What do I pay for using the Quick overdraft?",
+   "about": [
+    "Quick overdraft"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "using the Quick overdraft"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/loans/quick-overdraft",
+       "service": "Quick overdraft",
+       "label": null,
+       "fee": "0.3% per day on the amount used"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Quick overdraft"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1006,
+   "seconds": 1.61
+  },
+  {
+   "id": "WC-098",
+   "question": "What's the cost of the overdraft?",
+   "about": [
+    "Quick overdraft"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "overdraft"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/loans/quick-overdraft",
+       "service": "Quick overdraft",
+       "label": null,
+       "fee": "0.3% per day on the amount used"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Quick overdraft"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1004,
+   "seconds": 1.54
+  },
+  {
+   "id": "WC-099",
+   "question": "What's the penalty for paying late?",
+   "about": [
+    "Late repayment"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "penalty for paying late"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/loans/late-repayment",
+       "service": "Late repayment",
+       "label": null,
+       "fee": "1% of the overdue amount per week, after a 3-day grace period"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Late repayment"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1003,
+   "seconds": 1.58
+  },
+  {
+   "id": "WC-100",
+   "question": "How much is the late repayment charge?",
+   "about": [
+    "Late repayment"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "late repayment charge"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/loans/late-repayment",
+       "service": "Late repayment",
+       "label": null,
+       "fee": "1% of the overdue amount per week, after a 3-day grace period"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Late repayment"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1003,
+   "seconds": 1.55
+  },
+  {
+   "id": "WC-101",
+   "question": "What do you charge if I repay late?",
+   "about": [
+    "Late repayment"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "repaying late"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/loans/late-repayment",
+       "service": "Late repayment",
+       "label": null,
+       "fee": "1% of the overdue amount per week, after a 3-day grace period"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Late repayment"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {
+    "word_form": 1
+   },
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1004,
+   "seconds": 1.5
+  },
+  {
+   "id": "WC-102",
+   "question": "Is there a fee for late repayment of a loan?",
+   "about": [
+    "Late repayment"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "late repayment of a loan"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/loans/late-repayment",
+       "service": "Late repayment",
+       "label": null,
+       "fee": "1% of the overdue amount per week, after a 3-day grace period"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Late repayment"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1006,
+   "seconds": 1.75
+  },
+  {
+   "id": "WC-103",
+   "question": "Do you charge for early repayment of a personal loan?",
+   "about": [
+    "Early repayment of personal loan"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "early repayment of a personal loan"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/loans/early-repayment-personal-loan",
+       "service": "Early repayment of personal loan",
+       "label": null,
+       "fee": "Free"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Early repayment of personal loan"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1006,
+   "seconds": 1.67
+  },
+  {
+   "id": "WC-104",
+   "question": "What's the fee to pay off my personal loan early?",
+   "about": [
+    "Early repayment of personal loan"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "pay off my personal loan early",
+      "account_type": "personal loan"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/loans/early-repayment-personal-loan",
+       "service": "Early repayment of personal loan",
+       "label": null,
+       "fee": "Free"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Early repayment of personal loan"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1007,
+   "seconds": 2.32
+  },
+  {
+   "id": "WC-105",
+   "question": "Is there a penalty for clearing a personal loan before the end of the term?",
+   "about": [
+    "Early repayment of personal loan"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "penalty for clearing a personal loan before the end of the term",
+      "account_type": "personal loan"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/loans/early-repayment-personal-loan",
+       "service": "Early repayment of personal loan",
+       "label": null,
+       "fee": "Free"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Early repayment of personal loan"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1011,
+   "seconds": 2.74
+  },
+  {
+   "id": "WC-106",
+   "question": "How much does it cost to settle a personal loan early?",
+   "about": [
+    "Early repayment of personal loan"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "settle a personal loan early",
+      "account_type": "personal loan"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/loans/early-repayment-personal-loan",
+       "service": "Early repayment of personal loan",
+       "label": null,
+       "fee": "Free"
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Early repayment of personal loan"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1007,
+   "seconds": 2.3
+  },
+  {
+   "id": "WC-107",
+   "question": "Is the fee refunded when a transfer fails?",
+   "about": [
+    "Failed transfer"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "refund of fee when transfer fails"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/refunds/failed-transfer",
+       "service": "Failed transfer",
+       "label": null,
+       "fee": "If a transfer fails and the money is returned, the fee is refunded automatically within 24 hours."
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Failed transfer"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {
+    "word_form": 1
+   },
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1004,
+   "seconds": 1.67
+  },
+  {
+   "id": "WC-108",
+   "question": "My transfer failed. What happens to the fee I paid?",
+   "about": [
+    "Failed transfer"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "transfer failed"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/refunds/failed-transfer",
+       "service": "Failed transfer",
+       "label": null,
+       "fee": "If a transfer fails and the money is returned, the fee is refunded automatically within 24 hours."
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Failed transfer"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [
+    "amount_kes"
+   ],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1007,
+   "seconds": 1.92
+  },
+  {
+   "id": "WC-109",
+   "question": "How long does the fee refund take after a failed transfer?",
+   "about": [
+    "Failed transfer"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "fee refund after a failed transfer"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/refunds/failed-transfer",
+       "service": "Failed transfer",
+       "label": null,
+       "fee": "If a transfer fails and the money is returned, the fee is refunded automatically within 24 hours."
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Failed transfer"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1007,
+   "seconds": 1.97
+  },
+  {
+   "id": "WC-110",
+   "question": "Do I lose the fee on a failed transfer?",
+   "about": [
+    "Failed transfer"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "Do I lose the fee on a failed transfer?"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/refunds/failed-transfer",
+       "service": "Failed transfer",
+       "label": null,
+       "fee": "If a transfer fails and the money is returned, the fee is refunded automatically within 24 hours."
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Failed transfer"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1005,
+   "seconds": 2.13
+  },
+  {
+   "id": "WC-111",
+   "question": "I was charged a fee I should not have been. What do I do?",
+   "about": [
+    "Fee charged in error"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "I was charged a fee I should not have been. What do I do?"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/refunds/fee-charged-in-error",
+       "service": "Fee charged in error",
+       "label": null,
+       "fee": "If you were charged a fee in error, report it within 60 days through the app (Help → Report a problem → Wrong charge) or call 0800 720 685."
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Fee charged in error"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1011,
+   "seconds": 2.81
+  },
+  {
+   "id": "WC-112",
+   "question": "How do I report a wrong charge?",
+   "about": [
+    "Fee charged in error"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "report a wrong charge"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/refunds/fee-charged-in-error",
+       "service": "Fee charged in error",
+       "label": null,
+       "fee": "If you were charged a fee in error, report it within 60 days through the app (Help → Report a problem → Wrong charge) or call 0800 720 685."
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Fee charged in error"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1003,
+   "seconds": 1.73
+  },
+  {
+   "id": "WC-113",
+   "question": "What's the deadline for reporting a fee charged in error?",
+   "about": [
+    "Fee charged in error"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "reporting a fee charged in error"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/refunds/fee-charged-in-error",
+       "service": "Fee charged in error",
+       "label": null,
+       "fee": "If you were charged a fee in error, report it within 60 days through the app (Help → Report a problem → Wrong charge) or call 0800 720 685."
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Fee charged in error"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1007,
+   "seconds": 2.38
+  },
+  {
+   "id": "WC-114",
+   "question": "Where do I report a fee that was charged in error?",
+   "about": [
+    "Fee charged in error"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "report a fee charged in error"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/refunds/fee-charged-in-error",
+       "service": "Fee charged in error",
+       "label": null,
+       "fee": "If you were charged a fee in error, report it within 60 days through the app (Help → Report a problem → Wrong charge) or call 0800 720 685."
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Fee charged in error"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1007,
+   "seconds": 1.91
+  },
+  {
+   "id": "WC-115",
+   "question": "What's the largest fee refund an agent can give on a call?",
+   "about": [
+    "Refund amounts"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "largest fee refund an agent can give on a call"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/refunds/refund-amounts",
+       "service": "Refund amounts",
+       "label": null,
+       "fee": "Agents can refund fees up to KES 1,000 on the call; larger amounts go to the Billing team and are resolved within 5 business days."
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Refund amounts"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1009,
+   "seconds": 2.49
+  },
+  {
+   "id": "WC-116",
+   "question": "How long does a large fee refund take?",
+   "about": [
+    "Refund amounts"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "How long does a large fee refund take"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/refunds/refund-amounts",
+       "service": "Refund amounts",
+       "label": null,
+       "fee": "Agents can refund fees up to KES 1,000 on the call; larger amounts go to the Billing team and are resolved within 5 business days."
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Refund amounts"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1004,
+   "seconds": 2.25
+  },
+  {
+   "id": "WC-117",
+   "question": "Who handles a fee refund above what an agent can give?",
+   "about": [
+    "Refund amounts"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "handling fee refund above what an agent can give"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/refunds/refund-amounts",
+       "service": "Refund amounts",
+       "label": null,
+       "fee": "Agents can refund fees up to KES 1,000 on the call; larger amounts go to the Billing team and are resolved within 5 business days."
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Refund amounts"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {
+    "word_form": 1
+   },
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1007,
+   "seconds": 2.74
+  },
+  {
+   "id": "WC-118",
+   "question": "How much can be refunded on the call?",
+   "about": [
+    "Refund amounts"
+   ],
+   "lookups": [
+    {
+     "arguments": {
+      "service": "How much can be refunded on the call"
+     },
+     "outcome": "ok",
+     "reason_code": null,
+     "field": null,
+     "candidates": null,
+     "rows": [
+      {
+       "id": "ke-tariff-3.2/refunds/refund-amounts",
+       "service": "Refund amounts",
+       "label": null,
+       "fee": "Agents can refund fees up to KES 1,000 on the call; larger amounts go to the Billing team and are resolved within 5 business days."
+      }
+     ]
+    }
+   ],
+   "outcome": "answered",
+   "services_shown": [
+    "Refund amounts"
+   ],
+   "customer_got": "rows of the service asked about, and no other",
+   "exactly_the_gold_rows": true,
+   "repairs": {},
+   "args_dropped": [],
+   "calls_dropped": 0,
+   "model_sentences": 0,
+   "ended": null,
+   "bound": null,
+   "model_calls": 1,
+   "prompt_tokens": 1004,
+   "seconds": 2.8
+  }
+ ]
+}

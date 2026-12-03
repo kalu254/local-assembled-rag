@@ -2,7 +2,7 @@
 
 **The steps.** [spec.md](spec.md) says what; [plan.md](plan.md) says how.
 
-**Date:** 2026-12-01 · **Status:** approved by the user, 2026-12-02 · Phases 0 and 1 done and merged · Phase 2: R-020 to R-034 done at `7dbd295` on `platform/m1b-tool-door`, verified by the coordinator on 2026-12-02; R-032 run on the real services the same day, 41 of 41 identical, so **M1b is met**; pushed by the session on the user's word to it, and merged by the user at 20:38 on 2026-12-02 (PR #2, `main` at `2db2bc5`: the same files as the verified `7dbd295`) · Phase 3 handed over on 2026-12-02, on the user's word: R-040 to R-052, to the build checkpoint; the user's three rulings on the run are in · the build checkpoint reported at `f65e1b5` on `platform/m2a-host`, and verified by the coordinator the same day: **built as reported, and not ready for the run** (see "M2a-build, as verified" under Phase 3); `make check-assistant` passes on the real services and R-052 has run, 12 of its 37 turns failing; not pushed · the user's five rulings on the checkpoint are in, and R-055 to R-065 follow from them, to **Checkpoint M2a-ready**; handed over on 2026-12-02 at 21:06, on the user's word · **R-063 checked by the coordinator on 2026-12-02: five of the ten development conversations were too near a held-out item and were reworded at `2507041`; go for all ten at 21:27** · R-055 to R-065 reported done at `9af27db` (local only): 245 and 104 tests pass from a clean export, both calibration records are genuine, and **the mark is not met: 57 of 118 on the current profile against 107**, **97 with the backend branch's words, measured end to end in the coordinator's own rehearsal** (the replay gave the same) · the rest of the checkpoint is verified as reported: tests first holds; scenarios 7 of 8, all four with the customer's messages only, scenario 12 failing with the assistant's answers shown too; development conversations 21 of 22 turns and 19 of 22; the two rendering changes hold against all 44 rows; no log holds a question · **the check before the run (FR-R-38) is not passed in any of its three parts** · one example question in SENTENCES.md is 0.95 alike to a held-out item and is to be replaced · with the user: the fourth repair, the change to how the conversation is shown, whether the check needs the second arrangement, whether any sentence of the model's is sent in this first version, and the sentences' wording (see progress/LOG.md) · **merged by the user on 2026-12-03 at 05:06 (PR #3, `main` at `af7995f`: the same files as the verified `9af27db`)**; the real fee service was rebuilt with the new words the same day at 05:33, on the user's word · **the user's six rulings of 2026-12-03 are in (9 to 14 under Phase 3), and R-068 to R-076 follow from them, on a new branch, to Checkpoint M2a-ready again; the mark stays at 107.** Not yet handed over
+**Date:** 2026-12-01 · **Status:** approved by the user, 2026-12-02 · Phases 0 and 1 done and merged · Phase 2: R-020 to R-034 done at `7dbd295` on `platform/m1b-tool-door`, verified by the coordinator on 2026-12-02; R-032 run on the real services the same day, 41 of 41 identical, so **M1b is met**; pushed by the session on the user's word to it, and merged by the user at 20:38 on 2026-12-02 (PR #2, `main` at `2db2bc5`: the same files as the verified `7dbd295`) · Phase 3 handed over on 2026-12-02, on the user's word: R-040 to R-052, to the build checkpoint; the user's three rulings on the run are in · the build checkpoint reported at `f65e1b5` on `platform/m2a-host`, and verified by the coordinator the same day: **built as reported, and not ready for the run** (see "M2a-build, as verified" under Phase 3); `make check-assistant` passes on the real services and R-052 has run, 12 of its 37 turns failing; not pushed · the user's five rulings on the checkpoint are in, and R-055 to R-065 follow from them, to **Checkpoint M2a-ready**; handed over on 2026-12-02 at 21:06, on the user's word · **R-063 checked by the coordinator on 2026-12-02: five of the ten development conversations were too near a held-out item and were reworded at `2507041`; go for all ten at 21:27** · R-055 to R-065 reported done at `9af27db` (local only): 245 and 104 tests pass from a clean export, both calibration records are genuine, and **the mark is not met: 57 of 118 on the current profile against 107**, **97 with the backend branch's words, measured end to end in the coordinator's own rehearsal** (the replay gave the same) · the rest of the checkpoint is verified as reported: tests first holds; scenarios 7 of 8, all four with the customer's messages only, scenario 12 failing with the assistant's answers shown too; development conversations 21 of 22 turns and 19 of 22; the two rendering changes hold against all 44 rows; no log holds a question · **the check before the run (FR-R-38) is not passed in any of its three parts** · one example question in SENTENCES.md is 0.95 alike to a held-out item and is to be replaced · with the user: the fourth repair, the change to how the conversation is shown, whether the check needs the second arrangement, whether any sentence of the model's is sent in this first version, and the sentences' wording (see progress/LOG.md) · **merged by the user on 2026-12-03 at 05:06 (PR #3, `main` at `af7995f`: the same files as the verified `9af27db`)**; the real fee service was rebuilt with the new words the same day at 05:33, on the user's word · **the user's six rulings of 2026-12-03 are in (9 to 14 under Phase 3), and R-068 to R-076 follow from them, on a new branch, to Checkpoint M2a-ready again; the mark stays at 107**; handed over the same day at 06:18, on the user's word · **R-068 to R-076 reported done the same day at `28b8dda` on `platform/m2a-rulings` (local only), and verified by the coordinator: 98 of 118, as worked out before the round, so the mark waits for the backend's second round; with the user: the "-ly" ending is wider than the ruling, one new test sentence is near a held-out item, and the development conversations stand at 21 of 22 in the arrangement that decides (see progress/LOG.md)** · **merged by the user on 2026-12-03 at 10:10 (PR #4, `main` at `1ad0344`: the same files as the verified `28b8dda`)**, with the first two of those points in it · the knowledge service on 8001 was restarted by the session at 10:13 the same day, on the user's word to it by its account: it reports `1ad03440a8f6` and serves the same code, libraries and settings as before, with `qwen2.5` at 4-bit (checked by the coordinator the same day) · the door and the host were started from the session at 11:34; the fee service they reach was rebuilt with the backend's second round at 11:47 the same day, by the backend's session, and is the build the coordinator verified; **`make calibrate` at `1ad0344` on that fee service, on the user's word at 15:10: 113 of 118, the mark of 107 met, and checked by the coordinator against the fee service's own log** · **R-077 to R-079 and R-081 to R-083 added on 2026-12-03 by the user's ruling ("go with your recommendations on points 2 to 4"): two small fixes to the host on one short branch, to Checkpoint M2a-forms, and the check before the run measured once more on the builds the run will use. Not yet handed over.** The backend's third pass on the words (its B-054 to B-057) is written the same day and not yet handed over either
 
 `[P]` can run alongside its neighbours. `FR-R-nn` is the requirement a task serves. Tests marked
 **first** are written and seen to fail before the code they test. Every checkpoint ends the same
@@ -180,6 +180,13 @@ Ollama 0.40.16 answers on loopback and holds `qwen2.5:7b-instruct-q8_0`. Ports 8
 free; the session starts the door itself, with `make tools`. The knowledge service on 8001 serves
 `main` (`7e6c493`) with `qwen2.5`, the 4-bit build. It is the baseline arm and is not touched in
 this phase. The unit tests need none of this.
+
+*3 December 2026.* The knowledge service was restarted at 10:13, on the user's word to the
+session by its account. It reports `1ad03440a8f6`. The folder `apps/rag` is the same at
+`7e6c493` and at that commit, its libraries and its `.env` are unchanged since 28 November,
+and `/health` shows `qwen2.5`, the 4-bit build, with every other setting as it was. So it is
+still the baseline arm as it runs, and the commit it reports is `1ad03440a8f6`. It runs from
+the session's shell and stops when the session ends.
 
 The host needs two secrets, and no unit test needs either: its own client secret, for
 `assistant-host`, and the static token a caller of `POST /v1/assist/turns` presents (contract
@@ -363,6 +370,23 @@ from them.
 
 The mark stays at 107. The fee service's words get a further round in `mula-backend`, its
 B-050 to B-053, on what the current profile passes.
+
+**Ruled by the user on 3 December 2026, after both second rounds were merged: "go with your
+recommendations on points 2 to 4".** Two of the points are the host's, and are numbered on.
+R-077 to R-079, R-081 and R-082 follow from them, and R-083 from R-076. R-080 is taken, by
+the outline of M3.
+
+15. **"-ly" is another form only of a word of time.** "Monthly" for "month" was ruled. The
+    rule as built takes "-ly" off any word with four letters before it, so "personally"
+    counts for "personal", "swiftly" for "SWIFT", "virtually" for "virtual" and "lately" for
+    "late". Each of those names something in the tariff, and the customer did not write it.
+16. **No test's customer message is near a held-out question.** One is: scenario 20's test.
+    It is replaced by a sentence the coordinator supplies.
+
+The same ruling has two more parts, which are not the host's. The fee service's words get a
+third, short pass in `mula-backend`, its B-054 to B-057, before the one registered run. And
+"card in my phone" stays answered with the virtual debit card, as the backend built it: that
+closes the first turn of DC-04, which R-076 listed.
 
 **After the build checkpoint.** Every fix has its test first, and the test passes what the real
 model was seen to pass, not a tidy argument. `calibration-lookups-f65e1b5.json`, beside these
@@ -555,6 +579,73 @@ session's.
 - `SENTENCES.md` as changed, and the list of R-076.
 
 Stop: no design, no run, no push.
+
+*What followed, 3 December 2026.* Reported at `28b8dda` and verified by the coordinator the
+same day: 293 tests pass, and `make calibrate` gave 98 of 118 on the fee service as it then
+was, as forecast. Merged by the user as PR #4: `main` is `1ad0344`. The fee service was
+rebuilt with the backend's second round at 11:47. `make calibrate` on it, at `1ad0344`, on
+the user's word that afternoon: **113 of 118, so the mark of 107 is met.** The five left are
+WC-047 (not in the tariff), WC-065 (the host's sentence), and WC-091, WC-092 and WC-093 (the
+processing fee shown beside the early repayment). 112 were shown exactly the gold rows; the
+113th, WC-002, is shown the right row with its condition, and the measure counts it as not
+exact only because the calibration file writes the condition inside the fee's text. The
+user's rulings 15 and 16 followed, and the tasks below are from them.
+
+**After Checkpoint M2a-ready, again — two small fixes, on one short branch.** Tests first, as
+before. Nothing held out is run, and nothing held out is read for a fix. The model's prompt
+does not change: the profile's version and digest stay as they are.
+
+- [ ] **R-077** Branch `platform/m2a-word-forms` from `main` (`1ad0344`). Copy spec.md,
+  plan.md and tasks.md again: FR-R-19 changed, and the contract's §11 has 27 and 28, which
+  are the backend's. The record of `make calibrate` run on `main` before this branch, left
+  in the working tree, goes into the branch's first commit.
+- [ ] **R-078** **First:** tests in `test_hooks.py`, each new one seen to fail.
+  - *Eight pairs the rule joins today, and must not.* "swiftly" and "swift", "virtually" and
+    "virtual", "personally" and "personal", "lately" and "late", "closely" and "close",
+    "quickly" and "quick", "physically" and "physical", "firstly" and "first". Add any other
+    pair your new rule comes nearest to joining.
+  - *The words of time still join, both ways round.* "monthly" and "month", "weekly" and
+    "week", "yearly" and "year", "hourly" and "hour", "quarterly" and "quarter",
+    "fortnightly" and "fortnight", "annually" and "annual". And "daily" and "day", which the
+    rule does not join today.
+  - Every pair the file holds today keeps its result.
+- [ ] **R-079** The rule. "-ly" comes off only where what is left is a word of time. Where
+  the list of those words lives is yours to choose: say which. `stem` must still never make
+  two different words the same. FR-R-19
+- [ ] **R-081** Scenario 20's test in `test_host_scenarios.py`. Its customer message is very
+  near a held-out item. Replace the message with this one, which the coordinator checked
+  against the held-out sets before writing it here:
+
+  > My shop has a Mula Business account. What goes out of it for maintenance every month?
+
+  The scripted lookup becomes `service="monthly maintenance"`, `account_type="Mula
+  Business"`. What the test asserts stays: the lookup is made as the model passed it, the
+  outcome is `answered`, and the repairs are one `word_form`. Put no sentence of your own in
+  its place, and change no other test's customer message.
+- [ ] **R-083** `SENTENCES.md`: add WC-002's turn as the example of the `Condition:` line,
+  as R-076 asked for once the fee service answers it. It does since the rebuild of 11:47:
+  `make calibrate` at `1ad0344` shows it the Mula Plus row, KES 150, with its condition. Take
+  the turn's words from what the host sends for it, word for word, and say in the file which
+  record it is from. Change no sentence in `sentences.json`.
+- [ ] **R-082** The check before the run, once more, on the builds the run will use. It
+  waits for two things: this branch merged, and the backend's Phase 2d merged and the fee
+  service rebuilt from it. The coordinator says when. Then `make calibrate`, `make
+  scenarios-live` and `make conversations-dev`, each with its record under `eval/results/`.
+  FR-R-38
+
+**Checkpoint M2a-forms.** It is R-077, R-078, R-079, R-081 and R-083. Report:
+
+- each new test seen failing first, and the count passing after (293 before); the door's 104
+  unchanged;
+- where the words of time live, and the pairs you added;
+- that the profile's version and digest are unchanged, and that `/health` still shows them;
+- `SENTENCES.md` as changed (R-083);
+- that no development lookup is treated differently. The coordinator found none among the
+  117 lookups of the calibration record and the 44 of the development conversations' record,
+  both at `e735b7b`. Say if you find one.
+
+Stop: no design, no run, no push. R-082 is run when the coordinator says, and reported the
+same way as Checkpoint M2a-ready.
 
 - [ ] **R-053** `eval/M2A_DESIGN.md`, committed before the run, after Checkpoint M2a-ready and
   after the wording is approved: the arms — memory A, memory B, and today's `/query` as baseline
