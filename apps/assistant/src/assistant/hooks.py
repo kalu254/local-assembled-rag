@@ -66,10 +66,15 @@ REPAIRS = ("number_out_of_name", "amount_from_name", "word_form", "duplicate_loo
 
 # A suffix, and the shortest stem it may leave. The longer endings need a longer stem, so that
 # "withdrawal" is "withdraw" while "personal" is not "person" and "statement" is not "state".
-# "ly" needs four letters before it: "monthly" is "month", and "only" is not "on", "early" not
-# "ear", "apply" not "app".
-_SUFFIXES = (("ments", 6), ("ment", 6), ("ings", 4), ("ing", 4), ("als", 7), ("al", 7), ("ly", 4), ("ed", 4),
-             ("es", 4), ("s", 3))
+_SUFFIXES = (("ments", 6), ("ment", 6), ("ings", 4), ("ing", 4), ("als", 7), ("al", 7), ("ed", 4), ("es", 4),
+             ("s", 3))
+# "-ly" makes another form only of a word of time (FR-R-19; the user, 3 December 2026). Off any
+# other word it makes a different word, and often one the tariff names: "personally" is not
+# "personal", "swiftly" is not "SWIFT". So it comes off these words and no other, each written
+# out with what is left: "daily" is "day", which no rule of letters gives. "timely" is not here:
+# it is not a form of "time".
+_OF_TIME = {"hourly": "hour", "daily": "day", "weekly": "week", "fortnightly": "fortnight", "monthly": "month",
+            "quarterly": "quarter", "yearly": "year", "annually": "annual"}
 # The endings in front of which a short verb doubles its last letter: "get", "getting".
 _DOUBLING = ("ings", "ing", "ed")
 # Letters a four-letter word ends in doubled without any ending: "bill", "pass", "staff", "buzz".
@@ -80,7 +85,10 @@ def stem(word: str) -> str:
     """A crude stem, so that another form of a word the customer wrote counts as that word:
     "refund" and "refunded", "withdraw" and "withdrawal", "charge" and "charges", "month" and
     "monthly", "get" and "getting", "pay" and "paying", "run" and "running". It never makes two
-    different words the same on meaning: "replacement" is not "new"."""
+    different words the same on meaning: "replacement" is not "new", and "personally" is not
+    "personal"."""
+    if word in _OF_TIME:
+        return _OF_TIME[word]
     for suffix, shortest in _SUFFIXES:
         if not word.endswith(suffix):
             continue
