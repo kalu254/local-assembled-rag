@@ -36,10 +36,17 @@ Examples, each the whole answer:
 >
 > Card replacement (lost, stolen or damaged): KES 700.
 
-An example of the `Condition:` line follows. The only row with a condition is the monthly fee
-on Mula Plus, and the calibration question about it, WC-002, is not answered by the fee service
-yet. Its turn is added here when it is. The example that stood here until 3 December 2026 was a
-question of the session's own, and was taken out.
+> Does Mula Plus have a monthly charge?
+>
+> Monthly maintenance, Mula Plus: KES 150.
+> Condition: waived at KES 20,000 average balance.
+
+This one is WC-002 of the calibration set, a turn of 3 December 2026. It is in the record
+`eval/results/calibration-lookups-1ad03440a8f6.json`, which holds the row the fee service
+returned and not the lines sent. The lines are from the same question asked once more that day,
+on the branch `platform/m2a-word-forms`, with profile version 3 and the fee service as rebuilt
+at 11:47: the same lookup, the same row. The only row with a condition is this one. The example
+that stood here until 3 December 2026 was a question of the session's own, and was taken out.
 
 The amount the customer asked about is not said back. The band says which amounts the fee is for.
 

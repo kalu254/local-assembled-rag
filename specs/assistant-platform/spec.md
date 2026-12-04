@@ -2,7 +2,7 @@
 
 **What to build.** How is in [plan.md](plan.md); the steps are in [tasks.md](tasks.md).
 
-**Date:** 2026-12-01 · **Status:** approved by the user, 2026-12-02; that day's rulings are applied, and the six of 3 December 2026 (FR-R-16, FR-R-18, FR-R-19, FR-R-21, FR-R-23, FR-R-38)
+**Date:** 2026-12-01 · **Status:** approved by the user, 2026-12-02; that day's rulings are applied, and the six of 3 December 2026 (FR-R-16, FR-R-18, FR-R-19, FR-R-21, FR-R-23, FR-R-38), and one more of the same day, which narrows FR-R-19's other forms of a word
 **Governed by:** ADR 0009 · ADR 0010 · ADR 0011 ·
 [the contract](../../../assistant-platform-contract.md) ·
 [the strategy](../../../assistant-platform-implementation-strategy.md) ·
@@ -176,6 +176,11 @@ Two more, from the user's rulings of 3 December 2026. They are numbered 19 and 2
     close in meaning: "replacement card" for "a new one" is still dropped. At the checkpoint of
     2 December the host did not take "monthly" for "month", "getting" for "get", "paying" for
     "pay" or "running" for "run". Each is another form of the same word, and counts.
+    An ending in "-ly" makes another form only of a word of time: "monthly" for "month",
+    "weekly" for "week", "yearly" for "year", "daily" for "day". Off any other word it makes
+    a different word, and often one that names something in the tariff: "personally" is not
+    "personal", "swiftly" is not "SWIFT", "virtually" is not "virtual", and "lately" is not
+    "late" (the user, 3 December 2026).
   - *A number inside a name.* It is taken out of the name, with any currency word beside it. If
     the call carries no amount, and the customer wrote that number as money, with a currency word
     or sign beside it, it becomes the amount.
@@ -338,6 +343,14 @@ end at `9af27db`: 97 of the 118 with the fee service's new words, against the ma
   other is run and recorded.
 - **No sentence of the model's is sent in the first version** (FR-R-21; contract §11.26).
 - **A reply that only repeats a lookup the host dropped ends the turn** (FR-R-16).
+
+One more, later the same day, after both second rounds were merged.
+
+- **"-ly" is another form only of a word of time** (FR-R-19). As built at `1ad0344` the rule
+  takes "-ly" off any word with four letters before it, so a customer's "personally" would
+  let the model's "personal" through as a word the customer wrote. It is narrowed. Nothing
+  on the calibration set or in the development conversations rests on the wider rule: the
+  one "-ly" form among their 161 lookups is "monthly".
 - **The host's own sentences are approved** as written, with one example replaced.
 
 The mark stays at 107.

@@ -123,7 +123,10 @@ Decisions inside it, each stated so that it can be measured:
   provider, and often no amount. So code takes a number and a currency word out of a name, and
   makes the number the amount when the call has none and the customer wrote it as money. A word
   of a name also counts as said in another form of itself, or spaced or hyphenated another way.
-  An amount gets no such allowance. Each repair is counted in the turn's `stats`.
+  An amount gets no such allowance. Each repair is counted in the turn's `stats`. The stem
+  that finds another form is crude on purpose, and one ending needs a list: "-ly" comes off
+  only where what is left is a word of time (the user, 3 December 2026). Off any other word
+  it joined "personally" to "personal" and "swiftly" to "SWIFT".
 - **No sentence of the model's is sent** (FR-R-21; the user, 3 December 2026). The answer is
   the blocks, or the host's sentence where there is none. The scan for figures and price words
   still runs over what the model wrote, for the counts in `stats`, and nothing of it is logged.

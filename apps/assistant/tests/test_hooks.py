@@ -79,6 +79,20 @@ def test_a_hyphen_and_case_do_not_matter():
     ("get", "getting a statement"),
     ("pay", "paying a bill"),
     ("run", "running the account"),
+    ("weekly", "what do I pay each week"),      # "-ly" off a word of time, and no other (R-078)
+    ("yearly", "the fee for a year"),
+    ("hourly", "is there a charge by the hour"),
+    ("quarterly", "what do I pay each quarter"),
+    ("fortnightly", "a statement every fortnight"),
+    ("annually", "the annual fee"),
+    ("daily", "how much can I send in a day"),
+    ("week", "the weekly limit"),               # and each the other way round
+    ("year", "the yearly fee"),
+    ("hour", "an hourly charge"),
+    ("quarter", "the quarterly statement"),
+    ("fortnight", "a fortnightly statement"),
+    ("annual", "what do I pay annually"),
+    ("day", "the daily limit"),
 ])
 def test_another_form_of_a_word_the_customer_wrote_counts_as_said_and_is_counted(passed, written):
     result = check({"service": passed}, written)
@@ -111,6 +125,39 @@ def test_another_form_of_a_word_the_customer_wrote_counts_as_said_and_is_counted
     ("billing", "a bil"),
     ("bill", "a bil"),
     ("passing", "a pa"),
+    # "-ly" off a word that is not a word of time makes a different word, and often one the
+    # tariff names (the user, 3 December 2026; R-078). Each pair both ways round.
+    ("swift", "can it be done swiftly"),
+    ("swiftly", "a SWIFT transfer"),
+    ("virtual", "it is virtually free"),
+    ("virtually", "a virtual card"),
+    ("personal", "I went personally"),
+    ("personally", "a personal loan"),
+    ("late", "I was charged lately"),
+    ("lately", "a late payment"),
+    ("close", "I looked closely"),
+    ("closely", "close my account"),
+    ("quick", "it went quickly"),
+    ("quickly", "a Quick Loan"),
+    ("physical", "I was physically there"),
+    ("physically", "a physical card"),
+    ("first", "firstly the fee"),
+    ("firstly", "my first card"),
+    # The pairs the list of words of time comes nearest to joining.
+    ("time", "is it paid timely"),              # a word about time, and "timely" is not a form of it
+    ("timely", "how much time"),
+    ("daily", "a dairy"),
+    ("day", "do not dally"),
+    ("daily", "a dial"),
+    ("yearly", "too early"),
+    ("early", "a year"),
+    ("hourly", "our account"),
+    ("weekly", "a wee fee"),
+    ("weekly", "a weak signal"),
+    ("quarterly", "a quart"),
+    ("annual", "annul the transfer"),
+    ("annually", "an annuity"),
+    ("most", "it is mostly free"),
 ])
 def test_a_different_word_is_still_dropped(passed, written):
     assert check({"service": passed}, written).dropped == ["service"]
